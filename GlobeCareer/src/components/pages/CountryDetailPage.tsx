@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { getCountryById, getCountriesByRegion } from '../../data/countries';
 import { getCountryInsight } from '../../data/countryInsights';
+import { COUNTRY_READING } from '../../data/countryReading';
+import { sectionOrderHeading } from '../../utils/countryHeading';
 import { generateSampleResume, SamplePersonaType } from '../../data/sampleResumes';
 import { exportResumeToDocx } from '../../utils/docxExport';
 import { 
@@ -15,6 +17,42 @@ interface CountryDetailPageProps {
   onStartResume: (countryId: string, persona?: SamplePersonaType) => void;
   onNavigate?: (page: string, countryId?: string) => void;
 }
+
+/** Short phrasing for the answer box, derived from the country's own photoRule. */
+const PHOTO_SUMMARY: Record<string, string> = {
+  discouraged: 'best left off',
+  optional: 'optional',
+  standard: 'customary',
+  recommended: 'recommended',
+};
+
+const SECTION_LABELS: Record<string, string> = {
+  summary: 'Professional summary',
+  skills: 'Skills',
+  experience: 'Work experience',
+  education: 'Education',
+  certifications: 'Certifications',
+  projects: 'Projects',
+  volunteer: 'Volunteering',
+  references: 'References',
+  languages: 'Languages',
+  organizational: 'Organisations and memberships',
+};
+
+const SECTION_NOTES: Record<string, string> = {
+  summary: 'Two to four lines on what you do and the role you are targeting.',
+  skills: 'Grouped by theme, using the words the vacancy itself uses.',
+  experience: 'Reverse chronological, with results rather than duties.',
+  education: 'Most recent qualification first, with institution and year.',
+  certifications: 'Current, verifiable credentials with the awarding body.',
+  projects: 'Work that evidences the skills the role needs, with your part stated.',
+  volunteer: 'Optional, and useful when it evidences relevant responsibility.',
+  references: 'Usually “available on request” unless named referees are requested.',
+  languages: 'Name the language and the level, in the local or CEFR scale.',
+  organizational: 'Memberships and offices held, where relevant to the role.',
+};
+
+const lowerFirst = (value: string) => (value ? value.charAt(0).toLowerCase() + value.slice(1) : value);
 
 export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
   countryId,
@@ -113,6 +151,34 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
         </div>
       </div>
 
+      {/* Quick answer: the facts a reader needs before scrolling. Derived from
+          this country's own record, so nothing here is a new claim. */}
+      <section
+        aria-labelledby="country-quick-answer"
+        className="p-6 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-900/60 rounded-2xl space-y-2"
+      >
+        <h2 id="country-quick-answer" className="text-sm font-bold uppercase tracking-wider text-blue-800 dark:text-blue-200">
+          {country.name} CV: quick answer
+        </h2>
+        <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          The document is called a <strong>{country.cvTerminology}</strong> and normally runs{' '}
+          <strong>{lowerFirst(country.standardLength)}</strong>. A photograph is{' '}
+          <strong>{PHOTO_SUMMARY[country.photoRule] ?? country.photoRule}</strong>.
+        </p>
+        <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          Print on <strong>{country.paperSize.toUpperCase()}</strong>, write dates as{' '}
+          <strong>{country.dateConvention}</strong> (for example {country.dateFormatExample}), and give your location
+          as <strong>{country.addressConvention}</strong>.
+        </p>
+        <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Conventions, the exceptions that matter and the public sources behind each point are below. To compare
+          markets, see the{' '}
+          <a href="/country-guides" className="font-semibold text-blue-700 dark:text-blue-300 underline">
+            full directory of country CV guides
+          </a>.
+        </p>
+      </section>
+
       {/* Main Grid: Country Guidelines Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* Left Column: Guidelines, Laws, and Requirements */}
@@ -135,6 +201,35 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
             <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
               {country.photoNotice}
             </p>
+          </div>
+
+          {/* Section order: the "what goes where" answer, built from this country's record */}
+          <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+              <Layers className="w-4 h-4 text-blue-600" />
+              {sectionOrderHeading(country)}
+            </h3>
+            <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
+              Applications in {country.name} normally follow this order. Keep the first two sections at the top and
+              drop the later ones when they do not apply to you.
+            </p>
+            <ol className="space-y-2 text-xs">
+              {country.recommendedStructure.map((section, idx) => (
+                <li key={section} className="flex items-start gap-2.5">
+                  <span className="w-5 h-5 shrink-0 rounded-md bg-neutral-100 dark:bg-neutral-800 text-[11px] font-bold text-neutral-600 dark:text-neutral-300 flex items-center justify-center">
+                    {idx + 1}
+                  </span>
+                  <span className="leading-relaxed">
+                    <strong className="text-neutral-900 dark:text-neutral-100">
+                      {SECTION_LABELS[section] ?? section}
+                    </strong>
+                    {SECTION_NOTES[section] ? (
+                      <span className="text-neutral-600 dark:text-neutral-400"> — {SECTION_NOTES[section]}</span>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
 
           {/* Key Hiring Nuances & Checklist */}
@@ -377,6 +472,26 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
               </div>
             </div>
           )}
+
+          {/* Related reading: only rendered for markets whose cluster articles exist */}
+          {COUNTRY_READING[country.id]?.length ? (
+            <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-3">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-blue-600" />
+                Read next for {country.name}
+              </h3>
+              <ul className="space-y-2.5 text-xs">
+                {COUNTRY_READING[country.id].map((item) => (
+                  <li key={item.href} className="leading-relaxed">
+                    <a href={item.href} className="font-semibold text-blue-700 dark:text-blue-300 underline">
+                      {item.title}
+                    </a>
+                    <span className="text-neutral-600 dark:text-neutral-400"> — {item.note}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           {/* Authoritative Sources & Regulatory Bodies */}
           <div className="p-6 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-3">

@@ -431,6 +431,11 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'eqf-levels-explained', 'cv-photo-europe'],
+    relatedCountries: [
+      { href: '/country/us', label: 'United States resume guide' },
+      { href: '/country/uk', label: 'United Kingdom CV guide' },
+      { href: '/country/de', label: 'Germany CV (Lebenslauf) guide' },
+    ],
     cta: {
       heading: 'One profile, two formats',
       body: 'GlobeCareer switches page size, photo rules and section order based on the country you target, so the same history can be presented as a European CV or a US resume without rebuilding it.',
@@ -567,6 +572,9 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'europass-cv-format-explained', 'cv-photo-europe'],
+    relatedCountries: [
+      { href: '/country/it', label: 'Italy CV format guide' },
+    ],
     cta: {
       heading: 'Build an Italian-format CV',
       body: 'Select Italy in the GlobeCareer builder and it applies A4 paper, the Italian section conventions and the right photo default, then exports a clean vector PDF you can send as-is.',
@@ -686,6 +694,11 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'italian-cv-format', 'eu-cv-format-vs-us-resume'],
+    relatedCountries: [
+      { href: '/country/de', label: 'Germany: photo customary, Bewerbungsfoto conventions' },
+      { href: '/country/uk', label: 'United Kingdom: photo discouraged under equality guidance' },
+      { href: '/country/us', label: 'United States: no photo, one-page resume' },
+    ],
     cta: {
       heading: 'Country-aware defaults, done for you',
       body: 'GlobeCareer knows which of its 47 target countries expect a photo and which discourage one, and sets the default accordingly. You can override it in one click before exporting.',

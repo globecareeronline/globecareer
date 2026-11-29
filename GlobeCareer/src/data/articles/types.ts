@@ -67,6 +67,12 @@ export interface Article {
   sections: ArticleSection[];
   faqs: ArticleFaq[];
   related: string[];
+  /**
+   * Country guides this article's question actually applies to. Omitted on
+   * articles that answer a question no single market owns, so the block is
+   * never a sitewide link farm.
+   */
+  relatedCountries?: { href: string; label: string }[];
   cta: ArticleCta;
 }
 
