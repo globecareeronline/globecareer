@@ -124,6 +124,10 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
   initialMode
 }) => {
   const [activeTab, setActiveTab] = useState<'generator' | 'templates'>(initialTab);
+  // Two URLs, one component: /summary-templates is the template library and
+  // /summary-generator is the tool. The copy is chosen from the URL that was
+  // opened so the two pages answer different questions.
+  const isLibrary = initialTab === 'templates';
   const [formData, setFormData] = useState<SummaryFormData>(() => {
     if (initialMode) {
       return {
@@ -456,10 +460,12 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
               <span>Resume Opening &amp; Profile Optimization</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
-              Resume Summary &amp; Objective Generator
+              {isLibrary ? 'Resume Summary and Objective Templates' : 'Resume Summary & Objective Generator'}
             </h1>
             <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-              Create high-scoring ATS professional summaries, entry-level career objectives, and LinkedIn headline statements tailored to your target industry. 100% free with direct 1-click insertion into the Resume Builder.
+              {isLibrary
+                ? 'Copy-ready summaries and objectives by situation — graduate, career changer, returning parent, senior specialist, first-time manager — with notes on which one fits and what to change.'
+                : 'Write a professional summary, an entry-level objective or a LinkedIn headline from your job title, experience and skills, then send it straight into the builder.'}
             </p>
           </div>
 
@@ -492,6 +498,87 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
           </div>
         </div>
       </div>
+
+      {/* URL-specific guidance: the library page explains selection, the tool
+          page explains what it produces. */}
+      {isLibrary ? (
+        <section className="space-y-4 p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            Which summary template fits your situation
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            A summary answers &ldquo;what do you bring to this job&rdquo; with evidence. An objective answers &ldquo;why are
+            you here&rdquo; when you have no directly relevant history. Pick by what you can prove, not by seniority.
+          </p>
+          <div className="space-y-3 text-xs">
+            {[
+              {
+                when: 'Final-year student or recent graduate',
+                pick: 'Objective, two sentences: the role you are applying for, the degree or project that qualifies you, and one concrete thing you did. A summary would have to invent experience you do not have.',
+              },
+              {
+                when: 'Changing sector or function',
+                pick: 'Objective that names the transfer explicitly: what you did before, the skill that carries over, and the role you want next. Do not hide the change; explain it in one line.',
+              },
+              {
+                when: 'Returning after a career break',
+                pick: 'Short summary that leads with your strongest pre-break achievement and dates the break plainly. Recruiters find gaps anyway; naming it removes the guesswork.',
+              },
+              {
+                when: 'Experienced specialist, same field',
+                pick: 'Summary, three sentences, weighted to measurable outcomes and the tools or methods you are known for. This is the case where numbers do the most work.',
+              },
+              {
+                when: 'First management role',
+                pick: 'Summary that combines one delivery achievement with one people or process result (team size, handover, review cycle). Avoid claiming leadership you cannot evidence.',
+              },
+            ].map((row) => (
+              <div key={row.when} className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+                <span className="font-bold text-neutral-900 dark:text-neutral-100 block">{row.when}</span>
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{row.pick}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 pt-2">
+            Editing a template so it sounds like you
+          </h3>
+          <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <li>Replace the job title with the employer&rsquo;s own wording when the advert uses a different term for the same role.</li>
+            <li>Swap generic adjectives (&ldquo;results-driven&rdquo;, &ldquo;passionate&rdquo;) for one number, tool or outcome you can defend.</li>
+            <li>Cut any sentence that would still be true if you changed the company name; it is not saying anything about you.</li>
+            <li>Keep it to the length the template shows. A summary that runs to five lines is read as a paragraph, not a summary.</li>
+          </ul>
+        </section>
+      ) : (
+        <section className="space-y-4 p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            What the generator produces
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Input</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Target job title, years of experience, industry, two or three skills, and whether you want a summary,
+                an objective or a headline. Everything stays in the browser.
+              </p>
+            </div>
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Output</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Three variants at different lengths, each with a keyword-match estimate you can use to choose
+                between them, and one-click copy or insertion into the resume builder.
+              </p>
+            </div>
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Limit</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                The score is a keyword comparison, not a prediction from any employer&rsquo;s system. The text assembles
+                your facts; it cannot verify them.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* =========================================================================
           TAB 1: INTERACTIVE GENERATOR VIEW
