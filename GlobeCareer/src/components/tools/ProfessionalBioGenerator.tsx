@@ -1013,7 +1013,135 @@ export const ProfessionalBioGenerator: React.FC<{
           )}
         </div>
       )}
-      {/* Editorial guidance: what the generator produces and how to use it */}
+      {/* Editorial guidance. The two URLs answer different questions, so the
+          sections below are deliberately not shared: the tool page explains what
+          the generator does with your input, the library page explains how to
+          adapt ready-written prose. */}
+      {isLibrary ? (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+          <div className="max-w-4xl space-y-10">
+            <div className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                Turning a template into your own bio in four edits
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                A template is a shape, not a finished statement about you. These four edits are what separates a
+                published bio from a stock paragraph.
+              </p>
+              <ol className="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                <li>
+                  <strong>Replace the role, organisation and place</strong> with the ones you actually hold. Keep the
+                  sentence rhythm; that is the part the template got right.
+                </li>
+                <li>
+                  <strong>Swap the described achievement for one of yours</strong>, with a number if you have one. A
+                  template&rsquo;s figure is an illustration of the shape, never your result.
+                </li>
+                <li>
+                  <strong>Delete what does not apply</strong> rather than inventing a substitute. A shorter truthful bio
+                  beats a longer padded one, and readers notice the padding.
+                </li>
+                <li>
+                  <strong>Read it aloud, then check tense and voice.</strong> Present tense for your current role, past
+                  for earlier ones; first person on your own profile, third person where an organiser is introducing you.
+                </li>
+              </ol>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                Before and after: one template, one person
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Both versions are fictional and written for comparison, so look at the edits rather than the wording.
+              </p>
+              <div className="grid grid-cols-1 gap-3">
+                <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-500">Before &mdash; the template as written</span>
+                  <p className="mt-1.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                    &ldquo;A results-driven marketing professional with 10+ years of experience across B2B and B2C
+                    markets, passionate about delivering innovative campaigns that drive growth and build brand
+                    awareness. Proven track record of leading cross-functional teams to exceed targets.&rdquo;
+                  </p>
+                </div>
+                <div className="p-4 bg-white dark:bg-neutral-900 border border-emerald-200 dark:border-emerald-900 rounded-xl">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">After &mdash; four edits, same person</span>
+                  <p className="mt-1.5 text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                    &ldquo;I run lifecycle marketing for a B2B software company in Utrecht, where I look after the email
+                    and in-product messages new customers see in their first 90 days. Last year that work cut
+                    trial-to-paid drop-off by about a fifth. Before this I spent six years in consumer retail marketing,
+                    which is where I learned to test copy against real buyers instead of opinions.&rdquo;
+                  </p>
+                </div>
+              </div>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                The second version is shorter and names one channel, one place and one result. Every claim in it is
+                something the person could answer a question about.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                Reusing one bio across platforms
+              </h2>
+              <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                <li><strong>Shorten, do not fork.</strong> The same facts at 50 and 120 words stay recognisably one person; two rewritten versions start to disagree with each other.</li>
+                <li><strong>Your own profile is first person.</strong> LinkedIn, a portfolio or a personal site reads as you talking, in the present tense.</li>
+                <li><strong>Someone else&rsquo;s introduction is third person.</strong> Conference programmes, press pages and team pages are read aloud or quoted by a third party.</li>
+                <li><strong>Keep one source of truth for numbers and dates</strong>, and update every version on the day a role changes. Stale copies are the most common reason a bio contradicts a CV.</li>
+              </ul>
+            </div>
+
+            <div className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+                Bio templates: common questions
+              </h2>
+              <div className="divide-y divide-neutral-200 dark:divide-neutral-800 border-y border-neutral-200 dark:border-neutral-800">
+                {[
+                  {
+                    q: 'Can I use one template on LinkedIn and in a conference programme?',
+                    a: 'Yes, but change the voice and the length. LinkedIn reads best in the first person at about 120 words; a programme introduction is third person and closer to 50–80 words. Reuse the facts, not the sentence.'
+                  },
+                  {
+                    q: 'What if my role is not in the library?',
+                    a: 'Pick the closest adjacent role and rewrite the nouns: an operations analyst can start from the analyst template, a support lead from the customer-facing one. If the structure still fights your work, build the bio from your own facts in the generator instead of forcing a template.'
+                  },
+                  {
+                    q: 'The template contains a percentage. Can I keep it?',
+                    a: 'No. Every figure in a published bio has to come from your own work, because you are the person who will be asked about it. Replace it with your number or delete the sentence that carried it.'
+                  },
+                  {
+                    q: 'Can I combine two templates?',
+                    a: 'Yes — an opening from one and a proof point from another is a normal way to build a bio. Keep one voice and one tense throughout, otherwise the seam shows in the first paragraph.'
+                  },
+                  {
+                    q: 'Do I have to credit GlobeCareer?',
+                    a: 'No. Edit and publish the result freely. The templates are starting points, and the accuracy of the published bio is yours.'
+                  }
+                ].map((item) => (
+                  <details key={item.q} className="group py-3">
+                    <summary className="cursor-pointer list-none flex items-start justify-between gap-3 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                      <span>{item.q}</span>
+                      <span className="text-neutral-400 group-open:rotate-45 transition-transform shrink-0">+</span>
+                    </summary>
+                    <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                      {item.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
+
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Would you rather start from your own facts than from prose? The{' '}
+              <a href="/bio-generator" className="font-semibold text-blue-600 dark:text-blue-400 underline">
+                professional bio generator
+              </a>{' '}
+              turns your role, achievements and preferred voice into three lengths you can edit.
+            </p>
+          </div>
+        </section>
+      ) : (
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
         <div className="max-w-4xl space-y-10">
           <div className="space-y-3">
@@ -1027,6 +1155,13 @@ export const ProfessionalBioGenerator: React.FC<{
               You choose a tone (professional, executive, creative, friendly or academic) and whether the bio speaks in
               the first person ("I lead...") or the third person ("She leads..."). Output is text you can edit inline
               and download as a plain text file.
+            </p>
+            <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Prefer to start from finished prose? The{' '}
+              <a href="/bio-templates" className="font-semibold text-blue-600 dark:text-blue-400 underline">
+                bio template library
+              </a>{' '}
+              has ready-written bios by role and seniority that you can adapt.
             </p>
           </div>
 
@@ -1147,6 +1282,7 @@ export const ProfessionalBioGenerator: React.FC<{
           </div>
         </div>
       </section>
+      )}
 
     </div>
   );

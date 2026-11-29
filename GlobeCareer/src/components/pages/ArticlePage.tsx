@@ -249,6 +249,24 @@ export const ArticlePage: React.FC<{ slug: string } & NavigateProps> = ({ slug, 
           </section>
         )}
 
+        {/* Country guides: rendered only where the article's question is market-specific */}
+        {article.relatedCountries?.length ? (
+          <section className="mt-12">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white mb-4 flex items-center gap-2">
+              <BookOpen className="w-4 h-4 text-blue-600 dark:text-blue-400" /> Country guides for this question
+            </h2>
+            <ul className="space-y-2">
+              {article.relatedCountries.map((item) => (
+                <li key={item.href} className="text-sm leading-6">
+                  <a href={item.href} className="font-semibold text-blue-700 dark:text-blue-300 underline">
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         {/* Related */}
         {related.length > 0 && (
           <section className="mt-12">
