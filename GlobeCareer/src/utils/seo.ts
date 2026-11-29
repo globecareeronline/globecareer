@@ -1487,7 +1487,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
   'resume-map': () => ({
     title: 'Resume Map – Global CV Standards by Country | GlobeCareer',
-    description: 'Explore interactive international CV standards across 47 countries. Compare photo rules, US Letter vs A4 paper sizes, and regional hiring regulations.',
+    description: 'Map CV standards across 47 countries: document names, page limits, photo rules, US Letter vs A4 paper, and date formats, with a country guide for each.',
     canonicalPath: '/resume-map',
     ogType: 'website',
     keywords: [
