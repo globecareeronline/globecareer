@@ -14,7 +14,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     slug: 'europass-cv-format-explained',
     cluster: 'european-cv',
     h1: 'The Europass CV Format Explained, and How to Build an Equivalent One',
-    seoTitle: 'Europass CV Format Explained: Structure, Sections and Alternatives',
+    seoTitle: 'Europass CV Format: Structure and Alternatives',
     description:
       'How the Europass CV is organised section by section, when European employers actually expect it, and how to produce an equivalent CV in a normal template.',
     primaryKeyword: 'europass cv format',
@@ -319,7 +319,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     h1: 'EU CV Format vs a US Resume: What Actually Changes',
     seoTitle: 'EU CV vs US Resume: The Real Differences That Matter',
     description:
-      'A side-by-side comparison of the European CV and the US resume — length, photo, personal data, education, languages, paper size — and what to change before applying.',
+      'European CV and US resume compared: length, photo, personal data, education, languages and paper size, and what to change before you apply.',
     primaryKeyword: 'eu cv format',
     keywords: ['european union cv format', 'eu resume format', 'eu resume', 'european resume', 'us resume vs european cv'],
     intent: 'informational',
@@ -445,7 +445,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     h1: 'Italian CV Format (Curriculum Vitae Europeo): A Practical Guide',
     seoTitle: 'Italian CV Format: Structure, Privacy Clause and Photo Rules',
     description:
-      'How an Italian curriculum vitae is structured, the privacy authorisation line Italian recruiters expect, photo conventions, and how to apply in Italian or English.',
+      'How an Italian curriculum vitae is structured, the privacy authorisation line recruiters expect, photo conventions, and how to apply.',
     primaryKeyword: 'curriculum vitae europeo',
     keywords: ['cv europeo', 'cv italiano', 'italian cv format', 'curriculum vitae formato europeo'],
     intent: 'informational',

@@ -190,7 +190,20 @@ export function generateSampleResume(countryId: string, persona: SamplePersonaTy
         startDate: persona === 'graduate' ? '2019-09' : '2012-09',
         endDate: persona === 'graduate' ? '2023-05' : '2016-06',
         isCurrent: false,
-        gradeOrHonors: country.id === 'uk' ? 'First Class Honours' : (country.id === 'us' ? 'GPA: 3.85 / 4.0' : 'Grade: 1.3 (Sehr gut)'),
+        // Grading is a national convention, not a universal one: a German
+        // "1.3 (sehr gut)" on a Polish or Japanese sample is simply wrong.
+        gradeOrHonors:
+          country.id === 'de' || country.id === 'at' || country.id === 'ch'
+            ? 'Grade: 1.3 (sehr gut)'
+            : country.id === 'uk'
+              ? 'First Class Honours'
+              : country.id === 'us' || country.id === 'ca'
+                ? 'GPA: 3.85 / 4.0'
+                : country.id === 'fr'
+                  ? 'Mention: Très bien'
+                  : country.id === 'nl'
+                    ? 'Cum laude'
+                    : 'Graduated with distinction',
         highlights: [
           'Dean’s List Academic Honors',
           'Published thesis on Distributed Systems Resilience'

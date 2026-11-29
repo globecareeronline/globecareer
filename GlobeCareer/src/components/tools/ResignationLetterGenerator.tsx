@@ -135,6 +135,9 @@ export const ResignationLetterGenerator: React.FC<ResignationLetterGeneratorProp
   initialTab = 'generator'
 }) => {
   const [activeTab, setActiveTab] = useState<'generator' | 'templates'>(initialTab);
+  // Two URLs, one component: /resignation-letter-templates is the library and
+  // /resignation-letter is the tool. The copy is chosen from the URL opened.
+  const isLibrary = initialTab === 'templates';
   const [formData, setFormData] = useState<ResignationFormData>(INITIAL_FORM);
   const [generatedLetter, setGeneratedLetter] = useState<string>('');
   const [copied, setCopied] = useState<boolean>(false);
@@ -385,10 +388,12 @@ export const ResignationLetterGenerator: React.FC<ResignationLetterGeneratorProp
               <span>Professional Career Transition</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
-              Resignation Letter Generator
+              {isLibrary ? 'Resignation Letter Templates by Situation' : 'Resignation Letter Generator'}
             </h1>
             <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-              Create respectful, legally structured resignation letters for two weeks' notice, career transitions, international relocations, and formal retirements. 100% free with clean formatting and printable export.
+              {isLibrary
+                ? 'Ready-to-edit notice letters for the situations people actually resign in: standard two weeks, immediate departure, end of a fixed-term contract, retirement, relocation and probation.'
+                : 'Write a resignation letter from your last working day, notice period and reason for leaving. The letter is produced in your browser and downloads as a printable document.'}
             </p>
           </div>
 
@@ -421,6 +426,92 @@ export const ResignationLetterGenerator: React.FC<ResignationLetterGeneratorProp
           </div>
         </div>
       </div>
+
+      {/* URL-specific guidance: the library page explains which notice letter a
+          situation needs, the tool page explains what it writes. */}
+      {isLibrary ? (
+        <section className="space-y-4 p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl no-print">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            Which notice letter you need
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            The situation decides three things: what notice you give, whether you name a reason at all, and how much
+            you offer to hand over. Choose the letter that matches your case, then edit the dates and names.
+          </p>
+          <div className="space-y-3 text-xs">
+            {[
+              {
+                when: 'Standard resignation with notice',
+                pick: 'Title, resignation sentence, notice period, final working day, brief thanks, handover offer, signature. The version that fits most situations.',
+              },
+              {
+                when: 'Leaving immediately or on short notice',
+                pick: 'Name the final day directly and state your contractual or statutory position without apologising for it. Keep the tone factual: a letter that argues invites the argument.',
+              },
+              {
+                when: 'Fixed-term contract ending',
+                pick: 'Confirm the end date and that you will not be seeking renewal, unless you want a renewal discussion. This is a courtesy note more than a resignation.',
+              },
+              {
+                when: 'Retirement',
+                pick: 'Same structure as a standard letter, with the retirement date stated and any transition or knowledge-transfer support offered explicitly.',
+              },
+              {
+                when: 'Relocating for a new role abroad',
+                pick: 'Give the last working day and keep the reason general (&ldquo;relocating&rdquo;) unless you want to name the new employer. Many contracts do not require you to disclose it.',
+              },
+              {
+                when: 'Resigning during probation',
+                pick: 'Check the notice period in your contract first; probation terms are often shorter than the standard clause. State the clause you are relying on in one line.',
+              },
+            ].map((row) => (
+              <div key={row.when} className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+                <span className="font-bold text-neutral-900 dark:text-neutral-100 block">{row.when}</span>
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{row.pick}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 pt-2">
+            What every resignation letter must contain
+          </h3>
+          <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <li>Your position and the employer, so it can be placed on file without ambiguity.</li>
+            <li>A clear statement of resignation and the date it takes effect.</li>
+            <li>The last working day written as a date, not as &ldquo;two weeks from today&rdquo;.</li>
+            <li>A handover offer that is specific enough to act on, or an explicit statement that none is needed.</li>
+            <li>A signature and date; a printed copy for HR is still common even where email is accepted.</li>
+          </ul>
+        </section>
+      ) : (
+        <section className="space-y-4 p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl no-print">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            What the letter generator does
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Input</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Your name and role, the employer, the last working day, your notice period and optionally a reason.
+                Nothing leaves the browser.
+              </p>
+            </div>
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Output</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                A formatted letter with the dates in place, which you can copy, print or download and then edit
+                before sending.
+              </p>
+            </div>
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Limit</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                It does not interpret your contract. Notice periods, garden leave and payment in lieu depend on the
+                agreement you signed and on local law; check yours before you send.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* =========================================================================
           TAB 1: INTERACTIVE GENERATOR VIEW

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { getCountryById, getCountriesByRegion } from '../../data/countries';
 import { getCountryInsight } from '../../data/countryInsights';
 import { generateSampleResume, SamplePersonaType } from '../../data/sampleResumes';
-import { ResumeRenderer } from '../templates/ResumeRenderer';
 import { exportResumeToDocx } from '../../utils/docxExport';
 import { 
   ArrowLeft, ArrowRight, ShieldCheck, AlertTriangle, 
@@ -461,12 +460,71 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
 
           {/* Fictional Demonstration Notice */}
           <div className="text-[11px] text-neutral-400 italic text-center">
-            * All names and companies shown below are fictional demonstration data created to illustrate {country.name} formatting standards.
+            * The name and employer in this sample are fictional; the formatting rules it
+            demonstrates are {country.name}&rsquo;s.
           </div>
 
-          {/* Scaled Rendered Resume Preview */}
-          <div className="bg-neutral-200 dark:bg-neutral-800 p-4 rounded-2xl overflow-hidden shadow-inner flex justify-center">
-            <ResumeRenderer data={sampleResume} scale={0.52} className="origin-top" />
+          {/* Country-specific sample preview.
+
+              The full sample document is deliberately not rendered here. The same
+              fictional CV on all 47 country pages made every guide share several
+              hundred identical words, which is duplicate content and explains
+              nothing local: a reader needs the rules for this market, not the
+              same document 47 times. What is shown instead is the opening
+              statement plus the formatting decisions this market actually
+              changes. The complete sample still downloads as DOCX and opens in
+              the builder. */}
+          <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-5 space-y-4">
+            <div className="space-y-2">
+              <h2 className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                Formatting rules applied in this {country.cvTerminology} sample
+              </h2>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[11px]">
+                <div className="flex justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800 pb-1">
+                  <dt className="text-neutral-500">Document name</dt>
+                  <dd className="font-semibold text-neutral-800 dark:text-neutral-200 text-right">{country.cvTerminology}</dd>
+                </div>
+                <div className="flex justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800 pb-1">
+                  <dt className="text-neutral-500">Expected length</dt>
+                  <dd className="font-semibold text-neutral-800 dark:text-neutral-200 text-right">{country.standardLength}</dd>
+                </div>
+                <div className="flex justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800 pb-1">
+                  <dt className="text-neutral-500">Paper size</dt>
+                  <dd className="font-semibold text-neutral-800 dark:text-neutral-200 text-right">{country.paperSize.toUpperCase()}</dd>
+                </div>
+                <div className="flex justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800 pb-1">
+                  <dt className="text-neutral-500">Date format</dt>
+                  <dd className="font-semibold text-neutral-800 dark:text-neutral-200 text-right">{country.dateFormatExample}</dd>
+                </div>
+                <div className="flex justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800 pb-1">
+                  <dt className="text-neutral-500">Photograph</dt>
+                  <dd className="font-semibold text-neutral-800 dark:text-neutral-200 text-right capitalize">{country.photoRule}</dd>
+                </div>
+                <div className="flex justify-between gap-3 border-b border-neutral-100 dark:border-neutral-800 pb-1">
+                  <dt className="text-neutral-500">Spelling</dt>
+                  <dd className="font-semibold text-neutral-800 dark:text-neutral-200 text-right">{country.spellingVariant}</dd>
+                </div>
+              </dl>
+            </div>
+
+            {country.keyHiringNuances?.length ? (
+              <div className="space-y-1.5">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                  What changes for {country.name}
+                </span>
+                <ul className="list-disc pl-4 space-y-1 text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  {country.keyHiringNuances.slice(0, 4).map((nuance) => (
+                    <li key={nuance}>{nuance}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            <p className="text-[11px] text-neutral-400 leading-relaxed">
+              The complete sample &mdash; experience, education and skills blocks in this
+              format &mdash; opens in the builder, and the DOCX download above contains the full
+              document.
+            </p>
           </div>
 
           <div className="pt-2">

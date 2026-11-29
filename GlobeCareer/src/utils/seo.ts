@@ -24,7 +24,7 @@ const OG_IMAGE_PATH = '/og-image.png';
 export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => PageSEOMetadata> = {
   home: () => ({
     title: 'GlobeCareer – Build Your Global Career. Stand Out Anywhere.',
-    description: 'Free international career platform. Create ATS-friendly resumes, cover letters, recommendation letters, outreach emails, and interview preparation for 47 countries.',
+    description: 'Free international career platform: ATS-friendly resumes, cover letters, recommendation letters, outreach emails and interview preparation for 47 countries.',
     canonicalPath: '/',
     ogType: 'website',
     keywords: [
@@ -73,7 +73,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   builder: () => ({
-    title: 'Free Resume Builder – ATS-Friendly CV Formatter | GlobeCareer',
+    title: 'Free Resume Builder – ATS-Friendly CV | GlobeCareer',
     description: 'Build and format your professional resume with real-time ATS keyword matching, section guidelines, and instant free vector PDF and DOCX downloads.',
     canonicalPath: '/resume-builder',
     ogType: 'website',
@@ -101,8 +101,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   guides: () => ({
-    title: 'CV Standards & Hiring Rules Across 47 Countries | GlobeCareer',
-    description: 'Explore verified CV formats, photo rules, paper sizes, and legal hiring standards across 47 nations, including US, UK, Canada, India, Pakistan, Brazil, and Germany.',
+    title: 'CV Rules & Standards Across 47 Countries | GlobeCareer',
+    description: 'CV formats, photo rules, paper sizes and hiring conventions across 47 countries, from the US and UK to India, Brazil and Germany, with sources.',
     canonicalPath: '/country-guides',
     ogType: 'website',
     keywords: [
@@ -172,7 +172,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
     if (countryId === 'de') {
       return {
-        title: 'German CV Format (Tabellarischer Lebenslauf Guide) | GlobeCareer',
+        title: 'German CV Format (Lebenslauf Guide) | GlobeCareer',
         description: 'Comprehensive guide to the German Tabellarischer Lebenslauf: optional Bewerbungsfoto placement, chronological structure, and DIN A4 formatting standards.',
         canonicalPath: '/country/de',
         ogType: 'article',
@@ -206,7 +206,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
     if (countryId === 'au') {
       return {
-        title: 'Australian Resume Format & CV Template Guide | GlobeCareer',
+        title: 'Australian Resume & CV Format Guide | GlobeCareer',
         description: 'Complete guide to Australian CV formatting: 2–3 page standard length, key achievements, reference norms, and International A4 paper sizing.',
         canonicalPath: '/country/au',
         ogType: 'article',
@@ -223,7 +223,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
     if (countryId === 'in') {
       return {
-        title: 'India Resume & CV Format Guide (2-Page Standard) | GlobeCareer',
+        title: 'India Resume & CV Format Guide (2 Pages) | GlobeCareer',
         description: 'Complete guide to Indian CV formatting: 2–3 page IT and tech resumes, notice period highlights, academic achievements, and A4 standards.',
         canonicalPath: '/country/in',
         ogType: 'article',
@@ -240,7 +240,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
     if (countryId === 'pk') {
       return {
-        title: 'Pakistan CV Format & Resume Guide (2-Page Standard) | GlobeCareer',
+        title: 'Pakistan CV Format & Resume Guide (2 Pages) | GlobeCareer',
         description: 'Master the standard Pakistani CV format: 2-page professional layout, education & division conventions, notice period, and ATS compatibility.',
         canonicalPath: '/country/pk',
         ogType: 'article',
@@ -257,7 +257,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
     if (countryId === 'bd') {
       return {
-        title: 'Bangladesh CV Format & Standard Resume Guide | GlobeCareer',
+        title: 'Bangladesh CV & Resume Format Guide | GlobeCareer',
         description: 'Official Bangladeshi CV conventions: 2-page structured format, passport photograph norms, SSC/HSC and university CGPA layout, and references.',
         canonicalPath: '/country/bd',
         ogType: 'article',
@@ -342,7 +342,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
     if (countryId === 'ru') {
       return {
-        title: 'Russia Резюме Format & hh.ru Standards Guide | GlobeCareer',
+        title: 'Russia Резюме Format & hh.ru Guide | GlobeCareer',
         description: 'Complete guide to Russian резюме standards: 1–2 page professional format, photo conventions, metro station location, and quantified achievements.',
         canonicalPath: '/country/ru',
         ogType: 'article',
@@ -357,7 +357,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
       };
     }
     return {
-      title: `${c.name} CV & Resume Format Guide | GlobeCareer`,
+      title: `${c.name} CV & Resume Guide | GlobeCareer`,
       description: `Official hiring guidelines for ${c.name}: ${c.photoRule === 'discouraged' ? 'Photo discouraged' : c.photoRule === 'standard' ? 'Photo customary' : 'Photo optional'}, standard length ${c.standardLength}, ${c.paperSize.toUpperCase()} paper size.`,
       canonicalPath: `/country/${c.id}`,
       ogType: 'article',
@@ -373,7 +373,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   },
 
   templates: () => ({
-    title: 'Free Resume Templates (Word & PDF, ATS-Ready) | GlobeCareer',
+    title: 'Free Resume Templates (Word, PDF, ATS) | GlobeCareer',
     description: 'Download free Microsoft Word (.docx) and Google Docs resume templates, plus country-specific photo CV layouts for 47 countries. Single-column, ATS-safe.',
     canonicalPath: '/templates',
     ogType: 'website',
@@ -479,7 +479,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   },
 
   'ats-guide': () => ({
-    title: 'ATS Resume Optimization Handbook & Checklist | GlobeCareer',
+    title: 'ATS Resume Handbook & Checklist | GlobeCareer',
     description: 'Understand how Applicant Tracking Systems parse resumes. Learn parsing mechanics, avoid formatting pitfalls, and follow our verified ATS checklist.',
     canonicalPath: '/ats-guide',
     ogType: 'article',
@@ -591,7 +591,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'bio-generator': () => ({
-    title: 'Professional Bio Generator – Free LinkedIn Bios | GlobeCareer',
+    title: 'Professional Bio Generator – LinkedIn Bios | GlobeCareer',
     description: 'Generate 50, 120 or 200-word professional bios for LinkedIn, portfolios, speaker pages and press kits. Five tones, first or third person, free.',
     canonicalPath: '/bio-generator',
     ogType: 'website',
@@ -620,8 +620,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'summary-generator': () => ({
-    title: 'Free Resume Summary Generator – 3 ATS Profiles in 10s | GlobeCareer',
-    description: 'Generate ATS-optimized professional resume summaries tailored to your target job title, experience level, and key skills. 1-click copy & direct builder insertion.',
+    title: 'Resume Summary Generator – 3 ATS Profiles | GlobeCareer',
+    description: 'Write three ATS-ready resume summaries from your job title, experience level and skills, then copy one or insert it into the builder in a click.',
     canonicalPath: '/summary-generator',
     ogType: 'website',
     keywords: [
@@ -703,7 +703,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'summary-templates': () => ({
-    title: 'Resume Summary & Career Objective Templates | GlobeCareer',
+    title: 'Resume Summary & Objective Templates | GlobeCareer',
     description: '18+ ATS-tested resume summaries, entry-level career objectives, and LinkedIn headline templates across Tech, Design, Finance, Healthcare, and Operations.',
     canonicalPath: '/summary-templates',
     ogType: 'website',
@@ -778,8 +778,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   jobs: () => ({
-    title: 'Verified International Jobs & Visa Sponsorship | GlobeCareer',
-    description: 'Discover verified international positions and remote opportunities across the US, UK, Canada, and Australia with anti-scam authenticity verification.',
+    title: 'How We Verify International Job Listings | GlobeCareer',
+    description: 'Why we publish only vacancies confirmed on the employer’s own site, how each listing is checked, and where to search official government job portals.',
     canonicalPath: '/jobs',
     ogType: 'website',
     keywords: [
@@ -792,9 +792,9 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      name: 'Verified International Job Opportunities',
+      name: 'International job listings and verification policy',
       url: `${BASE_DOMAIN}/jobs`,
-      description: 'Hand-screened international and remote jobs with verified employer authenticity and canonical career application links.'
+      description: 'The checks a vacancy must pass before it is published here, what happens when a listing cannot be re-confirmed, and the official job portals for each market.'
     }
   }),
 
@@ -825,7 +825,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'recommendation-letter': () => ({
-    title: 'Free Recommendation Letter Generator & Builder | GlobeCareer',
+    title: 'Free Recommendation Letter Generator | GlobeCareer',
     description: 'Generate structured, professional letters of recommendation for employment, graduate school, scholarships, and international visas. 100% free.',
     canonicalPath: '/recommendation-letter',
     ogType: 'website',
@@ -852,7 +852,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'email-generator': () => ({
-    title: 'Job Application Email Generator – 5 Outreach Formats | GlobeCareer',
+    title: 'Job Application Email Generator (5 Formats) | GlobeCareer',
     description: 'Write job application emails, recruiter outreach, referral requests, follow-ups and networking notes, with subject lines. Export as .eml, DOCX or TXT.',
     canonicalPath: '/email-generator',
     ogType: 'website',
@@ -879,7 +879,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'interview-prep': () => ({
-    title: 'Interview Preparation: STAR Method & Practice | GlobeCareer',
+    title: 'Interview Preparation: STAR Method | GlobeCareer',
     description: 'Master behavioral and role-specific interviews with question frameworks, country-specific hiring tips, STAR answer builder, and mock interview practice.',
     canonicalPath: '/interview-prep',
     ogType: 'website',
@@ -906,7 +906,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'ats-checker': () => ({
-    title: 'Free ATS Resume Checker & Job Description Matcher | GlobeCareer',
+    title: 'ATS Resume Checker & Job Match Score | GlobeCareer',
     description: 'Scan your resume against any job description. Transparent keyword matching, formatting diagnostics, and missing skill suggestions.',
     canonicalPath: '/ats-checker',
     ogType: 'website',
@@ -971,7 +971,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   about: () => ({
-    title: 'About GlobeCareer – Mission & International Hiring Standards',
+    title: 'About GlobeCareer – Mission and Editorial Standards',
     description: 'Learn about GlobeCareer’s privacy-by-design mission to bridge global talent with country-specific hiring regulations and formatting standards.',
     canonicalPath: '/about',
     structuredData: {
@@ -1031,7 +1031,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'european-cv-format': () => ({
-    title: 'European CV Format & EU Templates (A4 & CEFR) | GlobeCareer',
+    title: 'European CV Format: A4, CEFR & Templates | GlobeCareer',
     description: 'Create a standardized European Union CV. Includes ISO A4 dimensions, CEFR language grids, country photo rules, and instant free vector PDF export.',
     canonicalPath: '/european-cv-format',
     ogType: 'article',
@@ -1079,7 +1079,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'resume-skills': () => ({
-    title: 'Top Skills for Resume: Hard, Soft & Technical | GlobeCareer',
+    title: 'Top Skills for a Resume: Hard & Soft | GlobeCareer',
     description: 'Discover verified hard skills, soft skills, and technical proficiencies for resumes by industry. Includes ATS formatting rules and instant builder insertion.',
     canonicalPath: '/resume-skills',
     ogType: 'article',
@@ -1127,7 +1127,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'cv-vs-resume': () => ({
-    title: 'CV vs Resume: Key Differences by Country & Length | GlobeCareer',
+    title: 'CV vs Resume: Differences by Country | GlobeCareer',
     description: 'Understand the difference between a CV and a resume. Complete breakdown of US 1-page standards, European 2-page formats, paper sizes, and photo rules.',
     canonicalPath: '/cv-vs-resume',
     ogType: 'article',
@@ -1175,7 +1175,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'resume-word-counter': () => ({
-    title: 'Resume Word Counter – Length & ATS Analyzer | GlobeCareer',
+    title: 'Resume Word Counter – Length Analyzer | GlobeCareer',
     description: 'Free online resume word counter. Check word count, character count, recruiter reading time, action verb density, and 1-page vs 2-page fit instantly.',
     canonicalPath: '/resume-word-counter',
     ogType: 'website',
@@ -1231,7 +1231,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
   'resume-bullet-generator': () => ({
     title: 'Resume Bullet Point Generator – X-Y-Z Formula | GlobeCareer',
-    description: 'Generate high-impact, quantifiable resume bullets using the Google X-Y-Z and PAR formulas. Transform passive job duties into ATS-optimized achievement statements.',
+    description: 'Turn passive job duties into measurable resume bullets with the Google X-Y-Z and PAR formulas, ready to copy into any CV.',
     canonicalPath: '/resume-bullet-generator',
     ogType: 'website',
     keywords: [
@@ -1331,7 +1331,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'references-on-resume': () => ({
-    title: 'References on a Resume: Should You Include Them? | GlobeCareer',
+    title: 'References on a Resume: Include Them? | GlobeCareer',
     description: 'Learn why you should not put references on a resume, how to create a professional standalone reference sheet, and copy email request templates.',
     canonicalPath: '/references-on-resume',
     ogType: 'article',
@@ -1377,62 +1377,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
     }
   }),
 
-  'objective-generator': () => ({
-    title: 'Resume Objective Generator – Free ATS Objectives | GlobeCareer',
-    description: 'Create tailored, ATS-friendly resume objectives for entry-level jobs, internships, graduates and career pivots, generated instantly and free.',
-    canonicalPath: '/resume-objective-generator',
-    ogType: 'website',
-    keywords: [
-      'resume objective generator',
-      'free resume objective generator',
-      'career objective generator',
-      'entry level resume objective',
-      'student resume objective generator',
-      'ats resume objective'
-    ],
-    structuredData: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'WebApplication',
-          name: 'GlobeCareer Resume Objective Generator',
-          url: `${BASE_DOMAIN}/resume-objective-generator`,
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'All',
-          description: 'Interactive resume objective generator engineered for entry-level candidates, students, and career changers.',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD'
-          }
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'What is the difference between a resume summary and a resume objective?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'A resume summary highlights past achievements and quantifiable metrics for experienced professionals (3+ years). A resume objective focuses on transferable skills, education, and the future value an entry-level candidate or career changer will deliver to the employer.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'How long should a resume objective be?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'A resume objective should be 2 to 3 concise sentences (30 to 50 words) that state the target role, core hard skills or degree, and the specific value offered to the company.'
-              }
-            }
-          ]
-        }
-      ]
-    }
-  }),
-
   'phrase-generator': () => ({
-    title: 'Free Resume Phrase Generator – 80+ Power Action Phrases | GlobeCareer',
+    title: 'Resume Phrase Generator – 80+ Action Phrases | GlobeCareer',
     description: 'Generate high-impact, quantifiable resume phrases and action statements across leadership, engineering, sales, analytics, and operations. 100% free.',
     canonicalPath: '/resume-phrase-generator',
     ogType: 'website',
@@ -1540,7 +1486,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'resume-map': () => ({
-    title: 'Online Resume Map – Global CV Standards by Country | GlobeCareer',
+    title: 'Resume Map – Global CV Standards by Country | GlobeCareer',
     description: 'Explore interactive international CV standards across 47 countries. Compare photo rules, US Letter vs A4 paper sizes, and regional hiring regulations.',
     canonicalPath: '/resume-map',
     ogType: 'website',
@@ -1596,7 +1542,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   blog: () => ({
     title: 'Career Guides: European CVs & Applications | GlobeCareer',
     description:
-      'Practical guides to European CV formats, qualification frameworks and cross-border applications, written for people applying outside the country where they studied.',
+      'Practical guides to European CV formats, qualification frameworks and cross-border applications for people applying outside their home country.',
     canonicalPath: '/blog',
     ogType: 'website',
     keywords: ['cv guides', 'european cv advice', 'job application guides', 'career guides europe'],
