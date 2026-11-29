@@ -733,18 +733,9 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
                 />
 
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 text-center leading-relaxed">
-                  Need just one statement?{' '}
-                  <a
-                    href="/resume-objective-generator"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate?.('objective-generator');
-                    }}
-                    className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-                  >
-                    Open the Resume Objective Generator
-                  </a>
-                  {' '}for entry-level and career-change objectives.
+                  Writing an entry-level or career-change statement instead? Pick{' '}
+                  <strong className="text-neutral-700 dark:text-neutral-300">Career Objective</strong> as the
+                  statement type in the profile parameters above and the same form produces it.
                 </p>
               </div>
             </div>

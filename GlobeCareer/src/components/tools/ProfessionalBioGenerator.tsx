@@ -61,6 +61,11 @@ export const ProfessionalBioGenerator: React.FC<{
   onNavigate?: (page: string) => void;
 }> = ({ initialView, initialTab, onNavigate }) => {
   const [activeTab, setActiveTab] = useState<'generator' | 'templates'>(initialTab || initialView || 'generator');
+  // There are two URLs and one component: /bio-templates is the template
+  // library, /bio-generator is the tool. The reading copy below is chosen from
+  // the URL that was opened, not from the tab the reader clicks, so the two
+  // pages answer two different questions instead of repeating one page twice.
+  const isLibrary = (initialTab || initialView) === 'templates';
   const [formData, setFormData] = useState<BioFormData>(INITIAL_FORM);
   const [generatedBio, setGeneratedBio] = useState<{
     short: string;
@@ -286,10 +291,12 @@ export const ProfessionalBioGenerator: React.FC<{
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
-              Professional Bio Generator &amp; Templates
+              {isLibrary ? 'Professional Bio Templates and Examples' : 'Professional Bio Generator'}
             </h1>
             <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed mt-1">
-              Create executive biographies, LinkedIn "About" profiles, conference speaker bios, and portfolio introductions. 100% free with 15+ industry templates, multiple length variations, and one-click export.
+              {isLibrary
+                ? 'Copy-ready bios by situation — LinkedIn About, conference introduction, portfolio page, press kit and team profile — with the length, voice and level of detail each one expects.'
+                : 'Write a professional bio from your role, experience and achievements, in the length and voice you need. The text is produced in your browser and nothing you type is uploaded.'}
             </p>
           </div>
 
@@ -322,6 +329,91 @@ export const ProfessionalBioGenerator: React.FC<{
           </div>
         </div>
       </div>
+
+      {/* URL-specific guidance: the library page explains how to choose, the tool
+          page explains what the tool actually does with the input. */}
+      {isLibrary ? (
+        <section className="space-y-4 p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            Which bio template fits your situation
+          </h2>
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            Every template below is a full piece of prose, not a fill-in-the-blank form. Choose by where the bio will
+            be read, because that decides its length and voice more than your job title does.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            {[
+              {
+                where: 'LinkedIn “About” section',
+                pick: 'First person, 120–180 words. It sits under a feed of posts, so it should read like you talking, not like a profile entry.',
+              },
+              {
+                where: 'Conference or webinar introduction',
+                pick: 'Third person, 50–80 words. An organiser reads it aloud, so lead with what you work on and end with why this session is worth attending.',
+              },
+              {
+                where: 'Portfolio or personal site',
+                pick: 'First person, 80–150 words, followed by links. Keep the claims checkable and name the tools or sectors you actually work in.',
+              },
+              {
+                where: 'Press kit or media page',
+                pick: 'Third person, 100–150 words, written so a journalist can lift a sentence. Avoid adjectives you could not defend in an interview.',
+              },
+              {
+                where: 'Company team page',
+                pick: 'Third person, 40–70 words. It is read alongside colleagues\u2019 bios, so match their length and tone rather than standing out.',
+              },
+              {
+                where: 'Award, grant or programme application',
+                pick: 'Third person, 150–250 words, weighted towards evidence: roles held, output delivered, and what the selection panel is deciding on.',
+              },
+            ].map((row) => (
+              <div key={row.where} className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+                <span className="font-bold text-neutral-900 dark:text-neutral-100 block">{row.where}</span>
+                <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">{row.pick}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100 pt-2">
+            Adapting a template without making it untrue
+          </h3>
+          <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            <li>Replace every placeholder with something you could defend if asked about it in an interview.</li>
+            <li>Keep the sentence rhythm but change the specifics; a bio that sounds like every other bio is not doing its job.</li>
+            <li>If a template claims a credential, sector or scale you do not have, delete the claim rather than softening it.</li>
+            <li>Read the finished bio aloud. Anything you stumble over is usually a phrase you would never say.</li>
+          </ul>
+        </section>
+      ) : (
+        <section className="space-y-4 p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            What the generator does with what you type
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Input</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Role or target title, years of experience, sector, two or three concrete achievements, and the voice you
+                want. Nothing else is required, and nothing is sent to a server.
+              </p>
+            </div>
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Output</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Three lengths (short, medium, third person) built from your facts, which you can copy, download, or
+                paste into a profile. The third-person version is written for introductions, not for your own page.
+              </p>
+            </div>
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-950/60 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+              <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Limit</span>
+              <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                It assembles the facts you supply; it does not know your work and will not invent achievements. Text
+                that reads as generic usually means the input was generic.
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* =========================================================================
           TAB 1: INTERACTIVE GENERATOR VIEW

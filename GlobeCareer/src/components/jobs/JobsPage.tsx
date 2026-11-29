@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { VERIFIED_JOBS } from '../../data/verifiedJobs';
+import { VERIFIED_JOBS, LAST_FULL_VERIFICATION_DATE, LAST_VERIFICATION_PASS } from '../../data/verifiedJobs';
 import { VerifiedJob, JobCountry } from '../../types/jobs';
 import { VerificationEvidenceModal } from './VerificationEvidenceModal';
 import { ReportJobModal } from './ReportJobModal';
@@ -184,27 +184,29 @@ export const JobsPage: React.FC<JobsPageProps> = ({
         <div className="max-w-7xl mx-auto space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/80 text-emerald-800 dark:text-emerald-300">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Verified International Opportunities
+                Listing verification policy
               </div>
               <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
-                Authentic International Careers Portal
+                International Job Listings: Checked, or Withdrawn
               </h1>
-              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl">
-                Every opportunity is audited directly against real employer career platforms, government registries, or authorized ATS feeds. Zero fee-charging scams, zero phantom job listings.
+              <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-2xl leading-relaxed">
+                A vacancy appears here only after someone has opened the employer&rsquo;s own page for that exact
+                role and seen it open. If we cannot confirm a listing, we withdraw it instead of leaving a dead
+                link in place. No salary, employer or vacancy on this page is invented.
               </p>
             </div>
 
-            {/* 100% Free Access Notice */}
-            <div className="p-4 bg-emerald-50/60 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800 text-xs shrink-0 space-y-1">
-              <span className="text-[10px] uppercase font-bold text-emerald-800 dark:text-emerald-300 block">100% Free & Open Access</span>
-              <div className="flex items-center gap-1.5 font-bold text-emerald-700 dark:text-emerald-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                <span>Unlimited Direct Applications</span>
+            {/* Last verification pass — the real numbers, not a claim */}
+            <div className="p-4 bg-neutral-50 dark:bg-neutral-800/60 rounded-2xl border border-neutral-200 dark:border-neutral-700 text-xs shrink-0 space-y-1">
+              <span className="text-[10px] uppercase font-bold text-neutral-600 dark:text-neutral-300 block">Last full re-check</span>
+              <div className="flex items-center gap-1.5 font-bold text-neutral-800 dark:text-neutral-200">
+                <CheckCircle2 className="w-4 h-4 text-neutral-500" />
+                <span>{LAST_FULL_VERIFICATION_DATE}</span>
               </div>
               <div className="text-[11px] text-neutral-500">
-                Zero paywalls · Verified employer ATS links
+                {LAST_VERIFICATION_PASS.examined} listings examined · {LAST_VERIFICATION_PASS.published} met the bar
               </div>
             </div>
           </div>
@@ -213,7 +215,8 @@ export const JobsPage: React.FC<JobsPageProps> = ({
 
       {/* Main Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
-        {/* Search Bar & Primary Filters */}
+        {/* Search Bar & Primary Filters — only shown when there are published listings to filter */}
+        {VERIFIED_JOBS.length > 0 && (
         <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-5 shadow-2xs space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
             {/* Search Input */}
@@ -338,6 +341,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
             )}
           </div>
         </div>
+        )}
 
         {/* Saved Success Notification */}
         {savedJobSuccess && (
@@ -350,13 +354,13 @@ export const JobsPage: React.FC<JobsPageProps> = ({
         {/* Listings Count Bar */}
         <div className="flex items-center justify-between text-xs text-neutral-500 px-1">
           <div>
-            Showing <strong className="text-neutral-900 dark:text-neutral-100">{filteredJobs.length}</strong> verified opportunities
+            Showing <strong className="text-neutral-900 dark:text-neutral-100">{filteredJobs.length}</strong> published {filteredJobs.length === 1 ? 'listing' : 'listings'}
             {selectedCountry !== 'all' && ` in ${countryLabels[selectedCountry]?.name}`}
             {statusFilter === 'expired' && ' (Closed / Expired Archive)'}
           </div>
           <div className="flex items-center gap-1.5 text-[11px]">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-            <span>100% Fee-Free & Verified Sources</span>
+            <ShieldCheck className="w-3.5 h-3.5 text-neutral-500" />
+            <span>Every link opens the employer&rsquo;s own vacancy page</span>
           </div>
         </div>
 
@@ -367,9 +371,12 @@ export const JobsPage: React.FC<JobsPageProps> = ({
               <Search className="w-6 h-6" />
             </div>
             <div className="space-y-1">
-              <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">No matching verified jobs found</h3>
-              <p className="text-xs text-neutral-500 max-w-sm mx-auto">
-                No vacancies currently match your active filters. Try broadening your criteria or reset the search query.
+              <h3 className="text-base font-bold text-neutral-900 dark:text-neutral-100">No listing is published right now</h3>
+              <p className="text-xs text-neutral-500 max-w-md mx-auto leading-relaxed">
+                {LAST_VERIFICATION_PASS.examined} listings were re-checked on {LAST_FULL_VERIFICATION_DATE} and
+                none could be confirmed open on the employer&rsquo;s own page, so all of them were withdrawn rather
+                than shown as live vacancies. When a vacancy passes the check below it will appear here; until then,
+                the official portals further down this page are the reliable route.
               </p>
             </div>
             <button
@@ -383,7 +390,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredJobs.map((job) => {
-              const isClosed = job.status === 'expired' || job.status === 'closed';
+              const isClosed = job.status === 'expired' || job.status === 'closed' || job.status === 'withdrawn';
 
               return (
                 <div
@@ -413,7 +420,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                           ? 'bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
                           : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
                       }`}>
-                        {isClosed ? 'Closed' : 'Verified'}
+                        {isClosed ? 'Closed' : job.verificationStatus === 'verified' ? 'Verified' : 'Unverified'}
                       </span>
                     </div>
 
@@ -500,6 +507,100 @@ export const JobsPage: React.FC<JobsPageProps> = ({
             })}
           </div>
         )}
+      </div>
+
+      {/* How the listings are checked */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-4 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <section className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-3">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
+              How a listing gets published here
+            </h2>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Four checks, in this order. Failing any one of them keeps the vacancy off the page, however
+              attractive it looks.
+            </p>
+            <ol className="space-y-3 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed list-decimal pl-5">
+              <li>
+                <strong className="text-neutral-900 dark:text-neutral-100">The employer&rsquo;s own domain.</strong>{" "}
+                The vacancy must be readable on the employer&rsquo;s careers site or on the applicant tracking
+                system that employer actually uses. A job board, an aggregator or a social post is never treated
+                as proof on its own.
+              </li>
+              <li>
+                <strong className="text-neutral-900 dark:text-neutral-100">The exact role.</strong> A careers
+                homepage, a search results page or a different vacancy with a similar title is not the advertised
+                job. If the page no longer carries that role, the listing is broken, not merely old.
+              </li>
+              <li>
+                <strong className="text-neutral-900 dark:text-neutral-100">Still open.</strong> Where the employer
+                publishes a closing date, the listing expires on that date. Where it does not, the listing is
+                re-checked before it is shown again.
+              </li>
+              <li>
+                <strong className="text-neutral-900 dark:text-neutral-100">Reachable from outside.</strong> A page
+                that answers only browsers with a particular cookie, or that blocks automated checks entirely, is
+                recorded as unverifiable. Unverifiable is not the same as verified, so it is not published.
+              </li>
+            </ol>
+            <p className="text-xs text-neutral-500 leading-relaxed pt-1">
+              The {LAST_VERIFICATION_PASS.examined} listings that were published before this policy took effect
+              were all re-checked on {LAST_FULL_VERIFICATION_DATE}: {LAST_VERIFICATION_PASS.published} passed. The
+              rest failed on the checks above and were withdrawn.
+            </p>
+          </section>
+
+          <section className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-3">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
+              Where to search officially
+            </h2>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              These are public employment services and government job portals. They are run by the state rather
+              than by an employer, and they carry no placement fee. Searching them directly is slower than a
+              curated list, but nothing in the result set is invented.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              {[
+                { label: 'USAJOBS — United States federal', href: 'https://www.usajobs.gov/' },
+                { label: 'Find a job — UK (DWP)', href: 'https://findajob.dwp.gov.uk/' },
+                { label: 'Job Bank — Canada', href: 'https://www.jobbank.gc.ca/' },
+                { label: 'APS Jobs — Australia', href: 'https://www.apsjobs.gov.au/' },
+                { label: 'Bundesagentur für Arbeit — Germany', href: 'https://www.arbeitsagentur.de/jobsuche/' },
+                { label: 'France Travail — France', href: 'https://candidat.francetravail.fr/offres/recherche' },
+              ].map((portal) => (
+                <li key={portal.href}>
+                  <a
+                    href={portal.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-blue-700 dark:text-blue-300 hover:underline font-medium"
+                  >
+                    <ExternalLink className="w-3 h-3 shrink-0" />
+                    {portal.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="text-xs text-neutral-500 leading-relaxed pt-1">
+              A vacancy you find there still needs checking: confirm it is on the employer&rsquo;s own site before
+              you send documents, and never pay a fee to apply.
+            </p>
+          </section>
+        </div>
+
+        <section className="p-6 bg-neutral-50 dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-2">
+          <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
+            If a listing you saw here has disappeared
+          </h2>
+          <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            It was withdrawn because it could not be confirmed, which usually means the employer closed the role
+            or replaced the page. That is not a fault on your side. If you have the employer&rsquo;s vacancy link,
+            open it directly — a redirect to a careers homepage means the role is gone. If you believe a listing
+            was withdrawn in error, tell us which one through the{" "}
+            <a href="/contact" className="text-blue-600 dark:text-blue-400 font-semibold underline">contact page</a>{" "}
+            and we will re-check it.
+          </p>
+        </section>
       </div>
 
       {/* Modals */}

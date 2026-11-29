@@ -120,6 +120,51 @@ export const AboutUsPage: React.FC = () => {
 
       <div className="space-y-3">
         <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          Who writes and reviews this site
+        </h2>
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          The guides, templates and tools are written and maintained by the GlobeCareer editorial team under a house
+          name rather than under individual bylines. That is a deliberate choice about accuracy: we will not publish
+          an invented author name, a fabricated biography, a list of qualifications nobody can check, or a &ldquo;reviewed
+          by&rdquo; credit for an expert who did not review the page. An organisation-only byline is less impressive
+          than a named specialist and more honest than a made-up one.
+        </p>
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Every page is prepared the same way:
+        </p>
+        <ol className="list-decimal pl-5 space-y-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <li>
+            The practical question comes first. A page exists because an applicant has to make a decision — whether a
+            photo belongs on a German CV, how long a UK CV runs, which paper size a US employer expects — not because a
+            keyword needs a landing page.
+          </li>
+          <li>
+            Country guidance is checked against the public bodies, regulators and university careers services listed in
+            the Sources panel on the page, and the page links them so you can check the claim yourself.
+          </li>
+          <li>
+            Legal requirements, common conventions and our own recommendations are kept apart, because they carry very
+            different weight. Where a practice is a habit rather than a rule, the page says so.
+          </li>
+          <li>
+            No statistic, salary, deadline or legal reference is added without a source. Where we could not verify a
+            figure, we left it out rather than estimating it.
+          </li>
+          <li>
+            A page&rsquo;s last-updated date changes when its content changes, not on a schedule. A page that still reads
+            correctly keeps its old date.
+          </li>
+        </ol>
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          When a reader reports that something is out of date, we re-check it against the source, correct the page and
+          change its date. If you need to know why a particular statement is on a page, ask through the{" "}
+          <a href="/contact" className="text-blue-600 dark:text-blue-400 font-semibold underline">contact page</a>{" "}
+          and we will point you at the source behind it.
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           What GlobeCareer deliberately does not do
         </h2>
         <ul className="list-disc pl-5 space-y-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
@@ -396,17 +441,74 @@ export const PrivacyPolicyPage: React.FC = () => {
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-          7. Cookies and similar technologies
+          7. Advertising and third-party vendors
         </h2>
         <p>
-          GlobeCareer does not run advertising or retargeting trackers, and does not sell audiences. Browser storage is
-          used for the functionality described above, and cookies may be set by the infrastructure that serves the site
-          or by the anti-bot check on the contact form. The types of cookies in use, and how to control them in your
-          browser, are set out in the <a href="/cookie-policy" className="text-blue-600 dark:text-blue-400 font-semibold underline">Cookie Policy</a>.
+          <strong className="text-neutral-900 dark:text-neutral-100">Today GlobeCareer serves no advertising.</strong>{" "}
+          No advertising script is loaded on any page, no ad unit is requested, and no advertising cookie is set by
+          this site. The domain has been verified with Google AdSense, but verification only confirms control of the
+          domain; it is not an approval and it does not mean that ads are running.
+        </p>
+        <p>
+          The site is built so that advertising can be added later without changing how your documents are handled.
+          If ads are enabled, this page will be updated first, and the following would apply:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5">
+          <li>
+            Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this
+            website or other websites.
+          </li>
+          <li>
+            Google&rsquo;s use of advertising cookies enables it and its partners to serve ads to you based on your
+            visit to this site and/or other sites on the internet. You can opt out of personalised advertising at any
+            time in{" "}
+            <a
+              href="https://www.google.com/settings/ads"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 dark:text-blue-400 font-semibold underline"
+            >
+              Google Ads Settings
+            </a>
+            , and Google explains the mechanics in its{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-600 dark:text-blue-400 font-semibold underline"
+            >
+              partner sites policy
+            </a>
+            .
+          </li>
+          <li>
+            Ads would never be placed inside the resume builder, an editor, a download control or any other
+            interaction surface, and each one would be labelled so it cannot be mistaken for a tool control or a
+            result.
+          </li>
+          <li>
+            Resume drafts, generated letters, bios, emails and tracker entries would not be sent to an advertiser.
+            That content stays in your browser as described in sections 1 and 4 above.
+          </li>
+        </ul>
+        <p>
+          The <a href="/cookie-policy" className="text-blue-600 dark:text-blue-400 font-semibold underline">Cookie Policy</a>{" "}
+          lists the advertising cookie category and provides the control for changing your choice on this device.
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-          8. Retention and deletion
+          8. Cookies and similar technologies
+        </h2>
+        <p>
+          Aside from the advertising case described above, GlobeCareer does not run retargeting trackers and does not
+          sell audiences. Browser storage is used for the functionality described above, and cookies may be set by the
+          infrastructure that serves the site or by the anti-bot check on the contact form. The types of cookies in
+          use, and how to control them in your browser, are set out in the{" "}
+          <a href="/cookie-policy" className="text-blue-600 dark:text-blue-400 font-semibold underline">Cookie Policy</a>.
+        </p>
+
+        <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+          9. Retention and deletion
         </h2>
         <p>
           Data in your browser remains until you delete it, either through your browser settings or the purge control
@@ -417,7 +519,7 @@ export const PrivacyPolicyPage: React.FC = () => {
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-          9. Questions about this policy
+          10. Questions about this policy
         </h2>
         <p>
           Questions about how the site handles data, or a request concerning your information, can be sent through the{" "}
@@ -504,10 +606,15 @@ export const TermsOfServicePage: React.FC = () => {
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-          6. Verified Job Opportunities & Anti-Scam Standards
+          6. Job Listings & Anti-Scam Standards
         </h2>
         <p>
-          Verified job listings in the GlobeCareer portal are audited against official employer career systems, direct ATS gateways, and verified corporate sources without placement fees or paywalls. GlobeCareer is not an employer, recruiter, or staffing firm, and cannot guarantee hiring decisions, interviews, or employment offers.
+          A vacancy appears in the jobs section only when it has been read on the employer&rsquo;s own vacancy page on
+          a stated date. A listing is withdrawn when that page no longer carries the role, returns an error, redirects
+          somewhere else, or cannot be reached from outside. Listings are never replaced with invented vacancies,
+          employers or salaries to fill the page, and no placement fee is ever charged. GlobeCareer is not an
+          employer, recruiter or staffing firm, and cannot guarantee hiring decisions, interviews or employment
+          offers.
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
@@ -515,6 +622,22 @@ export const TermsOfServicePage: React.FC = () => {
         </h2>
         <p>
           Users agree to provide truthful, accurate career information when generating resumes, letters of recommendation, and application materials. Automated scraping or abusive bot submissions to third-party employer portals are strictly prohibited.
+        </p>
+
+        <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+          8. Disclaimers and external links
+        </h2>
+        <p>
+          GlobeCareer describes hiring conventions and provides document tools. It does not give legal, immigration,
+          tax or recruitment advice, and its country guides are not a substitute for an official checklist from a
+          government, regulator or employer. Where a page cites a public source, the source governs; if the two ever
+          disagree, follow the source.
+        </p>
+        <p>
+          Links to employer careers sites, applicant tracking systems and government job portals are provided so you
+          can verify a vacancy yourself. Those sites are not under our control: their content, availability and
+          application process can change without notice, and we are not responsible for them. Confirm any vacancy on
+          the employer&rsquo;s own site before sending documents, and never pay a fee to apply for a job.
         </p>
       </div>
     </div>

@@ -15,7 +15,7 @@ export const QUALIFICATION_ARTICLES: Article[] = [
     slug: 'eqf-levels-explained',
     cluster: 'qualifications',
     h1: 'EQF Levels Explained: What Each of the 8 Levels Means on a CV',
-    seoTitle: 'EQF Levels Explained: The 8 Levels and What They Mean on a CV',
+    seoTitle: 'EQF Levels Explained: What the 8 Levels Mean',
     description:
       'What the European Qualifications Framework actually measures, how levels 1 to 8 differ, and how to state your EQF level on a CV without overclaiming.',
     primaryKeyword: 'eqf levels',
@@ -162,7 +162,7 @@ export const QUALIFICATION_ARTICLES: Article[] = [
     slug: 'diploma-supplement-explained',
     cluster: 'qualifications',
     h1: 'Diploma Supplement: What It Is, What It Contains, and When to Attach It',
-    seoTitle: 'Diploma Supplement Explained: Contents, Purpose and When to Send It',
+    seoTitle: 'Diploma Supplement: Contents and When to Send It',
     description:
       'A practical explanation of the Diploma Supplement: the eight sections it contains, what it does not do, who issues it, and when a recruiter actually needs it.',
     primaryKeyword: 'diploma supplement',

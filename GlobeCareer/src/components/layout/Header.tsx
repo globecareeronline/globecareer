@@ -132,7 +132,7 @@ export const Header: React.FC<HeaderProps> = ({
   const isResumeActive = ['builder', 'ats-checker', 'guides', 'country-detail', 'ats-maker', 'resume-map'].includes(currentPage);
   const isTemplatesActive = ['templates', 'letter-templates', 'bio-templates', 'summary-templates', 'resignation-letter-templates', 'job-examples'].includes(currentPage);
   const isLettersActive = ['cover-letter', 'cover-letter-templates', 'recommendation-letter', 'email-generator'].includes(currentPage);
-  const isToolsActive = ['bio-generator', 'summary-generator', 'objective-generator', 'phrase-generator', 'resignation-letter', 'interview-prep', 'recommendation-guide', 'resume-word-counter', 'resume-bullet-generator', 'ats-maker', 'resume-map'].includes(currentPage);
+  const isToolsActive = ['bio-generator', 'summary-generator', 'phrase-generator', 'resignation-letter', 'interview-prep', 'recommendation-guide', 'resume-word-counter', 'resume-bullet-generator', 'ats-maker', 'resume-map'].includes(currentPage);
   const isJobsActive = ['jobs', 'tracker'].includes(currentPage);
   const isGuidesActive = currentPage === 'blog' || currentPage === 'article';
 
@@ -629,22 +629,6 @@ export const Header: React.FC<HeaderProps> = ({
                     <div>
                       <div className="font-bold text-neutral-900 dark:text-neutral-100">{t('nav.summaryGenerator', 'Summary & Objective Generator')}</div>
                       <div className="text-[11px] text-neutral-500">Generate targeted professional summaries, career objectives, and headlines.</div>
-                    </div>
-                  </a>
-
-                  {/* 2b. Resume Objective Generator */}
-                  <a
-                    href="/resume-objective-generator"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick('objective-generator');
-                    }}
-                    className="flex items-start gap-3 px-4 py-2.5 hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-800 dark:text-neutral-200 focus-visible:bg-neutral-100 dark:focus-visible:bg-neutral-800 border-t border-neutral-100 dark:border-neutral-800"
-                  >
-                    <Target className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
-                    <div>
-                      <div className="font-bold text-neutral-900 dark:text-neutral-100">Resume Objective Generator</div>
-                      <div className="text-[11px] text-neutral-500">Entry-level and career-change objectives tailored to one role.</div>
                     </div>
                   </a>
 

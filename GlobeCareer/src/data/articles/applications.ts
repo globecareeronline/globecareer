@@ -141,7 +141,7 @@ export const APPLICATION_ARTICLES: Article[] = [
     slug: 'job-in-switzerland',
     cluster: 'applications',
     h1: 'How to Get a Job in Switzerland as a Foreign Applicant',
-    seoTitle: 'Getting a Job in Switzerland: Permits, CV Rules and Realistic Steps',
+    seoTitle: 'Getting a Job in Switzerland: Permits and CV Rules',
     description:
       'The Swiss permit categories, why EU and non-EU applicants face different routes, what a Swiss CV looks like, and the practical order to do things in.',
     primaryKeyword: 'how to get a job in switzerland',
@@ -267,7 +267,7 @@ export const APPLICATION_ARTICLES: Article[] = [
     slug: 'eu-work-visa-us-citizens',
     cluster: 'applications',
     h1: 'Working in the EU as a US Citizen: Visas, CVs and Realistic Expectations',
-    seoTitle: 'Working in the EU as a US Citizen: Routes, Permits and CV Changes',
+    seoTitle: 'Working in the EU as a US Citizen: Permits and CVs',
     description:
       'There is no EU-wide work visa. The real routes for US citizens: the EU Blue Card, national permits, transfers and study — plus the CV changes Europe expects.',
     primaryKeyword: 'eu work visa for us citizens',

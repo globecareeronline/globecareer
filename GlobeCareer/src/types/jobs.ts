@@ -28,8 +28,18 @@ export interface VerifiedJob {
   applicationUrl: string; // Direct application URL (revealed to Pro)
   employerContactEmail?: string; // Revealed only when legitimately published by employer
   contactEmailNotes?: string;
-  verificationStatus: 'verified' | 'partner' | 'review';
-  status: 'active' | 'expired' | 'closed';
+  /**
+   * Outcome of the last check against the employer's own vacancy page.
+   *  - verified:   the advertised role was open on that employer page, on verifiedAt
+   *  - unverified: could not be checked (host unreachable, bot wall, no dated check)
+   *  - broken:     the published URL 404s, errors, or no longer shows that role
+   *  - expired:    the employer's published closing date has passed
+   *  - removed:    withdrawn from publication after a failed re-check
+   * Only `verified` may be paired with status 'active'.
+   */
+  verificationStatus: 'verified' | 'unverified' | 'broken' | 'expired' | 'removed' | 'partner' | 'review';
+  /** Lifecycle state. 'active' is reserved for currently verified, open roles. */
+  status: 'active' | 'expired' | 'closed' | 'withdrawn';
   deadline?: string; // If published by employer (e.g. "2026-11-30") or undefined for "No closing date published"
   postedAt: string;
   verifiedAt: string;

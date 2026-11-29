@@ -91,14 +91,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="text-neutral-600 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
               >{t('nav.summaryGenerator', 'Summary & Objective Generator')}</a>
               <a
-                href="/resume-objective-generator"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('objective-generator');
-                }}
-                className="text-neutral-600 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >Resume Objective Generator</a>
-              <a
                 href="/resignation-letter"
                 onClick={(e) => {
                   e.preventDefault();

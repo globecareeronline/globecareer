@@ -110,7 +110,6 @@ const PAGE_TO_PATH: Record<string, string> = {
   'phrase-generator': '/resume-phrase-generator',
   'ats-maker': '/ats-resume-maker',
   'resume-map': '/resume-map',
-  'objective-generator': '/resume-objective-generator',
   'reverse-chronological': '/reverse-chronological-resume-format',
   'references-on-resume': '/references-on-resume',
   blog: '/blog',
@@ -126,8 +125,9 @@ const PAGE_ALIAS_MAP: Record<string, string> = {
   'resume-map-online': 'resume-map',
   'map-resume-online': 'resume-map',
   'online-resume-map': 'resume-map',
-  'resume-objective-generator': 'objective-generator',
-  'career-objective-generator': 'objective-generator',
+  'objective-generator': 'summary-generator',
+  'resume-objective-generator': 'summary-generator',
+  'career-objective-generator': 'summary-generator',
   'reverse-chronological-resume-format': 'reverse-chronological',
   'chronological-resume-template': 'reverse-chronological',
   'resume-writing-guide': 'writing-guide',
@@ -188,8 +188,13 @@ const PATH_TO_PAGE: Record<string, string> = {
   '/resume-map-online': 'resume-map',
   '/map-resume-online': 'resume-map',
   '/online-resume-map': 'resume-map',
-  '/resume-objective-generator': 'objective-generator',
-  '/career-objective-generator': 'objective-generator',
+  '/resume-objective-generator': 'summary-generator',
+  '/career-objective-generator': 'summary-generator',
+  // Former legal URLs. The clauses live on the current legal pages, so these
+  // are one-hop 301s rather than a second set of legal documents.
+  '/privacy-policy': 'privacy',
+  '/terms-of-service': 'terms',
+  '/disclaimer': 'terms',
   '/reverse-chronological-resume-format': 'reverse-chronological',
   '/chronological-resume-template': 'reverse-chronological',
   '/reverse-chronological': 'reverse-chronological',
@@ -821,20 +826,6 @@ function AppContent() {
                 }}
                 onStartResumeForCountry={(countryId) => {
                   setSelectedCountryId(countryId);
-                  navigateTo('builder');
-                }}
-              />
-            )}
-
-            {currentPage === 'objective-generator' && (
-              <SummaryObjectiveGenerator
-                onNavigate={navigateTo}
-                initialMode="objective"
-                onApplyToResume={(summaryText) => {
-                  setActiveResumeData(prev => ({
-                    ...prev,
-                    summary: summaryText
-                  }));
                   navigateTo('builder');
                 }}
               />
