@@ -229,8 +229,15 @@ for (const [description, paths] of descriptionMap) {
 }
 
 // 3. Duplicate URL consolidation: alias paths must 301 to their canonical URL
+// Private pages are noindex by design and are never aliases of a public URL:
+// they must not be expected to 301 anywhere.
+const PRIVATE_PATHS = new Set(['/404', '/admin', '/owner/messages']);
 const aliasPaths = prerendered.filter(
-  (p) => p !== '/admin' && !sitemapSet.has(`${BASE}${p}`) && !sitemapSet.has(`${BASE}${p === '/' ? '/' : p}`)
+  (p) =>
+    !PRIVATE_PATHS.has(p) &&
+    !p.startsWith('/owner/') &&
+    !sitemapSet.has(`${BASE}${p}`) &&
+    !sitemapSet.has(`${BASE}${p === '/' ? '/' : p}`)
 );
 for (const aliasPath of aliasPaths) {
   const rule = redirectRules.get(aliasPath);
