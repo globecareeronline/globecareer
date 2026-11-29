@@ -285,7 +285,11 @@ export const ContactPage: React.FC = () => {
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+          <>
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 mb-4">
+              Send us a message
+            </h2>
+            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
             <div>
               <label className="block font-medium text-neutral-700 dark:text-neutral-300 mb-1">
                 Your Name <span className="text-red-500">*</span>
@@ -341,7 +345,8 @@ export const ContactPage: React.FC = () => {
               <Send className="w-3.5 h-3.5" />
               Send Message
             </button>
-          </form>
+            </form>
+          </>
         )}
       </div>
     </div>

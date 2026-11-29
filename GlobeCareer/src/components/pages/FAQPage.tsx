@@ -124,29 +124,36 @@ export const FAQPage: React.FC = () => {
               key={idx}
               className="border border-neutral-200 dark:border-neutral-800 rounded-2xl bg-white dark:bg-neutral-900 overflow-hidden transition-all shadow-xs"
             >
-              <button
-                type="button"
-                onClick={() => toggleIndex(idx)}
-                className="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition-colors"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-mono font-bold text-neutral-400">
-                    {String(idx + 1).padStart(2, '0')}.
+              <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                <button
+                  type="button"
+                  onClick={() => toggleIndex(idx)}
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${idx}`}
+                  className="w-full p-5 text-left flex items-center justify-between gap-4 hover:bg-neutral-50 dark:hover:bg-neutral-800/40 transition-colors"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="text-xs font-mono font-bold text-neutral-400">
+                      {String(idx + 1).padStart(2, '0')}.
+                    </span>
+                    <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+                      {faq.q}
+                    </span>
                   </span>
-                  <span className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
-                    {faq.q}
+                  <span className="shrink-0 text-neutral-500">
+                    {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                   </span>
-                </div>
-                <div className="shrink-0 text-neutral-500">
-                  {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                </div>
-              </button>
+                </button>
+              </h2>
 
-              {isOpen && (
-                <div className="px-5 pb-5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed border-t border-neutral-100 dark:border-neutral-800/60 pt-3">
-                  <p>{faq.a}</p>
-                </div>
-              )}
+              <div
+                id={`faq-answer-${idx}`}
+                className={`px-5 pb-5 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed border-t border-neutral-100 dark:border-neutral-800/60 pt-3 ${
+                  isOpen ? '' : 'hidden'
+                }`}
+              >
+                <p>{faq.a}</p>
+              </div>
             </div>
           );
         })}
