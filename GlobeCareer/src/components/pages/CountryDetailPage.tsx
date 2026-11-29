@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { getCountryById, getCountriesByRegion } from '../../data/countries';
 import { getCountryInsight } from '../../data/countryInsights';
+import { COUNTRY_READING } from '../../data/countryReading';
+import { sectionOrderHeading } from '../../utils/countryHeading';
 import { generateSampleResume, SamplePersonaType } from '../../data/sampleResumes';
 import { exportResumeToDocx } from '../../utils/docxExport';
 import { 
@@ -48,64 +50,6 @@ const SECTION_NOTES: Record<string, string> = {
   references: 'Usually “available on request” unless named referees are requested.',
   languages: 'Name the language and the level, in the local or CEFR scale.',
   organizational: 'Memberships and offices held, where relevant to the role.',
-};
-
-/**
- * Related reading per market. Only entries whose target article genuinely
- * covers that market's question are listed — no sitewide cross-linking.
- */
-const COUNTRY_READING: Record<string, { href: string; title: string; note: string }[]> = {
-  de: [
-    {
-      href: '/blog/cv-photo-europe',
-      title: 'CV photos in Europe: when a headshot is expected',
-      note: 'why the German Bewerbungsfoto is customary while UK and US guidance discourages one.',
-    },
-    {
-      href: '/blog/european-cv-template',
-      title: 'European CV template: structure that survives ATS parsing',
-      note: 'how the reverse-chronological European layout is assembled, section by section.',
-    },
-    {
-      href: '/european-cv-format',
-      title: 'European CV format guide',
-      note: 'A4 paper, CEFR language levels and the conventions shared across EU markets.',
-    },
-  ],
-  uk: [
-    {
-      href: '/blog/eu-cv-format-vs-us-resume',
-      title: 'EU CV format vs US resume: what actually differs',
-      note: 'why the UK uses the word CV and where the two-page convention comes from.',
-    },
-    {
-      href: '/blog/cv-photo-europe',
-      title: 'CV photos in Europe and the UK exception',
-      note: 'UK guidance discourages photos; the article explains the equality-law context.',
-    },
-    {
-      href: '/cv-vs-resume',
-      title: 'CV vs resume: terminology by country',
-      note: 'which markets say CV, which say resume, and what each reader expects.',
-    },
-  ],
-  us: [
-    {
-      href: '/blog/eu-cv-format-vs-us-resume',
-      title: 'EU CV format vs US resume: what actually changes',
-      note: 'a direct comparison if you are converting a European CV for US employers.',
-    },
-    {
-      href: '/blog/cv-photo-europe',
-      title: 'Why photos are left off a US resume',
-      note: 'the convention within US hiring, compared with photo-customary markets.',
-    },
-    {
-      href: '/ats-guide',
-      title: 'ATS resume handbook and checklist',
-      note: 'how US applicant systems parse a one-page, keyword-matched resume.',
-    },
-  ],
 };
 
 const lowerFirst = (value: string) => (value ? value.charAt(0).toLowerCase() + value.slice(1) : value);
@@ -263,7 +207,7 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
           <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-3">
             <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
               <Layers className="w-4 h-4 text-blue-600" />
-              Section order for a {country.name} {country.cvTerminology}
+              {sectionOrderHeading(country)}
             </h3>
             <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
               Applications in {country.name} normally follow this order. Keep the first two sections at the top and
