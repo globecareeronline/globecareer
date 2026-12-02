@@ -30,6 +30,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { QUERY_GROUPS, matchesGroup } from './query-groups.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO = resolve(HERE, '..');
@@ -163,6 +164,54 @@ function clusterFor(text) {
 const inBand = (pos, band) => pos >= band[0] && pos <= band[1];
 
 /**
+ * One eligibility test for "is the snippet the constraint here?".
+ *
+ * PAGE-OPPORTUNITIES.csv and CTR-REGISTER.csv both read this function, so one
+ * URL cannot be "CTR improvement" in one report and "not eligible" in the
+ * other — the F7 defect in the Phase 2.4 review.
+ *
+ * status: 'P1 review snippet' | 'ranking first' | 'insufficient data' | 'monitor'
+ */
+function snippetDecision({ impressions, clicks, ctr, position }) {
+  const expected = expectedCtr(position || Infinity);
+  const inTopTwenty = position > 0 && position <= BAND_STRIKING[1];
+
+  if (!inTopTwenty) {
+    return {
+      status: 'ranking first',
+      eligible: false,
+      note: `Average position ${position ? position.toFixed(1) : 'unknown'} is outside the top 20, where the snippet is not the constraint.`,
+    };
+  }
+  if (impressions < MIN_IMPRESSIONS_CTR) {
+    return {
+      status: 'insufficient data',
+      eligible: false,
+      note: `${impressions} impressions is below the ${MIN_IMPRESSIONS_CTR}-impression floor; a single click would move CTR by ${(100 / Math.max(impressions, 1)).toFixed(0)} points.`,
+    };
+  }
+  if (clicks === 0) {
+    return {
+      status: 'P1 review snippet',
+      eligible: true,
+      note: `Zero clicks at position ${position.toFixed(1)} with ${impressions} impressions.`,
+    };
+  }
+  if (ctr < expected * CTR_EXPECTATION_RATIO * 100) {
+    return {
+      status: 'P1 review snippet',
+      eligible: true,
+      note: `CTR ${ctr.toFixed(1)}% is under half the ${(expected * 100).toFixed(1)}% expected at position ${position.toFixed(1)}.`,
+    };
+  }
+  return {
+    status: 'monitor',
+    eligible: false,
+    note: `CTR ${ctr.toFixed(1)}% is within range of the ${(expected * 100).toFixed(1)}% expected at position ${position.toFixed(1)}.`,
+  };
+}
+
+/**
  * Classify one row and return { category, action, priority, rationale }.
  * Priority: 1 = act now, 2 = next cycle, 3 = monitor.
  */
@@ -170,13 +219,18 @@ function classifyRow({ impressions, clicks, ctr, position, kind }) {
   const findings = [];
   let priority = 3;
 
+  // Zero clicks with real visibility. Whether this is a snippet problem or a
+  // ranking problem depends on position, and the label must say which: a URL
+  // below the top 20 is 'Ranking first', never 'CTR improvement'.
   if (impressions >= MIN_IMPRESSIONS_ZERO_CLICK && clicks === 0) {
+    const snippet = snippetDecision({ impressions, clicks, ctr, position });
+    const snippetIsConstraint = snippet.status === 'P1 review snippet';
     findings.push({
-      category: 'CTR improvement',
-      action: position <= 20
+      category: snippetIsConstraint ? 'CTR improvement' : 'Ranking first',
+      action: snippetIsConstraint
         ? 'Rewrite title and meta description for the queries listed; the page ranks well enough to earn clicks.'
         : 'Earn clicks only after ranking improves: verify the page is indexed and the intent matches the query set.',
-      priority: position <= 20 ? 1 : 2,
+      priority: snippetIsConstraint ? 1 : 2,
       rationale: `${impressions} impressions and 0 clicks at average position ${position.toFixed(1)}.`,
     });
   }
@@ -386,6 +440,7 @@ for (const p of pageRows) {
     position: p.position.toFixed(1),
     topic_demand_impressions: demand ? demand.impressions : '',
     category: verdict.category,
+    snippet_eligibility: snippetDecision(p).status,
     priority: verdict.priority,
     rationale: verdict.rationale,
     recommended_action: verdict.action,
@@ -394,7 +449,7 @@ for (const p of pageRows) {
 pageReport.sort((a, b) => a.priority - b.priority || b.impressions - a.impressions);
 writeCsv(join(outDir, 'PAGE-OPPORTUNITIES.csv'), pageReport, [
   'url', 'host_variant', 'cluster', 'clicks', 'impressions', 'ctr', 'position',
-  'topic_demand_impressions', 'category', 'priority', 'rationale', 'recommended_action',
+  'topic_demand_impressions', 'category', 'snippet_eligibility', 'priority', 'rationale', 'recommended_action',
 ]);
 written.push('PAGE-OPPORTUNITIES.csv');
 
@@ -508,27 +563,9 @@ written.push('QUERY-CLUSTERS.csv');
  * such as "free ats cv maker" belongs to the tool, ATS and free groups at once,
  * which is the point — it is demand that three different pages compete for.
  */
-const QUERY_GROUPS = [
-  { group: 'resume-cv-core', intent: 'Informational', page: '/resume-writing-guide', purpose: 'Baseline demand for resume/CV guidance.', pattern: '(resume|cv|curriculum vitae)' },
-  { group: 'resume-writing', intent: 'Informational', page: '/summary-generator', purpose: 'Sections of a resume: summary, objective, skills, bullets.', pattern: '(summary|objective|headline|skills|bullet|phrase|sentence|achievement|work experience)' },
-  { group: 'generator-tools', intent: 'Tool-seeking', page: '/resume-builder', purpose: 'Queries asking for a tool that produces the artefact.', pattern: '(generator|builder|maker|creator|writer)' },
-  { group: 'template-seeking', intent: 'Template-seeking', page: '/templates', purpose: 'Queries asking for a format, template or example to copy.', pattern: '(template|format|example|sample)' },
-  { group: 'country-specific', intent: 'Country-specific', page: '/country-guides', purpose: 'Country or region named in the query.', pattern: '(bangladesh|pakistan|india|bangladeshi|uk |usa|united states|canada|australia|germany|german|europe|european|europa|europian|eu cv|international|abroad)' },
-  { group: 'job-application', intent: 'Job application', page: '/jobs', purpose: 'Applying, hiring and interview demand.', pattern: '(job|apply|application|interview|career|hiring|recruit)' },
-  { group: 'question-based', intent: 'Question', page: '', purpose: 'Natural-language questions, usually answered directly in a paragraph.', pattern: '^(how|what|should|do|does|is|are|can|why|when|where|which)' },
-  { group: 'references', intent: 'Question', page: '/references-on-resume', purpose: 'The references-on-a-resume question family.', pattern: 'reference' },
-  { group: 'letters', intent: 'Informational', page: '/resignation-letter', purpose: 'Resignation, recommendation and cover letters.', pattern: '(resignation|resign|recommendation|cover letter|regain|region later|regeneration)' },
-  { group: 'ats', intent: 'Tool-seeking', page: '/ats-resume-maker', purpose: 'Applicant tracking system demand.', pattern: 'ats' },
-  { group: 'free-tools', intent: 'Tool-seeking', page: '/resume-builder', purpose: 'Price-qualified demand — the strongest commercial signal in this data set.', pattern: 'free' },
-];
+/* Query groups live in ./query-groups.mjs so the regression tests in
+   tests/queryGroups.test.ts can import exactly what this report runs. */
 
-const matchesGroup = (pattern, text) => {
-  try {
-    return new RegExp(pattern, 'i').test(text);
-  } catch {
-    return false;
-  }
-};
 
 const totalQueryImpressions = queryRows.reduce((s, q) => s + q.impressions, 0);
 const groupRows = QUERY_GROUPS.map((g) => {
@@ -559,12 +596,13 @@ const groupRows = QUERY_GROUPS.map((g) => {
       : '',
     target_url: g.page,
     top_queries: top,
+    overlap_note: 'yes - groups are not mutually exclusive, so shares are not additive',
   };
 });
 groupRows.sort((a, b) => b.impressions - a.impressions);
 writeCsv(join(outDir, 'QUERY-GROUP-FILTERS.csv'), groupRows, [
   'query_group', 'intent', 'regex_pattern', 'purpose', 'queries_matched', 'impressions',
-  'clicks', 'ctr', 'avg_position', 'share_of_impressions', 'target_url', 'top_queries',
+  'clicks', 'ctr', 'avg_position', 'share_of_impressions', 'target_url', 'top_queries', 'overlap_note',
 ]);
 written.push('QUERY-GROUP-FILTERS.csv');
 
@@ -578,26 +616,9 @@ written.push('QUERY-GROUP-FILTERS.csv');
 const ctrRows = [];
 const addCtrRow = (scope, target, impressions, clicks, ctr, position) => {
   const expected = expectedCtr(position || Infinity);
-  const impressionFloor = impressions >= MIN_IMPRESSIONS_CTR;
-  const positionFloor = position > 0 && position <= BAND_STRIKING[1];
-  let decision;
-  let note;
-  if (!positionFloor) {
-    decision = 'not eligible';
-    note = `Average position ${position ? position.toFixed(1) : 'unknown'} is outside the top 20, where the snippet is not the constraint.`;
-  } else if (!impressionFloor) {
-    decision = 'not eligible';
-    note = `${impressions} impressions is below the ${MIN_IMPRESSIONS_CTR}-impression floor; a single click would move CTR by ${(100 / Math.max(impressions, 1)).toFixed(0)} points.`;
-  } else if (clicks === 0) {
-    decision = 'P1 review snippet';
-    note = `Zero clicks at position ${position.toFixed(1)} with ${impressions} impressions.`;
-  } else if (ctr < expected * CTR_EXPECTATION_RATIO * 100) {
-    decision = 'P1 review snippet';
-    note = `CTR ${ctr.toFixed(1)}% is under half the ${(expected * 100).toFixed(1)}% expected at position ${position.toFixed(1)}.`;
-  } else {
-    decision = 'monitor';
-    note = `CTR ${ctr.toFixed(1)}% is within range of the ${(expected * 100).toFixed(1)}% expected at position ${position.toFixed(1)}.`;
-  }
+  // Same function the page report reads, so both files always agree on
+  // whether this row is a snippet opportunity or a ranking problem.
+  const decision = snippetDecision({ impressions, clicks, ctr, position });
   ctrRows.push({
     scope,
     target,
@@ -606,13 +627,14 @@ const addCtrRow = (scope, target, impressions, clicks, ctr, position) => {
     ctr: `${ctr.toFixed(2)}%`,
     position: position ? position.toFixed(1) : '',
     expected_ctr: `${(expected * 100).toFixed(1)}%`,
-    impression_floor_met: impressionFloor ? 'yes' : 'no',
-    position_floor_met: positionFloor ? 'yes' : 'no',
-    decision,
-    note,
+    impression_floor_met: impressions >= MIN_IMPRESSIONS_CTR ? 'yes' : 'no',
+    position_floor_met: position > 0 && position <= BAND_STRIKING[1] ? 'yes' : 'no',
+    decision: decision.status,
+    eligibility: decision.eligible ? 'eligible' : 'not eligible',
+    note: decision.note,
     before_title: '',
     revised_title: '',
-    change_status: decision === 'P1 review snippet' ? 'awaiting review' : 'no change',
+    change_status: decision.eligible ? 'awaiting review' : 'no change',
   });
 };
 
@@ -622,7 +644,7 @@ ctrRows.sort((a, b) => (a.decision === 'P1 review snippet' ? 0 : 1) - (b.decisio
   || b.impressions - a.impressions);
 writeCsv(join(outDir, 'CTR-REGISTER.csv'), ctrRows, [
   'scope', 'target', 'impressions', 'clicks', 'ctr', 'position', 'expected_ctr',
-  'impression_floor_met', 'position_floor_met', 'decision', 'note',
+  'impression_floor_met', 'position_floor_met', 'decision', 'eligibility', 'note',
   'before_title', 'revised_title', 'change_status',
 ]);
 written.push('CTR-REGISTER.csv');
