@@ -6,6 +6,7 @@
 
 import { getCountryById, COUNTRIES } from '../data/countries';
 import { getRoleExample } from '../data/roleExamples';
+import { buildCountryDescription } from './countryDescription';
 import { ARTICLES, getArticle, getArticlePath } from '../data/articles';
 
 export interface PageSEOMetadata {
@@ -356,41 +357,12 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
         }
       };
     }
-    /* Every country guide used to share one meta description with only the
-       country name changed, which made 34 of the 47 descriptions near-identical.
-       The lead clause is now the country's own first hiring nuance, so each
-       description opens with a fact specific to that market. */
-    const PHOTO_PHRASE: Record<string, string> = {
-      discouraged: 'left off',
-      optional: 'optional',
-      standard: 'customary',
-      recommended: 'recommended'
-    };
-    const firstNuance = (c.keyHiringNuances?.[0] ?? '').replace(/\.\s*$/, '');
-    const photo = PHOTO_PHRASE[c.photoRule] ?? c.photoRule;
-    const MAX = 160;
-    // Prefer the country's own leading convention, but only as a whole sentence
-    // and only when it is substantial enough to describe the page. Otherwise the
-    // description is assembled clause by clause, adding each verifiable fact
-    // while it still fits, so nothing is ever cut mid-sentence.
-    const leadSentence = firstNuance ? `${c.name} ${c.cvTerminology} — ${firstNuance}.` : '';
-    const composeFacts = () => {
-      let out = `${c.name} CV rules: ${c.cvTerminology}`;
-      for (const clause of [
-        `, ${c.standardLength}`,
-        `, photo ${photo}`,
-        `, dates as ${c.dateConvention}`,
-        `, ${c.paperSize.toUpperCase()} paper`
-      ]) {
-        if (out.length + clause.length + 1 <= MAX) out += clause;
-      }
-      out += '.';
-      const purpose = ` Section order, ATS notes and a sample ${c.cvTerminology}.`;
-      return out.length + purpose.length <= MAX ? out + purpose : out;
-    };
-    const description = leadSentence.length >= 110 && leadSentence.length <= MAX
-      ? leadSentence
-      : composeFacts();
+    /* Descriptions are built in utils/countryDescription.ts: one grounded lead
+       sentence per country plus a factual tail taken from this record. The old
+       generated template produced the same sentence for 18 of the 47 guides
+       (F3 in the Phase 2.4 review), so the country-specific part is written
+       and the generated part is limited to facts the page itself renders. */
+    const description = buildCountryDescription(c);
     return {
       title: `${c.name} CV & Resume Guide | GlobeCareer`,
       description,

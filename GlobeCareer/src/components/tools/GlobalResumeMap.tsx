@@ -472,6 +472,40 @@ export const GlobalResumeMap: React.FC<GlobalResumeMapProps> = ({
         </table>
       </div>
 
+      {/* Crawlable index of every country guide.
+
+          The map above selects a country in place, so before this block the
+          page shipped zero /country/* anchors and a crawler could not follow
+          the map at all (F5 in the Phase 2.4 review). These are ordinary
+          anchors with the country's own name as the link text: no onclick
+          interception, no hidden links, one entry per guide. */}
+      <nav
+        aria-labelledby="all-country-guides"
+        className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-4 shadow-xs"
+      >
+        <div>
+          <h2 id="all-country-guides" className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+            All 47 country CV guides
+          </h2>
+          <p className="text-xs text-neutral-500 mt-1 max-w-2xl leading-relaxed">
+            Every market mapped above has a full guide with its document name, length, photo rule,
+            paper size, date format, section order and sources. Open one directly:
+          </p>
+        </div>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-0.5 text-xs">
+          {COUNTRIES.map((c) => (
+            <li key={c.id}>
+              <a
+                href={`/country/${c.id}`}
+                className="inline-block py-1 text-blue-700 dark:text-blue-400 font-medium hover:underline"
+              >
+                {c.name} {c.cvTerminology} guide
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
       {/* Internal Linking Strip */}
       <div className="p-6 rounded-2xl bg-neutral-100 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">

@@ -573,7 +573,7 @@ export const COUNTRIES: CountryConfig[] = [
     standardLength: '2 pages',
     paperSize: 'a4',
     photoRule: 'standard',
-    photoNotice: 'A professional, warm photograph is common and widely expected on Danish CVs, often paired with personal interests.',
+    photoNotice: 'A professional photograph is common on Danish CVs, but it is not a requirement: Danish organisations increasingly use anonymised recruitment and ask for photo-free applications. Include a recent portrait if it suits the role, and follow the job advert when it asks for one or for none.',
     dateConvention: 'MM/YYYY',
     dateFormatExample: '10/2021 – Nuværende',
     addressConvention: 'Postnr. By (e.g., 2100 København Ø)',
@@ -597,7 +597,8 @@ export const COUNTRIES: CountryConfig[] = [
       'Clean Scandinavian minimalist typography'
     ],
     sources: [
-      { title: 'Guide til det gode CV', institution: 'Jobnet / Styrelsen for Arbejdsmarked og Rekruttering', notes: 'Danish Agency for Labour Market and Recruitment' }
+      { title: 'Guide til det gode CV', institution: 'Jobnet / Styrelsen for Arbejdsmarked og Rekruttering', notes: 'Danish Agency for Labour Market and Recruitment' },
+      { title: 'Personal Details in Your CV', url: 'https://www.workindenmark.dk/job-search-in-denmark/your-cv/personal-details-in-your-cv', institution: 'Workindenmark (Danish Agency for International Recruitment and Integration)', notes: 'Official guidance on the personal details Danish employers expect; it does not require a photograph' }
     ]
   },
   {
