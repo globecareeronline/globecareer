@@ -177,6 +177,21 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
             full directory of country CV guides
           </a>.
         </p>
+        <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Applying to more than one market? The{' '}
+          <a
+            href="/resume-map"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate?.('resume-map');
+            }}
+            className="font-semibold text-blue-700 dark:text-blue-300 underline"
+          >
+            Resume Map
+          </a>{' '}
+          compares photo, paper, length and date rules across all 47 countries, so you can see how a{' '}
+          {country.cvTerminology} in {country.name} differs from the rest.
+        </p>
       </section>
 
       {/* Main Grid: Country Guidelines Breakdown */}
