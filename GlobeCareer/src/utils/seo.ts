@@ -356,12 +356,47 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
         }
       };
     }
+    /* Every country guide used to share one meta description with only the
+       country name changed, which made 34 of the 47 descriptions near-identical.
+       The lead clause is now the country's own first hiring nuance, so each
+       description opens with a fact specific to that market. */
+    const PHOTO_PHRASE: Record<string, string> = {
+      discouraged: 'left off',
+      optional: 'optional',
+      standard: 'customary',
+      recommended: 'recommended'
+    };
+    const firstNuance = (c.keyHiringNuances?.[0] ?? '').replace(/\.\s*$/, '');
+    const photo = PHOTO_PHRASE[c.photoRule] ?? c.photoRule;
+    const MAX = 160;
+    // Prefer the country's own leading convention, but only as a whole sentence
+    // and only when it is substantial enough to describe the page. Otherwise the
+    // description is assembled clause by clause, adding each verifiable fact
+    // while it still fits, so nothing is ever cut mid-sentence.
+    const leadSentence = firstNuance ? `${c.name} ${c.cvTerminology} — ${firstNuance}.` : '';
+    const composeFacts = () => {
+      let out = `${c.name} CV rules: ${c.cvTerminology}`;
+      for (const clause of [
+        `, ${c.standardLength}`,
+        `, photo ${photo}`,
+        `, dates as ${c.dateConvention}`,
+        `, ${c.paperSize.toUpperCase()} paper`
+      ]) {
+        if (out.length + clause.length + 1 <= MAX) out += clause;
+      }
+      out += '.';
+      const purpose = ` Section order, ATS notes and a sample ${c.cvTerminology}.`;
+      return out.length + purpose.length <= MAX ? out + purpose : out;
+    };
+    const description = leadSentence.length >= 110 && leadSentence.length <= MAX
+      ? leadSentence
+      : composeFacts();
     return {
       title: `${c.name} CV & Resume Guide | GlobeCareer`,
-      description: `Official hiring guidelines for ${c.name}: ${c.photoRule === 'discouraged' ? 'Photo discouraged' : c.photoRule === 'standard' ? 'Photo customary' : 'Photo optional'}, standard length ${c.standardLength}, ${c.paperSize.toUpperCase()} paper size.`,
+      description,
+      keywords: [`${c.name.toLowerCase()} cv format`, `${c.name.toLowerCase()} resume format`, `${c.name.toLowerCase()} job application`],
       canonicalPath: `/country/${c.id}`,
       ogType: 'article',
-      keywords: [`${c.name.toLowerCase()} cv format`, `${c.name.toLowerCase()} resume format`, `${c.name.toLowerCase()} job application`],
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -1331,8 +1366,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'references-on-resume': () => ({
-    title: 'References on a Resume: Include Them? | GlobeCareer',
-    description: 'Learn why you should not put references on a resume, how to create a professional standalone reference sheet, and copy email request templates.',
+    title: 'References on a Resume: Do You Need Them? | GlobeCareer',
+    description: 'Do you need references on a resume? No. Why listing them wastes space, when employers actually ask, how to build a reference sheet, and email templates.',
     canonicalPath: '/references-on-resume',
     ogType: 'article',
     keywords: [
@@ -1369,6 +1404,38 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               acceptedAnswer: {
                 '@type': 'Answer',
                 text: 'No. Employers already assume references are available upon request. Writing this phrase is outdated and wastes a line of resume space.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How many references should I have?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Most employers ask for three. For senior roles prepare four or five: at least two direct managers, one peer or cross-functional partner, and one direct report if you managed people.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Can I use a personal or character reference?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Only when you have no professional history to draw on, such as an entry-level candidate using a professor, coach or volunteer supervisor. Recruiters prioritise referees who can attest to your technical output and reliability.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'What if the job advert explicitly asks for references?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Follow the advert: that is the one case where references are supplied at application stage. Add a single line saying a reference sheet is available and attach it as a separate page rather than listing referees\' phone numbers inside the resume.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Should a student or recent graduate include references?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Not on the resume. A graduate can add a short referees line naming a dissertation supervisor, placement manager or part-time employer, but contact details belong on a separate sheet so the one-page CV keeps room for project work.'
               }
             }
           ]

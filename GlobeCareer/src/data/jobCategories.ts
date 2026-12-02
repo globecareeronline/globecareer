@@ -28,7 +28,7 @@ export const JOB_CATEGORIES: JobCategoryConfig[] = [
       'Architected and deployed high-throughput event-driven microservices handling 24,000 requests/sec with 99.98% uptime on Kubernetes.',
       'Reduced database query latency by 42% through query optimization, connection pooling, and multi-region Redis cache clustering.',
       'Led migration of monolithic backend to containerized cloud architecture, cutting annual infrastructure expenditures by $160,000.',
-      'Implemented automated automated CI/CD pipelines with GitHub Actions, reducing release cycle time from bi-weekly to daily.'
+      'Implemented automated CI/CD pipelines with GitHub Actions, reducing release cycle time from bi-weekly to daily.'
     ],
     sampleSummary: 'Senior Software Engineer with 7+ years of experience designing scalable distributed backend systems and cloud-native microservices. Proven track record leading engineering squads, reducing infrastructure costs, and maintaining 99.99% availability.',
     keywords: ['microservices', 'kubernetes', 'docker', 'ci/cd', 'aws', 'rest api', 'distributed systems', 'scalability', 'postgresql', 'latency']
