@@ -138,10 +138,10 @@ export const GlobalResumeMap: React.FC<GlobalResumeMapProps> = ({
           </span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
-          Online Resume Map – Interactive Global CV & Hiring Standards
+          Online Resume Map: CV & Resume Standards Across 47 Countries
         </h1>
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-          This is a map of CV conventions by country, not a map of your own CV. Each market sets its own document name, expected length, photo rule, paper size and date format, and those differences decide whether an application reads as local or foreign. Choose a country to compare standards side by side, then open its guide for the sources and the exceptions. Where a photograph is customary, plan for a professional headshot; where it is discouraged, leaving it off is the safer choice — in the United States and the United Kingdom, anti-discrimination guidance makes a photo a risk rather than an asset.
+          The Resume Map compares CV and resume conventions across 47 countries — document name, expected length, photo rule, paper size and date format — so you can see how an application should look in each market before you write it. Each market sets its own conventions, and those differences decide whether an application reads as local or foreign. Choose a country to compare standards side by side, then open its guide for the sources and the exceptions. Where a photograph is customary, plan for a professional headshot; where it is discouraged, leaving it off is the safer choice — in the United States and the United Kingdom, anti-discrimination guidance makes a photo a risk rather than an asset.
         </p>
       </div>
 
@@ -543,6 +543,30 @@ export const GlobalResumeMap: React.FC<GlobalResumeMapProps> = ({
               className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
             >
               ATS Resume Maker
+            </button>
+            <span className="text-neutral-400">•</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('ats-guide')}
+              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+            >
+              ATS Guide
+            </button>
+            <span className="text-neutral-400">•</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('references-on-resume')}
+              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+            >
+              References on a Resume
+            </button>
+            <span className="text-neutral-400">•</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('ats-checker')}
+              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+            >
+              ATS Checker
             </button>
           </div>
         </div>
