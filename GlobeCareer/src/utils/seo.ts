@@ -1388,30 +1388,18 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
           url: `${BASE_DOMAIN}/references-on-resume`
         },
         {
+          /* These six entries mirror the six FAQ cards rendered by
+             ResumeReferencesGuidePage, in the same order, with the same answers.
+             Google requires FAQPage content to be visible on the page, so any
+             question added here must also be added there (and vice versa). */
           '@type': 'FAQPage',
           mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'Should you put references on a resume?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. References take up valuable resume space, expose referees\' private contact details, and are only needed at the final interview/offer stage.'
-              }
-            },
-            {
-              '@type': 'Question',
-              name: 'Should I write "References available upon request"?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'No. Employers already assume references are available upon request. Writing this phrase is outdated and wastes a line of resume space.'
-              }
-            },
             {
               '@type': 'Question',
               name: 'How many references should I have?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Most employers ask for three. For senior roles prepare four or five: at least two direct managers, one peer or cross-functional partner, and one direct report if you managed people.'
+                text: 'Most employers ask for 3 references. For senior executive roles, prepare 4 to 5 references (at least 2 direct managers, 1 peer/cross-functional partner, and 1 direct report to validate your management style).'
               }
             },
             {
@@ -1419,7 +1407,23 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               name: 'Can I use a personal or character reference?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Only when you have no professional history to draw on, such as an entry-level candidate using a professor, coach or volunteer supervisor. Recruiters prioritise referees who can attest to your technical output and reliability.'
+                text: 'Only if you are an entry-level candidate with zero professional work history (e.g. a professor, coach, or volunteer supervisor). Corporate recruiters prioritize professional references who can attest to your technical output and reliability.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'What if I left my previous company on bad terms?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'You do not have to list your most recent direct manager if the relationship was strained. You can list a senior project lead, a department head, or a trusted former manager from another department who knows your work quality.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'When should I bring my reference sheet to an interview?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Bring 2 printed copies to final-round in-person interviews in a professional folder. For remote video interviews, keep the PDF ready to email immediately when the recruiter or hiring manager asks for it.'
               }
             },
             {
@@ -1427,7 +1431,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               name: 'What if the job advert explicitly asks for references?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Follow the advert: that is the one case where references are supplied at application stage. Add a single line saying a reference sheet is available and attach it as a separate page rather than listing referees\' phone numbers inside the resume.'
+                text: 'Then follow the advert. A request for references is the one case where you supply them at application stage. Add a single line at the end of the resume saying a reference sheet is available, and attach the sheet as a separate page rather than listing referees\' phone numbers inside the CV. In some public-sector and academic processes references are mandatory and names are expected in the form itself.'
               }
             },
             {
@@ -1435,7 +1439,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               name: 'Should a student or recent graduate include references?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'Not on the resume. A graduate can add a short referees line naming a dissertation supervisor, placement manager or part-time employer, but contact details belong on a separate sheet so the one-page CV keeps room for project work.'
+                text: 'No, not on the resume, and the same rule applies to a first job. A graduate with little paid experience can add a short Referees line naming a dissertation supervisor, placement manager or part-time employer, but the contact details still belong on a separate sheet. Listing three academic referees on a one-page graduate CV uses space that project work or a placement should occupy.'
               }
             }
           ]
