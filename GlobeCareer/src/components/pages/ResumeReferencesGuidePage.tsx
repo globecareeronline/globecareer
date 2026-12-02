@@ -320,6 +320,24 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
                 Bring 2 printed copies to final-round in-person interviews in a professional folder. For remote video interviews, keep the PDF ready to email immediately when the recruiter or hiring manager asks for it.
               </p>
             </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                What if the job advert explicitly asks for references?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Then follow the advert. A request for references is the one case where you supply them at application stage. Add a single line at the end of the resume saying a reference sheet is available, and attach the sheet as a separate page rather than listing referees' phone numbers inside the CV. In some public-sector and academic processes references are mandatory and names are expected in the form itself.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                Should a student or recent graduate include references?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No, not on the resume, and the same rule applies to a first job. A graduate with little paid experience can add a short <em>Referees</em> line naming a dissertation supervisor, placement manager or part-time employer, but the contact details still belong on a separate sheet. Listing three academic referees on a one-page graduate CV uses space that project work or a placement should occupy.
+              </p>
+            </div>
           </div>
         </div>
 

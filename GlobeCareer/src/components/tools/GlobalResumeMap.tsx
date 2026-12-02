@@ -141,7 +141,7 @@ export const GlobalResumeMap: React.FC<GlobalResumeMapProps> = ({
           Online Resume Map – Interactive Global CV & Hiring Standards
         </h1>
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-          Navigate country-by-country hiring regulations, photo conventions, page length limits, and paper dimensions across 47 jurisdictions worldwide. Avoid costly mistakes: candidate photos trigger automatic rejection in the US and UK under anti-bias laws, while standard Lebenslauf in Germany and corporate CVs in Japan require professional headshots.
+          This is a map of CV conventions by country, not a map of your own CV. Each market sets its own document name, expected length, photo rule, paper size and date format, and those differences decide whether an application reads as local or foreign. Choose a country to compare standards side by side, then open its guide for the sources and the exceptions. Where a photograph is customary, plan for a professional headshot; where it is discouraged, leaving it off is the safer choice — in the United States and the United Kingdom, anti-discrimination guidance makes a photo a risk rather than an asset.
         </p>
       </div>
 

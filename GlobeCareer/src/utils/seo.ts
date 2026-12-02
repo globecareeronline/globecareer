@@ -356,12 +356,47 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
         }
       };
     }
+    /* Every country guide used to share one meta description with only the
+       country name changed, which made 34 of the 47 descriptions near-identical.
+       The lead clause is now the country's own first hiring nuance, so each
+       description opens with a fact specific to that market. */
+    const PHOTO_PHRASE: Record<string, string> = {
+      discouraged: 'left off',
+      optional: 'optional',
+      standard: 'customary',
+      recommended: 'recommended'
+    };
+    const firstNuance = (c.keyHiringNuances?.[0] ?? '').replace(/\.\s*$/, '');
+    const photo = PHOTO_PHRASE[c.photoRule] ?? c.photoRule;
+    const MAX = 160;
+    // Prefer the country's own leading convention, but only as a whole sentence
+    // and only when it is substantial enough to describe the page. Otherwise the
+    // description is assembled clause by clause, adding each verifiable fact
+    // while it still fits, so nothing is ever cut mid-sentence.
+    const leadSentence = firstNuance ? `${c.name} ${c.cvTerminology} — ${firstNuance}.` : '';
+    const composeFacts = () => {
+      let out = `${c.name} CV rules: ${c.cvTerminology}`;
+      for (const clause of [
+        `, ${c.standardLength}`,
+        `, photo ${photo}`,
+        `, dates as ${c.dateConvention}`,
+        `, ${c.paperSize.toUpperCase()} paper`
+      ]) {
+        if (out.length + clause.length + 1 <= MAX) out += clause;
+      }
+      out += '.';
+      const purpose = ` Section order, ATS notes and a sample ${c.cvTerminology}.`;
+      return out.length + purpose.length <= MAX ? out + purpose : out;
+    };
+    const description = leadSentence.length >= 110 && leadSentence.length <= MAX
+      ? leadSentence
+      : composeFacts();
     return {
       title: `${c.name} CV & Resume Guide | GlobeCareer`,
-      description: `Official hiring guidelines for ${c.name}: ${c.photoRule === 'discouraged' ? 'Photo discouraged' : c.photoRule === 'standard' ? 'Photo customary' : 'Photo optional'}, standard length ${c.standardLength}, ${c.paperSize.toUpperCase()} paper size.`,
+      description,
+      keywords: [`${c.name.toLowerCase()} cv format`, `${c.name.toLowerCase()} resume format`, `${c.name.toLowerCase()} job application`],
       canonicalPath: `/country/${c.id}`,
       ogType: 'article',
-      keywords: [`${c.name.toLowerCase()} cv format`, `${c.name.toLowerCase()} resume format`, `${c.name.toLowerCase()} job application`],
       structuredData: {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -1331,8 +1366,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'references-on-resume': () => ({
-    title: 'References on a Resume: Include Them? | GlobeCareer',
-    description: 'Learn why you should not put references on a resume, how to create a professional standalone reference sheet, and copy email request templates.',
+    title: 'References on a Resume: Do You Need Them? | GlobeCareer',
+    description: 'Do you need references on a resume? No. Why listing them wastes space, when employers actually ask, how to build a reference sheet, and email templates.',
     canonicalPath: '/references-on-resume',
     ogType: 'article',
     keywords: [
@@ -1353,22 +1388,58 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
           url: `${BASE_DOMAIN}/references-on-resume`
         },
         {
+          /* These six entries mirror the six FAQ cards rendered by
+             ResumeReferencesGuidePage, in the same order, with the same answers.
+             Google requires FAQPage content to be visible on the page, so any
+             question added here must also be added there (and vice versa). */
           '@type': 'FAQPage',
           mainEntity: [
             {
               '@type': 'Question',
-              name: 'Should you put references on a resume?',
+              name: 'How many references should I have?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'No. References take up valuable resume space, expose referees\' private contact details, and are only needed at the final interview/offer stage.'
+                text: 'Most employers ask for 3 references. For senior executive roles, prepare 4 to 5 references (at least 2 direct managers, 1 peer/cross-functional partner, and 1 direct report to validate your management style).'
               }
             },
             {
               '@type': 'Question',
-              name: 'Should I write "References available upon request"?',
+              name: 'Can I use a personal or character reference?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'No. Employers already assume references are available upon request. Writing this phrase is outdated and wastes a line of resume space.'
+                text: 'Only if you are an entry-level candidate with zero professional work history (e.g. a professor, coach, or volunteer supervisor). Corporate recruiters prioritize professional references who can attest to your technical output and reliability.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'What if I left my previous company on bad terms?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'You do not have to list your most recent direct manager if the relationship was strained. You can list a senior project lead, a department head, or a trusted former manager from another department who knows your work quality.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'When should I bring my reference sheet to an interview?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Bring 2 printed copies to final-round in-person interviews in a professional folder. For remote video interviews, keep the PDF ready to email immediately when the recruiter or hiring manager asks for it.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'What if the job advert explicitly asks for references?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Then follow the advert. A request for references is the one case where you supply them at application stage. Add a single line at the end of the resume saying a reference sheet is available, and attach the sheet as a separate page rather than listing referees\' phone numbers inside the CV. In some public-sector and academic processes references are mandatory and names are expected in the form itself.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Should a student or recent graduate include references?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No, not on the resume, and the same rule applies to a first job. A graduate with little paid experience can add a short Referees line naming a dissertation supervisor, placement manager or part-time employer, but the contact details still belong on a separate sheet. Listing three academic referees on a one-page graduate CV uses space that project work or a placement should occupy.'
               }
             }
           ]
@@ -1487,7 +1558,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
   'resume-map': () => ({
     title: 'Resume Map – Global CV Standards by Country | GlobeCareer',
-    description: 'Explore interactive international CV standards across 47 countries. Compare photo rules, US Letter vs A4 paper sizes, and regional hiring regulations.',
+    description: 'Map CV standards across 47 countries: document names, page limits, photo rules, US Letter vs A4 paper, and date formats, with a country guide for each.',
     canonicalPath: '/resume-map',
     ogType: 'website',
     keywords: [

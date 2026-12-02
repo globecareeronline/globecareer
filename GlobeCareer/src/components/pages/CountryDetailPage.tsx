@@ -339,7 +339,8 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
             </div>
             
             <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
-              Ensure your {country.name} application conforms strictly to local employer expectations and automated screening rules:
+              These guides cover the format, screening and language questions that come up after
+              the groundwork above. The ATS notes for {country.name} are listed higher on this page.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1 text-xs">
@@ -622,18 +623,13 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
               </dl>
             </div>
 
-            {country.keyHiringNuances?.length ? (
-              <div className="space-y-1.5">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
-                  What changes for {country.name}
-                </span>
-                <ul className="list-disc pl-4 space-y-1 text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  {country.keyHiringNuances.slice(0, 4).map((nuance) => (
-                    <li key={nuance}>{nuance}</li>
-                  ))}
-                </ul>
-              </div>
-            ) : null}
+            {/* The hiring nuances are listed in full under "Essential {country.name}
+                Hiring Conventions" above. Repeating the first four here made every
+                country page carry the same sentences twice, so this block now only
+                adds what the list above does not show: the sample's own length. */}
+            <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              This demonstration sample is laid out as a <strong className="text-neutral-800 dark:text-neutral-200">{country.cvTerminology}</strong> of <strong className="text-neutral-800 dark:text-neutral-200">{country.standardLength}</strong>.
+            </p>
 
             <p className="text-[11px] text-neutral-400 leading-relaxed">
               The complete sample &mdash; experience, education and skills blocks in this

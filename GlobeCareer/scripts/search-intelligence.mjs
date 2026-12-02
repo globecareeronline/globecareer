@@ -7,6 +7,8 @@
  *   QUERY-OPPORTUNITIES.csv       per-query classification (CTR / ranking / cluster)
  *   PAGE-OPPORTUNITIES.csv        per-URL classification and recommended action
  *   INDEXING-ISSUES.csv           indexing exclusions with an interpretation
+ *   QUERY-GROUP-FILTERS.csv       custom regex query groups, their intent and measured results
+ *   CTR-REGISTER.csv              every CTR candidate with the threshold test behind its decision
  *
  * It reads ONLY the CSV files that Search Console itself produces, so it needs no
  * API key, OAuth client or paid service. Nothing here is uploaded or published.
@@ -494,6 +496,136 @@ writeCsv(join(outDir, 'QUERY-CLUSTERS.csv'), clusterRows, [
   'cluster', 'queries', 'impressions', 'clicks', 'ctr', 'target_url',
 ]);
 written.push('QUERY-CLUSTERS.csv');
+
+/* 6. Custom query groups (regex) ------------------------------------------ */
+
+/**
+ * Custom query groups, matching the families the owner asked to be tracked.
+ *
+ * Patterns are deliberately written in the RE2 subset Search Console accepts
+ * (no look-around, no back-references) so the same expression can be pasted into
+ * the Performance report's filter box. Groups are NOT mutually exclusive: a query
+ * such as "free ats cv maker" belongs to the tool, ATS and free groups at once,
+ * which is the point — it is demand that three different pages compete for.
+ */
+const QUERY_GROUPS = [
+  { group: 'resume-cv-core', intent: 'Informational', page: '/resume-writing-guide', purpose: 'Baseline demand for resume/CV guidance.', pattern: '(resume|cv|curriculum vitae)' },
+  { group: 'resume-writing', intent: 'Informational', page: '/summary-generator', purpose: 'Sections of a resume: summary, objective, skills, bullets.', pattern: '(summary|objective|headline|skills|bullet|phrase|sentence|achievement|work experience)' },
+  { group: 'generator-tools', intent: 'Tool-seeking', page: '/resume-builder', purpose: 'Queries asking for a tool that produces the artefact.', pattern: '(generator|builder|maker|creator|writer)' },
+  { group: 'template-seeking', intent: 'Template-seeking', page: '/templates', purpose: 'Queries asking for a format, template or example to copy.', pattern: '(template|format|example|sample)' },
+  { group: 'country-specific', intent: 'Country-specific', page: '/country-guides', purpose: 'Country or region named in the query.', pattern: '(bangladesh|pakistan|india|bangladeshi|uk |usa|united states|canada|australia|germany|german|europe|european|europa|europian|eu cv|international|abroad)' },
+  { group: 'job-application', intent: 'Job application', page: '/jobs', purpose: 'Applying, hiring and interview demand.', pattern: '(job|apply|application|interview|career|hiring|recruit)' },
+  { group: 'question-based', intent: 'Question', page: '', purpose: 'Natural-language questions, usually answered directly in a paragraph.', pattern: '^(how|what|should|do|does|is|are|can|why|when|where|which)' },
+  { group: 'references', intent: 'Question', page: '/references-on-resume', purpose: 'The references-on-a-resume question family.', pattern: 'reference' },
+  { group: 'letters', intent: 'Informational', page: '/resignation-letter', purpose: 'Resignation, recommendation and cover letters.', pattern: '(resignation|resign|recommendation|cover letter|regain|region later|regeneration)' },
+  { group: 'ats', intent: 'Tool-seeking', page: '/ats-resume-maker', purpose: 'Applicant tracking system demand.', pattern: 'ats' },
+  { group: 'free-tools', intent: 'Tool-seeking', page: '/resume-builder', purpose: 'Price-qualified demand — the strongest commercial signal in this data set.', pattern: 'free' },
+];
+
+const matchesGroup = (pattern, text) => {
+  try {
+    return new RegExp(pattern, 'i').test(text);
+  } catch {
+    return false;
+  }
+};
+
+const totalQueryImpressions = queryRows.reduce((s, q) => s + q.impressions, 0);
+const groupRows = QUERY_GROUPS.map((g) => {
+  const matched = queryRows.filter((q) => matchesGroup(g.pattern, q.query));
+  const impressions = matched.reduce((s, q) => s + q.impressions, 0);
+  const clicks = matched.reduce((s, q) => s + q.clicks, 0);
+  const weighted = impressions
+    ? matched.reduce((s, q) => s + q.position * q.impressions, 0) / impressions
+    : 0;
+  const top = matched
+    .slice()
+    .sort((a, b) => b.impressions - a.impressions)
+    .slice(0, 3)
+    .map((q) => `${q.query} (${q.impressions})`)
+    .join(' | ');
+  return {
+    query_group: g.group,
+    intent: g.intent,
+    regex_pattern: g.pattern,
+    purpose: g.purpose,
+    queries_matched: matched.length,
+    impressions,
+    clicks,
+    ctr: impressions ? `${((clicks / impressions) * 100).toFixed(1)}%` : '0.0%',
+    avg_position: impressions ? weighted.toFixed(1) : '',
+    share_of_impressions: totalQueryImpressions
+      ? `${((impressions / totalQueryImpressions) * 100).toFixed(1)}%`
+      : '',
+    target_url: g.page,
+    top_queries: top,
+  };
+});
+groupRows.sort((a, b) => b.impressions - a.impressions);
+writeCsv(join(outDir, 'QUERY-GROUP-FILTERS.csv'), groupRows, [
+  'query_group', 'intent', 'regex_pattern', 'purpose', 'queries_matched', 'impressions',
+  'clicks', 'ctr', 'avg_position', 'share_of_impressions', 'target_url', 'top_queries',
+]);
+written.push('QUERY-GROUP-FILTERS.csv');
+
+/* 7. CTR register ---------------------------------------------------------- */
+
+/**
+ * The CTR register records the decision, not only the metric. A row is only a
+ * candidate when BOTH floors are met; every other row states which floor it
+ * failed, so a later session cannot quietly re-litigate a 3-impression page.
+ */
+const ctrRows = [];
+const addCtrRow = (scope, target, impressions, clicks, ctr, position) => {
+  const expected = expectedCtr(position || Infinity);
+  const impressionFloor = impressions >= MIN_IMPRESSIONS_CTR;
+  const positionFloor = position > 0 && position <= BAND_STRIKING[1];
+  let decision;
+  let note;
+  if (!positionFloor) {
+    decision = 'not eligible';
+    note = `Average position ${position ? position.toFixed(1) : 'unknown'} is outside the top 20, where the snippet is not the constraint.`;
+  } else if (!impressionFloor) {
+    decision = 'not eligible';
+    note = `${impressions} impressions is below the ${MIN_IMPRESSIONS_CTR}-impression floor; a single click would move CTR by ${(100 / Math.max(impressions, 1)).toFixed(0)} points.`;
+  } else if (clicks === 0) {
+    decision = 'P1 review snippet';
+    note = `Zero clicks at position ${position.toFixed(1)} with ${impressions} impressions.`;
+  } else if (ctr < expected * CTR_EXPECTATION_RATIO * 100) {
+    decision = 'P1 review snippet';
+    note = `CTR ${ctr.toFixed(1)}% is under half the ${(expected * 100).toFixed(1)}% expected at position ${position.toFixed(1)}.`;
+  } else {
+    decision = 'monitor';
+    note = `CTR ${ctr.toFixed(1)}% is within range of the ${(expected * 100).toFixed(1)}% expected at position ${position.toFixed(1)}.`;
+  }
+  ctrRows.push({
+    scope,
+    target,
+    impressions,
+    clicks,
+    ctr: `${ctr.toFixed(2)}%`,
+    position: position ? position.toFixed(1) : '',
+    expected_ctr: `${(expected * 100).toFixed(1)}%`,
+    impression_floor_met: impressionFloor ? 'yes' : 'no',
+    position_floor_met: positionFloor ? 'yes' : 'no',
+    decision,
+    note,
+    before_title: '',
+    revised_title: '',
+    change_status: decision === 'P1 review snippet' ? 'awaiting review' : 'no change',
+  });
+};
+
+for (const p of pageRows) addCtrRow('page', p.url, p.impressions, p.clicks, p.ctr, p.position);
+for (const q of queryRows) addCtrRow('query', q.query, q.impressions, q.clicks, q.ctr, q.position);
+ctrRows.sort((a, b) => (a.decision === 'P1 review snippet' ? 0 : 1) - (b.decision === 'P1 review snippet' ? 0 : 1)
+  || b.impressions - a.impressions);
+writeCsv(join(outDir, 'CTR-REGISTER.csv'), ctrRows, [
+  'scope', 'target', 'impressions', 'clicks', 'ctr', 'position', 'expected_ctr',
+  'impression_floor_met', 'position_floor_met', 'decision', 'note',
+  'before_title', 'revised_title', 'change_status',
+]);
+written.push('CTR-REGISTER.csv');
 
 /* ------------------------------------------------------------------ report */
 
