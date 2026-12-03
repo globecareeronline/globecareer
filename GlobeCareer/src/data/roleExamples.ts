@@ -242,6 +242,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     ],
     keywords: [
       'registered nurse',
+      'nurse practitioner',
       'patient care',
       'clinical assessment',
       'medication administration',
@@ -627,6 +628,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     ],
     keywords: [
       'sales representative',
+      'car salesman',
       'account executive',
       'quota attainment',
       'pipeline management',
