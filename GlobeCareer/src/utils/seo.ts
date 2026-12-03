@@ -1413,6 +1413,30 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
                 '@type': 'Answer',
                 text: 'No, not on the resume, and the same rule applies to a first job. A graduate with little paid experience can add a short Referees line naming a dissertation supervisor, placement manager or part-time employer, but the contact details still belong on a separate sheet. Listing three academic referees on a one-page graduate CV uses space that project work or a placement should occupy.'
               }
+            },
+            {
+              '@type': 'Question',
+              name: 'Should I put references on my resume?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. Modern resumes do not include references. Listing "References available upon request" wastes valuable space that should highlight your skills and achievements. Employers who want references will ask for them separately, usually during the final interview stage or after a verbal offer.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Do I need references on my resume?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. You do not need references on your resume. The standard practice is to omit them entirely and prepare a separate reference sheet that you provide only when an employer explicitly requests it. This keeps your resume focused on your qualifications and saves space for the experience and skills sections that actually influence hiring decisions.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Does a resume include references?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No, a resume should not include references. The modern convention is to leave references off the resume entirely. If an employer wants references, they will request them during the interview process. Prepare a separate reference sheet with 3 professional contacts (name, title, company, phone, email, and relationship) and bring it to interviews or send it when asked.'
+              }
             }
           ]
         }
