@@ -338,6 +338,33 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
                 No, not on the resume, and the same rule applies to a first job. A graduate with little paid experience can add a short <em>Referees</em> line naming a dissertation supervisor, placement manager or part-time employer, but the contact details still belong on a separate sheet. Listing three academic referees on a one-page graduate CV uses space that project work or a placement should occupy.
               </p>
             </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                Should I put references on my resume?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No. Modern resumes do not include references. Listing "References available upon request" wastes valuable space that should highlight your skills and achievements. Employers who want references will ask for them separately, usually during the final interview stage or after a verbal offer.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                Do I need references on my resume?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No. You do not need references on your resume. The standard practice is to omit them entirely and prepare a separate reference sheet that you provide only when an employer explicitly requests it. This keeps your resume focused on your qualifications and saves space for the experience and skills sections that actually influence hiring decisions.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                Does a resume include references?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No, a resume should not include references. The modern convention is to leave references off the resume entirely. If an employer wants references, they will request them during the interview process. Prepare a separate reference sheet with 3 professional contacts (name, title, company, phone, email, and relationship) and bring it to interviews or send it when asked.
+              </p>
+            </div>
           </div>
         </div>
 
