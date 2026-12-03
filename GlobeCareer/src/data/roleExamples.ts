@@ -958,7 +958,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     h1: 'Interior Architect Resume Example & Writing Guide',
     metaTitle: 'Interior Architect Resume Example (ATS) | GlobeCareer',
     metaDescription:
-      'Interior architect resume example with design responsibilities, technical skills, software tools and ATS keywords distinguishing interior architecture from decoration.',
+      'Interior architect resume example with design responsibilities, technical skills, software tools and ATS keywords for interior architecture roles.',
     alsoCalled: ['Interior Designer (Architectural)', 'Spatial Designer', 'Interior Architectural Designer', 'Architectural Interior Designer'],
     intro: [
       'An interior architect resume is read by two audiences who want different things: a design director who needs to see your spatial thinking and construction knowledge, and an HR screener who matches software names and project types against a job description. The document has to satisfy both, which means leading with your technical capability and project scale, then showing the design judgement behind them.',
