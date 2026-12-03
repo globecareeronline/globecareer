@@ -143,6 +143,28 @@ export const GlobalResumeMap: React.FC<GlobalResumeMapProps> = ({
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
           The Resume Map compares CV and resume conventions across 47 countries — document name, expected length, photo rule, paper size and date format — so you can see how an application should look in each market before you write it. Each market sets its own conventions, and those differences decide whether an application reads as local or foreign. Choose a country to compare standards side by side, then open its guide for the sources and the exceptions. Where a photograph is customary, plan for a professional headshot; where it is discouraged, leaving it off is the safer choice — in the United States and the United Kingdom, anti-discrimination guidance makes a photo a risk rather than an asset.
         </p>
+
+        {/* Photo-rules summary: conventions vary; follow the employer's instructions. */}
+        <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-900/60 space-y-1.5">
+          <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            <strong className="text-neutral-900 dark:text-neutral-100">Photo rules vary by market.</strong>{' '}
+            Some employers expect a headshot, others treat a photo as a discrimination risk, and many leave it to you.
+            The badge on each country reflects the most common convention for that market — not a legal requirement.
+            When the job advertisement or the employer's own guidance says something different, follow that instruction first.
+          </p>
+        </div>
+
+        {/* How to read this map: methodology and caveats. */}
+        <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-950/40 border border-neutral-200 dark:border-neutral-800 space-y-1.5">
+          <p className="text-xs sm:text-sm text-neutral-700 dark:text-neutral-300 leading-relaxed">
+            <strong className="text-neutral-900 dark:text-neutral-100">How to read this map.</strong>{' '}
+            Each entry records the most common convention for that market: the document's name, expected length, photo rule,
+            paper size and date format. These are norms, not laws — an employer, recruiter or industry can override any of them.
+            Use the comparison to understand how an application in one market differs from another, then open the country guide
+            for the sources and exceptions behind each point. Requirements change, so verify the current expectation with the
+            employer or official guidance before you finalise your document.
+          </p>
+        </div>
       </div>
 
       {/* Global Comparison & Map Visual Workspace */}
