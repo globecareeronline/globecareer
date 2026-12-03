@@ -38,7 +38,10 @@ export const COUNTRIES: CountryConfig[] = [
       'Mirror keywords from the job description verbatim — ATS parsers weight exact phrase matches',
       'Replace an objective statement with a 2-3 line professional summary tailored to the target role',
       'Use a standard font (Calibri, Arial, Garamond) at 10-12pt with 0.5-1 inch margins on Letter paper',
-      'Include a cover letter unless the posting says not to; US hiring managers still read them for mid-level roles'
+      'Include a cover letter unless the posting says not to; US hiring managers still read them for mid-level roles',
+      'Remote and hybrid work preferences should be stated clearly in the summary or contact section',
+      'LinkedIn profile URL is expected in the header; ensure it matches the resume content',
+      'Skills-based and functional resumes are generally discouraged by ATS parsers; use reverse-chronological format'
     ],
     sources: [
       { title: 'EEOC - Overview', url: 'https://www.eeoc.gov/overview', institution: 'US Equal Employment Opportunity Commission', notes: 'Federal anti-discrimination law covers hiring; no photo-specific rule' },
@@ -80,10 +83,17 @@ export const COUNTRIES: CountryConfig[] = [
       'No photo, no SIN (Social Insurance Number), no birthdate',
       'Volunteer experience is highly valued in Canadian hiring culture',
       'State Canadian work status clearly if relocating or holding an IEC/PGWP permit',
-      'Highlight bilingual capability (English/French) if applicable'
+      'Highlight bilingual capability (English/French) if applicable',
+      'Bilingual resumes are expected in Quebec; federal positions often require both official languages',
+      'Canadian spelling conventions (colour, centre, organise) differ from US spelling and matter to ATS keyword matching',
+      'Provincial variations exist: Ontario and BC employers often expect 1-2 pages; Quebec follows French CV conventions',
+      'Canadian employers value quantified achievements and community involvement equally',
+      'Work authorization status (Canadian citizen, PR, open work permit) should be stated clearly in the contact section'
     ],
     sources: [
-      { title: 'Resume Writing Standards', institution: 'Job Bank Canada (Government of Canada)', notes: 'Standards for civilian Canadian resumes' }
+      { title: 'Resume Writing Standards', institution: 'Job Bank Canada (Government of Canada)', notes: 'Standards for civilian Canadian resumes' },
+      { title: 'Writing a Resume', institution: 'Government of Canada', notes: 'Official guidance on Canadian resume format, content and ATS tips' },
+      { title: 'Canadian Human Rights Act', institution: 'Government of Canada', notes: 'Anti-discrimination protections relevant to resume content (photo, age, etc.)' }
     ]
   },
   {
@@ -117,10 +127,17 @@ export const COUNTRIES: CountryConfig[] = [
       '2 pages is the de-facto standard (1 page is considered too brief for experienced applicants)',
       'Include a concise 3-4 sentence Personal Profile at the top',
       'Use UK English spelling (e.g., analyse, organise, programme)',
-      'Education usually includes GCSEs/A-Levels for early career, or Degree Class (e.g., First Class Honours, 2:1)'
+      'Education usually includes GCSEs/A-Levels for early career, or Degree Class (e.g., First Class Honours, 2:1)',
+      'Cover letters are increasingly optional in the UK; many employers use a free-text application box instead',
+      'Professional qualifications (chartered status, ACCA, CIPD, etc.) carry significant weight and should be listed prominently',
+      'Degree classifications (First, 2:1, 2:2, Third) are expected and employers often filter on 2:1 or above',
+      'References are typically provided only when requested; "References available upon request" is the standard phrasing',
+      'ATS systems used by UK employers (Workday, Taleo, Greenhouse) parse standard headings; avoid creative section names'
     ],
     sources: [
-      { title: 'How to write a CV', institution: 'National Careers Service (UK Gov)', notes: 'UK official employment standards' }
+      { title: 'How to write a CV', institution: 'National Careers Service (UK Gov)', notes: 'UK official employment standards' },
+      { title: 'Writing a CV', institution: 'Prospects (UK graduate careers)', notes: 'Degree classification expectations and CV structure for graduates' },
+      { title: 'Right to work in the UK', institution: 'UK Home Office', notes: 'Official guidance on work authorization and visa requirements' }
     ]
   },
   {
@@ -154,10 +171,17 @@ export const COUNTRIES: CountryConfig[] = [
       'Australian resumes are typically longer (2 to 3 pages) with rich context on company size and responsibilities',
       'Citizenship or working visa status should be stated right in the contact section',
       'Referees: 2 contactable professional references or "Available upon request"',
-      'Use Australian English spelling conventions'
+      'Use Australian English spelling conventions',
+      'Australian employers expect referees to be contactable and will check them; provide full contact details',
+      'State-based variations exist: NSW and Victoria employers often expect 2-3 pages; smaller states may prefer 2',
+      'ATS systems in Australia (Seek, LinkedIn, Workday) parse standard headings; include a Skills section with exact keywords',
+      'Cover letters are expected for most professional roles and should be one page, addressed to a named person',
+      'Employment gaps are scrutinised; include brief explanations for any gap over 3 months'
     ],
     sources: [
-      { title: 'Resume Advice', institution: 'Workforce Australia (Australian Government)', notes: 'Official workforce guidelines' }
+      { title: 'Resume Advice', institution: 'Workforce Australia (Australian Government)', notes: 'Official workforce guidelines' },
+      { title: 'Writing a Resume', institution: 'Australian Government (jobactive)', notes: 'Official guidance on Australian resume format and content' },
+      { title: 'Fair Work Information Statement', institution: 'Fair Work Ombudsman', notes: 'Employment rights and hiring standards in Australia' }
     ]
   },
   {
@@ -1484,10 +1508,18 @@ export const COUNTRIES: CountryConfig[] = [
     keyHiringNuances: [
       'Notice Period is a crucial factor in Indian hiring (standard is 30 to 90 days; immediate joiners get priority)',
       'Tech candidates should detail project architecture, team size, and tools used',
-      'Passport validity is useful to mention for offshore / onsite deployment eligibility'
+      'Passport validity is useful to mention for offshore / onsite deployment eligibility',
+      'Fresher resumes (0-1 years) should lead with education, internships and projects; experienced resumes lead with work history',
+      'IT sector resumes should include specific framework versions, cloud platforms and certification details',
+      'Educational qualifications (10th, 12th, graduation percentage/CGPA) are commonly listed and sometimes filtered on',
+      'Current location and willingness to relocate are important screening factors for Indian recruiters',
+      'Cover letters are less common in India but expected for MNC and senior roles; keep them concise and achievement-focused',
+      'Hiring is often through consultancies and job portals (Naukri, LinkedIn); ATS keyword density matters more than formatting'
     ],
     sources: [
-      { title: 'National Career Service Portal', institution: 'Ministry of Labour and Employment (Government of India)', notes: 'Indian Government employment guidelines' }
+      { title: 'National Career Service Portal', institution: 'Ministry of Labour and Employment (Government of India)', notes: 'Indian Government employment guidelines' },
+      { title: 'Employment Exchange', institution: 'Ministry of Labour and Employment', notes: 'Official employment registration and job search portal' },
+      { title: 'Passport Services', institution: 'Ministry of External Affairs (Government of India)', notes: 'Official passport and visa services for offshore deployment' }
     ]
   },
   {
