@@ -33,12 +33,20 @@ export const COUNTRIES: CountryConfig[] = [
       'Strict 1-page rule for early-to-mid career professionals',
       'Never include age, marital status, gender, religion, or headshot',
       'Quantify achievements using the XYZ formula: Accomplished [X] as measured by [Y] by doing [Z]',
-      'State US work authorization if applying from abroad or on visa'
+      'State US work authorization if applying from abroad or on visa',
+      'List a professional email, phone number and LinkedIn URL in the header; a full street address is no longer expected',
+      'Mirror keywords from the job description verbatim — ATS parsers weight exact phrase matches',
+      'Replace an objective statement with a 2-3 line professional summary tailored to the target role',
+      'Use a standard font (Calibri, Arial, Garamond) at 10-12pt with 0.5-1 inch margins on Letter paper',
+      'Include a cover letter unless the posting says not to; US hiring managers still read them for mid-level roles'
     ],
     sources: [
-      { title: 'EEOC - Overview', institution: 'US Equal Employment Opportunity Commission', notes: 'Federal anti-discrimination law covers hiring; no photo-specific rule' },
-      { title: 'Resume Content & Formatting', institution: 'Georgetown University Cawley Career Education Center', notes: 'Advises omitting photograph, birth date and marital status' },
-      { title: 'USAJOBS Federal Resume Guide', institution: 'US Office of Personnel Management', notes: 'Detailed specs for US government employment' }
+      { title: 'EEOC - Overview', url: 'https://www.eeoc.gov/overview', institution: 'US Equal Employment Opportunity Commission', notes: 'Federal anti-discrimination law covers hiring; no photo-specific rule' },
+      { title: 'Resume Content & Formatting', url: 'https://careerservices.georgetown.edu', institution: 'Georgetown University Cawley Career Education Center', notes: 'Advises omitting photograph, birth date and marital status' },
+      { title: 'USAJOBS Federal Resume Guide', url: 'https://www.usajobs.gov/help/faq/application/documents/resume/', institution: 'US Office of Personnel Management', notes: 'Detailed specs for US government employment' },
+      { title: 'CareerOneStop Resume Guide', url: 'https://www.careeronestop.org/JobSearch/Resumes/ResumeGuide.aspx', institution: 'US Department of Labor', notes: 'Official resume-writing guidance including format, keywords and ATS tips' },
+      { title: 'O*NET OnLine', url: 'https://www.onetonline.org/', institution: 'US Department of Labor', notes: 'Occupational information database useful for identifying resume keywords by occupation' },
+      { title: 'I-9 Employment Eligibility Verification', url: 'https://www.uscis.gov/i-9', institution: 'US Citizenship and Immigration Services', notes: 'Official work-authorization verification form and employer obligations' }
     ]
   },
   {

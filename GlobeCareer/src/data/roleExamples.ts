@@ -88,6 +88,8 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     ],
     keywords: [
       'customer service',
+      'front desk receptionist',
+      'receptionist',
       'customer support',
       'first contact resolution',
       'crm',
@@ -242,6 +244,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     ],
     keywords: [
       'registered nurse',
+      'nurse practitioner',
       'patient care',
       'clinical assessment',
       'medication administration',
@@ -473,6 +476,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     ],
     keywords: [
       'project manager',
+      'operations manager',
       'project management',
       'stakeholder management',
       'risk management',
@@ -627,6 +631,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     ],
     keywords: [
       'sales representative',
+      'car salesman',
       'account executive',
       'quota attainment',
       'pipeline management',
@@ -647,7 +652,306 @@ export const ROLE_EXAMPLES: RoleExample[] = [
       { q: 'Which CRM should I list if I have used several?', a: 'List them all in one compact line, with the primary one first. Sales operations teams search for their own platform and will not infer equivalence between Salesforce and HubSpot.' }
     ],
     related: ['marketing-manager', 'customer-service', 'project-manager']
-  }
+  },
+  {
+    slug: 'yoga-instructor',
+    roleName: 'Yoga Instructor',
+    h1: 'Yoga Instructor Resume Example & Writing Guide',
+    metaTitle: 'Yoga Instructor Resume Example (ATS) | GlobeCareer',
+    metaDescription:
+      'Yoga instructor resume example with teaching hours, class types, certifications and the ATS keywords that match fitness and wellness job descriptions.',
+    alsoCalled: ['Yoga Teacher', 'Yoga Trainer', 'Wellness Instructor', 'Mindfulness Coach'],
+    intro: [
+      'A yoga instructor resume is read by two very different audiences: studio owners and fitness directors who understand the craft, and HR screeners at gyms or wellness centres who scan for certifications, hours taught and class formats. The document has to satisfy both, which means leading with credentials and teaching volume, then showing the style and population you serve.',
+      'Unlike corporate resumes, a yoga resume benefits from specificity about modality (Vinyasa, Hatha, Yin, Restorative, Prenatal), class size and the settings you have taught in (studio, gym, corporate, online, retreat). This page breaks the role into the parts employers screen for, then shows how to turn that into resume lines that survive an applicant tracking system.'
+    ],
+    responsibilities: [
+      'Plan and lead yoga classes for groups of varying sizes, levels and physical abilities.',
+      'Demonstrate and cue poses, breathing techniques and transitions with clear, safe alignment instructions.',
+      'Adapt sequences for beginners, injured students, prenatal clients and advanced practitioners.',
+      'Manage studio logistics: scheduling, registrations, payments and equipment setup.',
+      'Maintain a clean, safe and welcoming practice space before and after each class.',
+      'Build and retain a regular student base through consistent teaching quality and community engagement.',
+      'Complete continuing education and maintain current certification and first-aid qualifications.'
+    ],
+    skills: {
+      core: [
+        'Class sequencing and flow design',
+        'Alignment and injury prevention',
+        'Breathwork and pranayama instruction',
+        'Modality specialisation (Vinyasa, Hatha, Yin, Restorative)',
+        'Student assessment and progression tracking',
+        'Adaptive teaching for diverse abilities'
+      ],
+      tools: ['Mindbody', 'ClassPass', 'Zoom', 'Instagram', 'Canva', 'Google Workspace', 'Stripe', 'Square'],
+      soft: ['Calm presence', 'Clear verbal cueing', 'Empathy and patience', 'Community building', 'Professional boundaries']
+    },
+    qualifications: [
+      '200-hour or 500-hour Registered Yoga Teacher (RYT) certification from a Yoga Alliance-recognised school.',
+      'Current CPR and first-aid certification, increasingly required by studios and insurers.',
+      'Specialty certifications where relevant: prenatal, kids, trauma-informed, adaptive or aerial yoga.',
+      'Liability insurance if teaching independently or offering private sessions.',
+      'A consistent personal practice and ongoing continuing education hours.'
+    ],
+    experience: [
+      { level: 'Newly certified (0–1 year)', expectation: 'Substitute teaching, community classes and private sessions; highlight hours taught, class sizes and student feedback.' },
+      { level: 'Experienced (2–5 years)', expectation: 'Regular class schedule at one or more studios, speciality workshops and a growing student base.' },
+      { level: 'Senior / Lead (5+ years)', expectation: 'Teacher training, mentorship, studio management, retreat leading and curriculum development.' }
+    ],
+    resumeTips: [
+      { title: 'Lead with certification and hours', detail: '“RYT-200, Yoga Alliance, 1,200+ teaching hours” belongs in the first line. Studios filter on this before reading anything else.' },
+      { title: 'Name your modalities', detail: 'List the styles you teach explicitly. “Yoga” alone tells a studio nothing about whether you fit their timetable.' },
+      { title: 'Quantify class volume', detail: 'Classes per week, average class size and student retention rate are the metrics studio owners track.' },
+      { title: 'Show the settings', detail: 'Studio, gym, corporate, online, retreat and private are different markets. Name the ones you have taught in.' },
+      { title: 'Keep it to one page', detail: 'Teaching resumes should be concise. A long list of workshops reads as padding; curate to the most relevant.' }
+    ],
+    keywords: [
+      'yoga instructor',
+      'yoga teacher',
+      'vinyasa',
+      'hatha',
+      'yin yoga',
+      'restorative yoga',
+      'ryt 200',
+      'ryt 500',
+      'yoga alliance',
+      'class sequencing',
+      'breathwork',
+      'wellness instructor'
+    ],
+    categoryId: 'healthcare',
+    faqs: [
+      { q: 'Do I need a degree to teach yoga?', a: 'No. A recognised 200-hour yoga teacher training is the standard entry credential. Some studios prefer 500-hour certification or specialty training for advanced classes.' },
+      { q: 'Should I include my personal practice on my resume?', a: 'Mention it briefly in your summary or a line at the end. Years of personal practice signal commitment but should not dominate the document.' },
+      { q: 'How do I list online teaching experience?', a: 'Treat it like in-person teaching: platform used, class size, frequency and any recorded or on-demand content. Online teaching grew significantly and studios value the skill.' }
+    ],
+    related: ['customer-service', 'registered-nurse', 'teacher']
+  },
+  {
+    slug: 'it-professional',
+    roleName: 'IT Professional',
+    h1: 'IT Resume Examples & Writing Guide',
+    metaTitle: 'IT Resume Examples (ATS) | GlobeCareer',
+    metaDescription:
+      'IT resume examples covering help desk, systems administration, networking and cloud roles, with the ATS keywords and certifications recruiters screen for.',
+    alsoCalled: ['IT Support Specialist', 'Systems Administrator', 'IT Technician', 'Infrastructure Engineer'],
+    intro: [
+      'An IT resume is read by two audiences with different expectations: technical hiring managers who want to see your stack, certifications and the scale of the environments you have supported, and HR screeners who match keywords against a job description. The document has to lead with the technologies and credentials that get you past the filter, then show the outcomes that get you the interview.',
+      'Unlike software engineering resumes, IT resumes emphasise operational reliability, troubleshooting methodology and the breadth of systems you have maintained. This page breaks the role into the parts employers screen for, then shows how to turn that into resume lines that survive an applicant tracking system.'
+    ],
+    responsibilities: [
+      'Provide first- and second-line technical support to end users via ticketing systems, phone and remote-access tools.',
+      'Install, configure and maintain hardware, operating systems, networks and cloud services.',
+      'Monitor system health, perform routine maintenance and respond to incidents within SLA targets.',
+      'Manage user accounts, permissions, group policies and access control across directory services.',
+      'Document procedures, knowledge-base articles and troubleshooting guides for the team.',
+      'Deploy and maintain security controls: patching, antivirus, firewall rules and backup verification.',
+      'Support office and remote workers with VPN, collaboration tools and endpoint management.'
+    ],
+    skills: {
+      core: [
+        'Troubleshooting and root-cause analysis',
+        'Windows and macOS administration',
+        'Active Directory and Entra ID',
+        'Networking fundamentals (TCP/IP, DNS, DHCP, VPN)',
+        'Cloud platforms (Azure, AWS, Google Cloud)',
+        'Ticketing and ITSM processes',
+        'Security patching and endpoint protection'
+      ],
+      tools: ['ServiceNow', 'Jira Service Management', 'Active Directory', 'Microsoft 365', 'Intune', 'Azure AD', 'VMware', 'PowerShell', 'Bash', 'Nagios', 'Zabbix'],
+      soft: ['Patient user communication', 'Prioritisation under pressure', 'Clear documentation', 'Team collaboration', 'Continuous learning']
+    },
+    qualifications: [
+      'CompTIA A+, Network+ or Security+ for entry-level and support roles.',
+      'Microsoft Certified: Azure Administrator (AZ-104) or AWS Certified SysOps Administrator for cloud-focused roles.',
+      'Cisco CCNA for networking-heavy positions.',
+      'ITIL Foundation for IT service management environments.',
+      'A degree in information technology, computer science or a related field is common but not always required with strong certifications.'
+    ],
+    experience: [
+      { level: 'Entry (0–2 years)', expectation: 'Help desk or desktop support; show ticket volume, resolution rate and the systems you supported.' },
+      { level: 'Mid (2–5 years)', expectation: 'Systems administration or network support; show environment scale, automation and project delivery.' },
+      { level: 'Senior (5+ years)', expectation: 'Infrastructure ownership, architecture decisions, team leadership and strategic planning.' }
+    ],
+    resumeTips: [
+      { title: 'Lead with your stack and certifications', detail: '“CompTIA A+, Azure AZ-104, 5 years Active Directory and M365 administration” belongs in the first two lines.' },
+      { title: 'Quantify environment scale', detail: 'Number of users supported, endpoints managed, servers maintained and ticket volume are the metrics IT managers track.' },
+      { title: 'Name platforms specifically', detail: '“Cloud experience” is vague; “Azure AD, Intune, Exchange Online, 500-user tenant” is screenable.' },
+      { title: 'Show automation and improvement', detail: 'Scripts, runbooks, monitoring dashboards or process improvements you introduced demonstrate seniority beyond break-fix support.' },
+      { title: 'Separate certifications clearly', detail: 'A dedicated Certifications section with issuing body and date is standard for IT resumes and is often the first thing a screener checks.' }
+    ],
+    keywords: [
+      'it resume',
+      'it support',
+      'systems administrator',
+      'help desk',
+      'active directory',
+      'microsoft 365',
+      'azure',
+      'networking',
+      'troubleshooting',
+      'itil',
+      'comptia',
+      'infrastructure'
+    ],
+    categoryId: 'technology',
+    faqs: [
+      { q: 'Should I include every technology I have ever used?', a: 'No. List the technologies relevant to the target role and that you can discuss in an interview. A long, unfocused list dilutes the signal.' },
+      { q: 'How do I present certifications that are expiring or in progress?', a: 'State the status plainly: “CompTIA Security+ (in progress, expected 06/2026)” or “AWS SAA (expired 2024)”. Honesty prevents verification failures.' },
+      { q: 'Do IT resumes need a professional summary?', a: 'Yes, but keep it to two lines: your specialisation, the scale of environments you have supported and the certifications you hold.' }
+    ],
+    related: ['software-engineer', 'data-analyst', 'customer-service']
+  },
+  {
+    slug: 'retail-manager',
+    roleName: 'Retail Manager',
+    h1: 'Retail Manager Resume Example & Writing Guide',
+    metaTitle: 'Retail Manager Resume Example (ATS) | GlobeCareer',
+    metaDescription:
+      'Retail manager resume example with store performance, team leadership and P&L responsibilities, plus the ATS keywords retail recruiters screen for.',
+    alsoCalled: ['Store Manager', 'Shop Manager', 'Retail Operations Manager', 'Area Manager'],
+    intro: [
+      'A retail manager resume is judged on numbers before anything else: sales against target, margin, shrinkage, staff turnover and the size of the store or region you ran. Hiring managers for retail roles screen for P&L ownership and team size because those two figures tell them whether your experience maps onto their operation.',
+      'This page breaks the role into the parts retailers actually score — responsibilities, tools, qualifications and the experience level they expect — then shows how to turn that into resume lines that survive an applicant tracking system.'
+    ],
+    responsibilities: [
+      'Own store P&L: sales targets, margin, labour cost, shrinkage and inventory control.',
+      'Recruit, train, schedule and develop a team of sales associates, supervisors and specialists.',
+      'Drive visual merchandising, promotional execution and planogram compliance.',
+      'Analyse daily and weekly sales data, identify trends and adjust staffing and inventory accordingly.',
+      'Deliver customer experience standards and resolve escalations that frontline staff cannot.',
+      'Manage stock: ordering, receiving, transfers, cycle counts and loss prevention.',
+      'Report to regional or area management on performance, staffing and operational risks.'
+    ],
+    skills: {
+      core: [
+        'P&L ownership and budget management',
+        'Sales target setting and tracking',
+        'Team recruitment and development',
+        'Inventory and supply-chain management',
+        'Visual merchandising and planogram execution',
+        'Loss prevention and shrinkage control',
+        'Customer experience management'
+      ],
+      tools: ['POS systems (Square, Lightspeed, Shopify POS)', 'Inventory management software', 'Workforce scheduling tools', 'Excel', 'Power BI', 'CRM', 'Loss-prevention systems'],
+      soft: ['Leadership under pressure', 'Coaching and feedback', 'Commercial judgement', 'Conflict resolution', 'Adaptability to seasonal peaks']
+    },
+    qualifications: [
+      'Secondary education is the normal minimum; a degree in business, retail management or a related field helps for larger operations.',
+      'Demonstrated P&L ownership at store or department level with verifiable results.',
+      'Experience with the specific POS, inventory and workforce systems the employer uses.',
+      'First-aid and health-and-safety certification where required by jurisdiction.',
+      'Willingness to work retail hours including weekends, evenings and peak seasons.'
+    ],
+    experience: [
+      { level: 'Assistant / Deputy (0–3 years)', expectation: 'Support the store manager with daily operations, team supervision and KPI tracking; show the scale of the store and your contribution.' },
+      { level: 'Store Manager (3–7 years)', expectation: 'Own the full P&L, team and operations of a single store; show sales growth, margin improvement and team development.' },
+      { level: 'Area / Regional (7+ years)', expectation: 'Multi-site oversight, regional P&L, strategic planning and store-opening or turnaround experience.' }
+    ],
+    resumeTips: [
+      { title: 'Lead with store scale and P&L', detail: '“Managed a £2.4M turnover store with 18 staff and 4% like-for-like growth” belongs in the first line.' },
+      { title: 'Name your systems', detail: 'POS, inventory, scheduling and loss-prevention platforms are screened literally by retail recruiters.' },
+      { title: 'Quantify team outcomes', detail: 'Turnover rate, promotion rate, training hours delivered and engagement scores are the HR metrics retail leaders track.' },
+      { title: 'Show the peak seasons', detail: 'How you handled Christmas, Black Friday or back-to-school staffing and stock surges demonstrates operational capability.' },
+      { title: 'Include loss prevention', detail: 'Shrinkage reduction is a direct P&L lever. State the percentage or value if you can.' }
+    ],
+    keywords: [
+      'retail manager',
+      'store manager',
+      'p&l management',
+      'sales targets',
+      'visual merchandising',
+      'inventory management',
+      'loss prevention',
+      'team leadership',
+      'customer experience',
+      'workforce scheduling',
+      'retail operations',
+      'shrinkage'
+    ],
+    categoryId: 'sales',
+    faqs: [
+      { q: 'How do I show P&L responsibility on a resume?', a: 'State the turnover or revenue you were accountable for, the margin, the labour cost percentage and any improvement you delivered. Use percentages and absolute figures where you can verify them.' },
+      { q: 'Should I include store size?', a: 'Yes. Square footage, number of departments and staff headcount give the hiring manager an immediate sense of whether your experience scales to their operation.' },
+      { q: 'Is a degree necessary for retail management?', a: 'Not always. A track record of P&L ownership and team development often outweighs formal qualifications, but a business or retail management degree helps for larger or corporate roles.' }
+    ],
+    related: ['sales-representative', 'customer-service', 'project-manager']
+  },
+  {
+    slug: 'accounts-receivable',
+    roleName: 'Accounts Receivable Specialist',
+    h1: 'Accounts Receivable Resume Example & Writing Guide',
+    metaTitle: 'Accounts Receivable Resume Example (ATS) | GlobeCareer',
+    metaDescription:
+      'Accounts receivable resume example with collections, invoicing and reconciliation experience, plus the ATS keywords finance recruiters screen for.',
+    alsoCalled: ['AR Specialist', 'Accounts Receivable Clerk', 'Billing Specialist', 'Credit and Collections Specialist'],
+    intro: [
+      'An accounts receivable resume is judged on three things before anyone reads a word of it: the size of the portfolio you managed, your collection rate and the systems you used to do it. Hiring managers for AR roles screen for volume and recovery because those two numbers predict how quickly you will be productive on their ledger.',
+      'Unlike general accounting resumes, AR resumes emphasise cash collection, dispute resolution and the relationship between sales and finance. This page breaks the role into the parts employers screen for, then shows how to turn that into resume lines that survive an applicant tracking system.'
+    ],
+    responsibilities: [
+      'Issue invoices, statements and credit notes accurately and on schedule.',
+      'Monitor accounts, follow up on overdue balances and escalate delinquent accounts through the collections process.',
+      'Reconcile customer accounts, resolve billing disputes and process adjustments or write-offs.',
+      'Apply cash receipts, match payments to invoices and investigate unapplied cash.',
+      'Prepare aging reports, collection forecasts and cash-flow summaries for management.',
+      'Coordinate with sales, customer service and credit teams on account queries and payment plans.',
+      'Maintain accurate records in the ERP or accounting system and support month-end close.'
+    ],
+    skills: {
+      core: [
+        'Invoice and statement management',
+        'Collections and dispute resolution',
+        'Cash application and reconciliation',
+        'Credit risk assessment',
+        'Aging report analysis',
+        'Month-end close support',
+        'Excel and ERP proficiency'
+      ],
+      tools: ['SAP', 'Oracle', 'QuickBooks', 'Xero', 'NetSuite', 'Microsoft Dynamics', 'Excel (VLOOKUP, pivot tables)', 'Salesforce'],
+      soft: ['Persistence in collections', 'Clear written communication', 'Attention to detail', 'Cross-team coordination', 'Professional tone with customers']
+    },
+    qualifications: [
+      'A degree or diploma in accounting, finance or business administration is common but not always required.',
+      'Demonstrated experience with at least one ERP or accounting platform — specify which, because job descriptions name them.',
+      'Strong Excel skills: VLOOKUP, pivot tables, conditional formatting and basic macros.',
+      'Knowledge of credit and collections law and practice for the relevant jurisdiction.',
+      'AAT, ACCA or equivalent accounting qualification is an advantage for senior roles.'
+    ],
+    experience: [
+      { level: 'Entry (0–2 years)', expectation: 'Invoice processing, cash application and basic collections; show volume of invoices handled and accuracy rate.' },
+      { level: 'Mid (2–5 years)', expectation: 'Own a portfolio of accounts, manage collections end to end and show recovery rates and dispute resolution.' },
+      { level: 'Senior (5+ years)', expectation: 'Team leadership, process improvement, credit policy design and strategic cash-flow management.' }
+    ],
+    resumeTips: [
+      { title: 'Lead with portfolio size and recovery rate', detail: '“Managed a £4M receivables portfolio with a 97% collection rate within 60 days” belongs in the first line.' },
+      { title: 'Name your systems', detail: 'ERP, accounting and CRM platforms are screened literally. “SAP FI, QuickBooks Online” is screenable; “accounting software” is not.' },
+      { title: 'Quantify the cash impact', detail: 'Days sales outstanding (DSO), collection rate, cash collected per period and dispute resolution time are the metrics AR managers track.' },
+      { title: 'Show the difficult cases', detail: 'One line about a complex dispute you resolved or a payment plan you negotiated is worth five lines about issuing invoices.' },
+      { title: 'Include month-end contribution', detail: 'AR supports close. Mention reconciliation, provision for bad debts or audit support if you contributed.' }
+    ],
+    keywords: [
+      'accounts receivable',
+      'ar specialist',
+      'collections',
+      'invoicing',
+      'cash application',
+      'reconciliation',
+      'aging report',
+      'credit control',
+      'ds o',
+      'erp',
+      'billing',
+      'month-end close'
+    ],
+    categoryId: 'finance',
+    faqs: [
+      { q: 'How do I show collection results without sharing confidential client data?', a: 'Use percentages, portfolio size and timeframes rather than client names or specific contract values. “Reduced DSO from 45 to 32 days” is checkable and does not breach confidentiality.' },
+      { q: 'Should I include a typing speed or data-entry metric?', a: 'Only if the role is entry-level and high-volume. For mid-level and senior AR roles, focus on collection rates, portfolio size and dispute resolution.' },
+      { q: 'What is the difference between AR and AP on a resume?', a: 'Accounts receivable focuses on money owed to your employer by customers; accounts payable focuses on money your employer owes to suppliers. If you have done both, separate them clearly so the screener can see which is dominant.' }
+    ],
+    related: ['customer-service', 'data-analyst', 'project-manager']
+  },
 ];
 
 export const ROLE_EXAMPLE_SLUGS = ROLE_EXAMPLES.map((r) => r.slug);

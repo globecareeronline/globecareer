@@ -34,11 +34,21 @@ export const COUNTRY_INSIGHTS: Record<string, CountryInsight> = {
       'Including a photo, date of birth, marital status or nationality. This is convention rather than statute, but it marks an application as non-US immediately.',
       'Listing duties instead of results. "Managed social accounts" says nothing; "Grew organic reach 42% in nine months" does.',
       'Using a European-style two-page CV for a mid-level role, or ignoring the very different federal (USAJOBS) format when applying to government posts.',
+      'Sending a resume with a full street address, which is unnecessary and can raise bias concerns; City, State is sufficient.',
+      'Using an objective statement instead of a professional summary, or including references on the resume when they were not requested.',
     ],
     faq: [
       {
         q: 'Is a photo on a US resume illegal?',
         a: 'No. Federal equal-employment law governs hiring decisions and prohibits discrimination; it does not ban a photograph. Omitting one is a near-universal convention because employers screen to avoid bias and many parsers handle image-heavy documents badly.',
+      },
+      {
+        q: 'Should I include my full address on a US resume?',
+        a: 'No. City and State (for example, Austin, TX) is the modern convention. A full street address is unnecessary, takes space and can raise unconscious-bias concerns.',
+      },
+      {
+        q: 'What work-authorization wording should I use?',
+        a: 'State your status plainly in the header or a short line: US Citizen, Permanent Resident (Green Card), or the specific visa and expiry (for example, STEM OPT, valid through MM/YYYY). Employers screen on this early, and clarity speeds up the process.',
       },
     ],
   },
