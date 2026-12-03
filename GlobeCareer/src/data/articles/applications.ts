@@ -381,4 +381,256 @@ export const APPLICATION_ARTICLES: Article[] = [
       page: 'builder',
     },
   },
+  {
+    slug: 'probation-officer-cover-letter',
+    cluster: 'applications',
+    h1: 'Probation Officer Cover Letter: Examples and Writing Guide',
+    seoTitle: 'Probation Officer Cover Letter Examples & Tips',
+    description:
+      'How to write a probation officer cover letter with profession-specific examples, relevant skills, transferable experience and practical guidance.',
+    primaryKeyword: 'probation officer cover letter',
+    keywords: ['probation officer cover letter example', 'corrections officer cover letter', 'community supervision cover letter', 'probation officer application letter'],
+    intent: 'informational',
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    readingMinutes: 7,
+    keyTakeaways: [
+      'Probation officer employers screen for risk assessment, case management and communication skills above all else.',
+      'Transferable experience from social work, counselling, law enforcement and corrections is highly relevant.',
+      'The letter should demonstrate understanding of supervision, rehabilitation and community safety.',
+      'Quantify caseload size, compliance rates and programme outcomes where possible.',
+    ],
+    intro: [
+      'A probation officer cover letter is read by hiring managers who need to see three things immediately: that you understand the role, that you can manage risk and people simultaneously, and that you have the emotional resilience the work demands. Generic application letters fail here because they do not speak the language of community supervision.',
+      'This guide covers what probation officer employers actually screen for, how to present transferable experience, and example paragraphs you can adapt to your own history.',
+    ],
+    sections: [
+      {
+        id: 'what-employers-screen',
+        heading: 'What probation officer employers screen for',
+        paragraphs: [
+          'Probation and community supervision departments hire for a combination of assessment skill, interpersonal capability and procedural discipline. The cover letter is where you demonstrate all three in prose.',
+        ],
+        bullets: [
+          'Risk assessment and case planning: evidence that you can evaluate an individual situation and build a supervision plan around it.',
+          'Communication under pressure: de-escalation, difficult conversations, and clear reporting to courts and supervisors.',
+          'Knowledge of the justice system: familiarity with sentencing, conditions, compliance monitoring and reporting obligations.',
+          'Rehabilitation focus: understanding that supervision balances accountability with support, not punishment alone.',
+          'Documentation and compliance: accurate case notes, timely reports and adherence to departmental procedures.',
+        ],
+        callout: {
+          title: 'The test to apply',
+          body: 'Cover the job title and read your opening paragraph again. If it could be sent to any employer in any field, it is not doing any work for this role.',
+          tone: 'info',
+        },
+      },
+      {
+        id: 'transferable-experience',
+        heading: 'How to present transferable experience',
+        paragraphs: [
+          'Many probation officer applicants come from adjacent fields rather than direct probation experience. The cover letter is where you make the bridge explicit.',
+        ],
+        bullets: [
+          'Social work and counselling: emphasise assessment skills, safeguarding, multi-agency coordination and managing vulnerable individuals.',
+          'Law enforcement and corrections: highlight risk management, report writing, compliance monitoring and working with mandated populations.',
+          'Education and youth work: focus on behaviour management, mentoring, progress tracking and working with at-risk individuals.',
+          'Any client-facing role: demonstrate active listening, conflict resolution, boundary-setting and documentation discipline.',
+        ],
+        callout: {
+          title: 'Name the connection explicitly',
+          body: 'Do not assume the reader will connect your experience to probation work. State the parallel directly: "My three years in community mental health involved the same assessment, safeguarding and multi-agency coordination that probation officers perform daily."',
+          tone: 'tip',
+        },
+      },
+      {
+        id: 'example-paragraphs',
+        heading: 'Example paragraphs you can adapt',
+        paragraphs: [
+          'The examples below are written for this guide. Adapt the substance to your own history rather than pasting them. A letter that could have been sent by anyone is the most common reason applications are ignored.',
+        ],
+        bullets: [
+          'Risk-assessment opening: "In my current role as a community support worker, I conduct structured risk assessments for 25 clients with complex needs, identifying safeguarding concerns and developing intervention plans that have reduced re-referral rates by 18% over two years."',
+          'Communication example: "I regularly facilitate difficult conversations with individuals in crisis, de-escalating situations while maintaining professional boundaries and documenting outcomes for multi-agency review."',
+          'Rehabilitation focus: "I believe effective supervision balances accountability with support. In my work with young adults, I have seen how structured goal-setting and consistent follow-through reduce repeat incidents more effectively than enforcement alone."',
+          'Documentation strength: "My case notes and progress reports are used by senior practitioners and external agencies, which has taught me to write accurately, concisely and within procedural deadlines."',
+        ],
+      },
+      {
+        id: 'structure',
+        heading: 'Structure for a probation officer cover letter',
+        paragraphs: [
+          'Keep the letter to one page. Probation departments process large volumes of applications, and a concise, well-organised letter signals the same discipline expected in case documentation.',
+        ],
+        steps: [
+          'Opening (two sentences). Name the role and your strongest qualification — direct experience, relevant qualification, or a specific transferable skill.',
+          'Fit (three to four sentences). Address the two or three requirements that matter most in the advert, each with evidence from your experience.',
+          'Understanding (two to three sentences). Show you understand what the role involves day to day, not just the job title.',
+          'Close (two sentences). State your availability, willingness to complete any required training or vetting, and thank the reader.',
+        ],
+      },
+      {
+        id: 'mistakes',
+        heading: 'Common mistakes to avoid',
+        bullets: [
+          'Treating the letter as a summary of your CV rather than adding reasoning the CV cannot carry.',
+          'Focusing on punishment rather than rehabilitation and community safety.',
+          'Claiming experience you do not have, such as court testimony or specific assessment tools you have not used.',
+          'Omitting your understanding of safeguarding, confidentiality and data protection obligations.',
+          'Using emotional language about offenders rather than professional, objective descriptions of your work.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do I need a criminal justice degree to become a probation officer?',
+        a: 'Requirements vary by jurisdiction. Some departments require a degree in criminal justice, social work or a related field. Others accept relevant experience with appropriate training. Check the specific job advert and the relevant government or employer guidance.',
+      },
+      {
+        q: 'How do I show I can handle difficult situations?',
+        a: 'Describe a specific situation where you managed conflict, de-escalated a crisis, or worked with a resistant individual. Focus on what you did, the outcome, and what you learned. Avoid dramatic or emotional language.',
+      },
+      {
+        q: 'Should I mention personal experience with the justice system?',
+        a: 'Generally no. Focus on professional qualifications and experience. If you have lived experience that is relevant and you choose to disclose it, do so briefly and professionally, and be aware that it is not a substitute for qualifications.',
+      },
+      {
+        q: 'How long should a probation officer cover letter be?',
+        a: 'One page, typically 250 to 400 words in four short paragraphs. Departments value concision because it mirrors the clarity expected in case documentation.',
+      },
+    ],
+    related: ['cover-letter-for-european-cv', 'eu-work-visa-us-citizens'],
+    cta: {
+      heading: 'Draft your cover letter',
+      body: 'GlobeCareer\'s cover letter builder generates a structured one-page letter that pulls your key evidence into a clear format.',
+      label: 'Open the cover letter builder',
+      page: 'cover-letter',
+    },
+  },
+  {
+    slug: 'internship-cover-letter-examples',
+    cluster: 'applications',
+    h1: 'Internship Cover Letter Examples for Students and Early-Career Applicants',
+    seoTitle: 'Internship Cover Letter Examples & Writing Guide',
+    description:
+      'How to write an internship cover letter with limited experience, including examples for students, career changers and first-time applicants.',
+    primaryKeyword: 'internship cover letter examples',
+    keywords: ['internship cover letter example', 'intern cover letter with no experience', 'student cover letter', 'internship application letter'],
+    intent: 'informational',
+    published: '2026-12-03',
+    updated: '2026-12-03',
+    readingMinutes: 7,
+    keyTakeaways: [
+      'Internship employers expect enthusiasm, relevant coursework and transferable skills, not years of experience.',
+      'Education, projects and extracurricular activities are legitimate evidence when professional experience is limited.',
+      'The letter should connect your academic background to the employer needs in concrete terms.',
+      'Avoid generic praise and focus on what you can contribute and what you want to learn.',
+    ],
+    intro: [
+      'An internship cover letter is written by someone who has more to prove and less to point to. The hiring manager knows you are early in your career, so they are not looking for a track record. They are looking for evidence that you can think, communicate and follow through — and that you have chosen their organisation deliberately rather than applying to every listing.',
+      'This guide covers how to present education, projects and skills as evidence, with example paragraphs written for applicants who have limited or no professional experience.',
+    ],
+    sections: [
+      {
+        id: 'what-employers-look-for',
+        heading: 'What internship employers actually look for',
+        paragraphs: [
+          'Internship and graduate hiring managers assess potential rather than history. The cover letter is where you demonstrate the three things they can evaluate from a short document: communication quality, self-awareness and genuine interest.',
+        ],
+        bullets: [
+          'Relevant coursework and academic focus: show that your studies connect to the role, not just that you are a student.',
+          'Projects and practical work: group projects, coursework, personal projects and volunteer work all count as evidence.',
+          'Transferable skills: teamwork, research, writing, data analysis, presentation and problem-solving are all relevant.',
+          'Genuine interest in the organisation: specific knowledge of what they do and why it matters to you.',
+          'Clarity about what you want to learn: internships are mutual, and employers value applicants who know what they want to gain.',
+        ],
+        callout: {
+          title: 'The test to apply',
+          body: 'Cover the company name and read your opening paragraph. If it could be sent to any employer in any field, it is not doing any work for this application.',
+          tone: 'info',
+        },
+      },
+      {
+        id: 'presenting-limited-experience',
+        heading: 'How to present limited experience as evidence',
+        paragraphs: [
+          'The most common mistake in internship cover letters is apologising for limited experience. The second most common is inflating it. The effective approach is to present what you have done in terms of skills and outcomes, not job titles.',
+        ],
+        bullets: [
+          'Coursework and research: describe what you studied, what methods you used and what you found or produced.',
+          'Group projects: highlight your specific contribution, not just the team outcome.',
+          'Part-time work: customer service, tutoring, retail and hospitality all demonstrate reliability, communication and problem-solving.',
+          'Volunteer and extracurricular activities: leadership roles, event organisation and community work show initiative.',
+          'Personal projects: a portfolio, blog, app, or independent study demonstrates self-directed learning.',
+        ],
+        callout: {
+          title: 'Quantify where you can',
+          body: 'Even without professional experience, numbers help. "Led a team of four in a semester-long research project" or "Tutored 12 students weekly in mathematics" are both checkable and specific.',
+          tone: 'tip',
+        },
+      },
+      {
+        id: 'example-paragraphs',
+        heading: 'Example paragraphs for different situations',
+        paragraphs: [
+          'The examples below are written for this guide. Adapt the substance to your own history rather than pasting them. A letter that could have been sent by anyone is the most common reason internship applications are ignored.',
+        ],
+        bullets: [
+          'No-experience opening: "I am a second-year computer science student with a strong interest in data engineering. In my coursework I have built ETL pipelines in Python and SQL, and I am looking for an internship where I can apply those skills in a production environment."',
+          'Project-based example: "For my final-year project I designed a customer-segmentation model using clustering techniques, reducing marketing spend by 12% in a simulated environment. I am keen to bring this analytical approach to your data team."',
+          'Part-time work translation: "Three years of part-time retail work taught me to manage competing priorities, communicate with diverse customers and solve problems under pressure — skills I would bring to your client-facing internship role."',
+          'Genuine interest example: "I have followed your company since your open-source release last year, and your approach to transparent engineering resonates with how I want to work. The internship description specifically mentions mentoring, which is what I am looking for at this stage."',
+        ],
+      },
+      {
+        id: 'structure',
+        heading: 'Structure for an internship cover letter',
+        paragraphs: [
+          'Keep the letter to one page. Internship applications are often read quickly, and a concise letter that gets to the point respects the reader time.',
+        ],
+        steps: [
+          'Opening (two sentences). Name the role and your strongest qualification — relevant coursework, a project, or a specific skill.',
+          'Fit (three to four sentences). Connect your academic background and experience to the requirements in the advert.',
+          'Interest (two to three sentences). Explain why this organisation specifically and what you hope to learn.',
+          'Close (two sentences). State your availability, thank the reader and indicate willingness to discuss further.',
+        ],
+      },
+      {
+        id: 'mistakes',
+        heading: 'Common mistakes to avoid',
+        bullets: [
+          'Apologising for lack of experience instead of presenting what you do have.',
+          'Inflating coursework or volunteer roles into senior-sounding positions.',
+          'Using generic praise about the company without specific evidence of research.',
+          'Writing about what you want to gain without mentioning what you can contribute.',
+          'Submitting a letter that is clearly a template with only the company name changed.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'How do I write a cover letter for an internship with no experience?',
+        a: 'Focus on relevant coursework, projects, transferable skills from part-time work or volunteering, and genuine interest in the organisation. Present what you have done in terms of skills and outcomes rather than job titles.',
+      },
+      {
+        q: 'Should I include my GPA in an internship cover letter?',
+        a: 'Only if it is strong and relevant. Mention it briefly in the context of your academic focus rather than as a standalone claim. If it is below average, focus on projects and skills instead.',
+      },
+      {
+        q: 'How long should an internship cover letter be?',
+        a: 'One page, typically 200 to 350 words in four short paragraphs. Internship applications are often read quickly, so concision matters.',
+      },
+      {
+        q: 'Can I use the same cover letter for multiple internship applications?',
+        a: 'Keep a master version with your strongest evidence, but rewrite the opening, the fit paragraph and the interest paragraph for each employer. Those are the parts that demonstrate genuine interest.',
+      },
+    ],
+    related: ['cover-letter-for-european-cv', 'eu-work-visa-us-citizens'],
+    cta: {
+      heading: 'Draft your internship cover letter',
+      body: 'GlobeCareer\'s cover letter builder generates a structured one-page letter that pulls your key evidence into a clear format.',
+      label: 'Open the cover letter builder',
+      page: 'cover-letter',
+    },
+  },
+
 ];

@@ -952,6 +952,167 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     ],
     related: ['customer-service', 'data-analyst', 'project-manager']
   },
+  {
+    slug: 'interior-architect',
+    roleName: 'Interior Architect',
+    h1: 'Interior Architect Resume Example & Writing Guide',
+    metaTitle: 'Interior Architect Resume Example (ATS) | GlobeCareer',
+    metaDescription:
+      'Interior architect resume example with design responsibilities, technical skills, software tools and ATS keywords for interior architecture roles.',
+    alsoCalled: ['Interior Designer (Architectural)', 'Spatial Designer', 'Interior Architectural Designer', 'Architectural Interior Designer'],
+    intro: [
+      'An interior architect resume is read by two audiences who want different things: a design director who needs to see your spatial thinking and construction knowledge, and an HR screener who matches software names and project types against a job description. The document has to satisfy both, which means leading with your technical capability and project scale, then showing the design judgement behind them.',
+      'Interior architecture is frequently confused with interior decoration, and a resume that does not make the distinction clear will be filed in the wrong pile. This page sets out the responsibilities, tools and qualifications that employers screen for, and how to describe technical design work without inflating it.'
+    ],
+    responsibilities: [
+      'Develop spatial layouts, circulation plans and room configurations from brief and regulatory requirements.',
+      'Produce construction documents, schedules and specifications for interior fit-out and refurbishment projects.',
+      'Coordinate with architects, structural engineers, MEP consultants and contractors throughout design and construction.',
+      'Research and specify materials, finishes, fixtures and furniture that meet performance, budget and sustainability criteria.',
+      'Prepare 3D visualisations and presentation drawings for client review and planning submissions.',
+      'Ensure designs comply with building codes, accessibility standards and fire regulations.',
+      'Manage project timelines, budgets and client communications from concept through handover.',
+      'Conduct site surveys, measure existing conditions and produce accurate as-built documentation.'
+    ],
+    skills: {
+      core: [
+        'Spatial planning and layout design',
+        'Construction documentation',
+        'Building code compliance',
+        'Material and finish specification',
+        '3D visualisation',
+        'MEP coordination',
+        'Accessibility design (ADA, Part M, etc.)',
+        'Sustainable design principles'
+      ],
+      tools: ['AutoCAD', 'Revit', 'SketchUp', 'Rhino', '3ds Max', 'V-Ray', 'Enscape', 'Lumion', 'Adobe Creative Suite', 'Bluebeam', 'BIM 360'],
+      soft: ['Client communication', 'Cross-disciplinary coordination', 'Design critique', 'Detail-oriented documentation', 'Budget awareness']
+    },
+    qualifications: [
+      'A degree in interior architecture, architecture or a closely related design discipline — the title matters because job descriptions filter on it.',
+      'Professional registration or chartered status where the jurisdiction requires it (ARB/RIBA in the UK, NCIDQ in the US, or equivalent).',
+      'Demonstrated project experience with construction documents and technical detailing, not only concept design.',
+      'Knowledge of building regulations, fire safety and accessibility standards for the market you are applying in.',
+      'Portfolio of completed or in-progress projects showing both design intent and technical resolution.'
+    ],
+    experience: [
+      { level: 'Junior (0-2 years)', expectation: 'Produces drawings and models under supervision, assists with material research and site surveys, and learns to read construction documents.' },
+      { level: 'Mid (2-5 years)', expectation: 'Owns a project or a design package from concept to construction documents, coordinates with consultants and manages client presentations.' },
+      { level: 'Senior / Lead', expectation: 'Directs design teams, leads client relationships, manages complex multi-phase projects and sets technical standards for documentation.' }
+    ],
+    resumeTips: [
+      { title: 'Distinguish architecture from decoration', detail: 'Use terms like construction documents, building codes, structural coordination and MEP integration — not just colour palettes and mood boards. Employers screen for technical capability.' },
+      { title: 'Name your software stack', detail: 'AutoCAD, Revit, SketchUp and rendering tools are screened literally. List them in a dedicated Tools line, not buried in experience bullets.' },
+      { title: 'Show project scale and type', detail: '12,000 sq ft corporate fit-out, $2.4M construction value, 6-month programme tells a design director more than worked on office interiors.' },
+      { title: 'Include a portfolio link', detail: 'A single URL to a clean online portfolio is essential. State what it contains: construction drawings, 3D renders, material boards and completed spaces.' },
+      { title: 'Mention sustainability', detail: 'LEED, WELL, BREEAM or local green-building credentials are increasingly asked for. List any certification or project experience explicitly.' }
+    ],
+    keywords: [
+      'interior architect',
+      'interior architecture',
+      'spatial design',
+      'construction documents',
+      'autocad',
+      'revit',
+      '3d visualisation',
+      'material specification',
+      'building codes',
+      'accessibility design',
+      'fit-out design',
+      'bim',
+      'sustainable design',
+      'interior designer'
+    ],
+    categoryId: 'design',
+    faqs: [
+      { q: 'What is the difference between an interior architect and an interior designer?', a: 'Interior architects typically hold an architecture or interior architecture degree and work on structural, spatial and construction-document aspects of interior projects. Interior designers may focus more on aesthetics, finishes and furnishing. In practice the roles overlap, but job descriptions and registration requirements differ by country.' },
+      { q: 'Do I need an architecture degree for this role?', a: 'Many employers require a degree in interior architecture, architecture or a closely related discipline. Some accept interior design degrees with strong technical portfolios. Check the specific job description — registration requirements vary by jurisdiction.' },
+      { q: 'Should I include a portfolio with my resume?', a: 'Yes. A link to a clean online portfolio is expected. Include construction drawings, 3D renders, material specifications and photographs of completed spaces. Keep the file size reasonable for email applications.' },
+      { q: 'How do I show software proficiency on the resume?', a: 'List your primary tools in a dedicated Skills or Tools section with proficiency levels. Mention which tools you used on specific projects in your experience bullets to provide evidence rather than just claims.' }
+    ],
+    related: ['marketing-manager', 'project-manager', 'data-analyst']
+  },
+  {
+    slug: 'executive-assistant',
+    roleName: 'Executive Assistant',
+    h1: 'Executive Assistant Resume Example & Writing Guide',
+    metaTitle: 'Executive Assistant Resume Example (ATS) | GlobeCareer',
+    metaDescription:
+      'Executive assistant resume example with scheduling, communication, confidentiality and operational responsibilities, plus ATS keywords for executive support roles.',
+    alsoCalled: ['EA', 'Executive Secretary', 'Senior Administrative Assistant', 'C-Suite Assistant'],
+    intro: [
+      'An executive assistant resume is screened for trust and discretion before anything else. The hiring manager — often the executive themselves — needs to see that you can manage a calendar, protect confidential information and keep an executive productive without being asked twice. Those three capabilities are harder to evidence than technical skills, which is why most EA resumes fail: they list administrative tasks instead of executive support outcomes.',
+      'This page sets out the responsibilities, tools and qualifications that EA job descriptions screen for, and how to describe support work in terms of the executive’s time, decisions and relationships.'
+    ],
+    responsibilities: [
+      'Manage complex calendars, scheduling across time zones, prioritising competing demands and protecting focus time.',
+      'Draft, edit and send correspondence, reports and presentations on behalf of the executive.',
+      'Coordinate travel, accommodation and itineraries including visa and security requirements for international trips.',
+      'Prepare briefing materials, meeting agendas and action-point summaries for board meetings and executive committees.',
+      'Act as the first point of contact for internal and external stakeholders, filtering and routing enquiries appropriately.',
+      'Handle confidential documents, contracts and sensitive communications with discretion.',
+      'Track budgets, expenses and procurement for the executive office.',
+      'Support project coordination, follow-ups and deadline tracking across the executive’s portfolio.',
+      'Onboard and coordinate support from other administrative staff, interns or external providers.'
+    ],
+    skills: {
+      core: [
+        'Calendar and diary management',
+        'Executive correspondence',
+        'Meeting preparation and minutes',
+        'Travel and itinerary coordination',
+        'Confidentiality and discretion',
+        'Stakeholder communication',
+        'Budget and expense tracking',
+        'Document management'
+      ],
+      tools: ['Microsoft 365 (Outlook, Teams, SharePoint)', 'Google Workspace', 'Concur', 'SAP Concur', 'Slack', 'Zoom', 'DocuSign', 'Asana', 'Trello', 'Salesforce (basic)'],
+      soft: ['Anticipation and proactivity', 'Discretion and trustworthiness', 'Calm prioritisation', 'Diplomatic communication', 'Adaptability under pressure']
+    },
+    qualifications: [
+      'Secondary education minimum; a business administration, secretarial or management qualification helps at entry level.',
+      'Demonstrated experience supporting senior leaders — specify the level (C-suite, VP, director) and the scope.',
+      'Typing speed and accuracy sufficient for high-volume correspondence, usually stated as words per minute.',
+      'Proficiency in the office suite and calendar tools the employer uses, named specifically.',
+      'For international roles, evidence of managing cross-time-zone scheduling and travel logistics.'
+    ],
+    experience: [
+      { level: 'Junior (0-2 years)', expectation: 'Supports one executive or a small team, manages a single calendar, handles routine correspondence and travel bookings.' },
+      { level: 'Mid (2-5 years)', expectation: 'Supports a senior leader or multiple executives, manages complex scheduling, prepares board materials and handles confidential matters independently.' },
+      { level: 'Senior / Chief of Staff track', expectation: 'Manages an executive office, coordinates a team of assistants, owns budget and procurement, and acts as a gatekeeper and strategic partner to the executive.' }
+    ],
+    resumeTips: [
+      { title: 'State the executive level you supported', detail: 'Supported the CEO and two direct reports at a 400-person SaaS company tells a hiring manager more than executive assistant alone.' },
+      { title: 'Quantify the calendar and travel load', detail: 'Number of meetings per week, time zones managed, trips coordinated per quarter and people in the executive’s reporting line are all checkable metrics.' },
+      { title: 'Show confidentiality, not just claim it', detail: 'A line about handling M&A documents, board packs or HR matters demonstrates discretion that confidentiality as a bullet cannot.' },
+      { title: 'Name the tools', detail: 'Outlook, Teams, Concur and DocuSign are screened literally. Put them in a Tools line, not buried in experience bullets.' },
+      { title: 'Include one anticipatory example', detail: 'A line about something you identified and resolved before the executive noticed it demonstrates the proactivity that separates an EA from an administrator.' }
+    ],
+    keywords: [
+      'executive assistant',
+      'executive support',
+      'calendar management',
+      'diary management',
+      'board meeting preparation',
+      'travel coordination',
+      'confidential correspondence',
+      'c-suite support',
+      'stakeholder management',
+      'office management',
+      'expense management',
+      'microsoft 365',
+      'google workspace'
+    ],
+    categoryId: 'management',
+    faqs: [
+      { q: 'What is the difference between an executive assistant and an administrative assistant?', a: 'An executive assistant supports senior leaders with complex scheduling, confidential communications and strategic coordination. An administrative assistant typically handles broader office tasks for a team or department. The title on your resume should match the level of support you actually provided.' },
+      { q: 'Should I include a typing speed?', a: 'Only if the job advert asks for it or you are applying to a role that involves high-volume correspondence. In that case put the number in your skills line, for example 75 WPM with 99% accuracy.' },
+      { q: 'How do I show confidentiality without breaching it?', a: 'Describe the type of confidential work — board packs, M&A documents, HR matters, executive correspondence — without naming the content, the parties or the outcomes. The category of work is shareable; the substance is not.' },
+      { q: 'What is the strongest single line for this role?', a: 'A line that pairs scope with outcome and discretion — for example managing a complex calendar across time zones while preparing board materials and handling confidential executive correspondence. It proves capacity, trust and capability at once.' }
+    ],
+    related: ['project-manager', 'marketing-manager', 'customer-service']
+  }
+,
 ];
 
 export const ROLE_EXAMPLE_SLUGS = ROLE_EXAMPLES.map((r) => r.slug);
