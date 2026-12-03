@@ -25,6 +25,25 @@ interface GlobalResumeMapProps {
   onStartResumeForCountry?: (countryId: string) => void;
 }
 
+/**
+ * The internal-linking strip at the foot of the page.
+ *
+ * These destinations used to be `<button type="button">` elements, which made a
+ * navigation control announce itself as a button (wrong role for screen readers,
+ * no middle-click or open-in-new-tab, nothing for a crawler to follow). Each row is
+ * a real anchor whose `href` is the canonical path and whose `page` key is the one
+ * `onNavigate` already used, so client-side routing behaves exactly as before.
+ */
+export const RESUME_MAP_LINK_STRIP: { href: string; page: string; label: string }[] = [
+  { href: '/country-guides', page: 'guides', label: 'All 47 Country Guides' },
+  { href: '/european-cv-format', page: 'european-cv-format', label: 'European CV Format' },
+  { href: '/cv-vs-resume', page: 'cv-vs-resume', label: 'CV vs. Resume Difference' },
+  { href: '/ats-resume-maker', page: 'ats-resume-maker', label: 'ATS Resume Maker' },
+  { href: '/ats-guide', page: 'ats-guide', label: 'ATS Guide' },
+  { href: '/references-on-resume', page: 'references-on-resume', label: 'References on a Resume' },
+  { href: '/ats-checker', page: 'ats-checker', label: 'ATS Checker' },
+];
+
 const REGION_TABS: (CountryRegion | 'All')[] = [
   'All',
   'North America',
@@ -535,72 +554,35 @@ export const GlobalResumeMap: React.FC<GlobalResumeMapProps> = ({
             Explore Dedicated Career Documents & Country Guides:
           </div>
           <div className="flex flex-wrap gap-3 text-xs">
-            <button
-              type="button"
-              onClick={() => onNavigate('guides')}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-            >
-              All 47 Country Guides
-            </button>
-            <span className="text-neutral-400">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('european-cv-format')}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-            >
-              European CV Format
-            </button>
-            <span className="text-neutral-400">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('cv-vs-resume')}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-            >
-              CV vs. Resume Difference
-            </button>
-            <span className="text-neutral-400">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('ats-resume-maker')}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-            >
-              ATS Resume Maker
-            </button>
-            <span className="text-neutral-400">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('ats-guide')}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-            >
-              ATS Guide
-            </button>
-            <span className="text-neutral-400">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('references-on-resume')}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-            >
-              References on a Resume
-            </button>
-            <span className="text-neutral-400">•</span>
-            <button
-              type="button"
-              onClick={() => onNavigate('ats-checker')}
-              className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-            >
-              ATS Checker
-            </button>
+            {RESUME_MAP_LINK_STRIP.map((link, index) => (
+              <React.Fragment key={link.href}>
+                {index > 0 && <span className="text-neutral-400">•</span>}
+                <a
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(link.page);
+                  }}
+                  className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
+                >
+                  {link.label}
+                </a>
+              </React.Fragment>
+            ))}
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate('builder')}
+        <a
+          href="/resume-builder"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('builder');
+          }}
           className="px-4 py-2 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer"
         >
           <span>Open Resume Builder</span>
           <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+        </a>
       </div>
 
     </div>
