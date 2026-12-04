@@ -287,14 +287,12 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
             {EMAIL_TEMPLATE_MANAGER}
           </pre>
 
-          {/* Contextual route into the guide: referees often ask the candidate to draft the letter. */}
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed border-l-2 border-blue-500 pl-3">
-            Occasionally a referee will not simply confirm dates — they ask you to draft the letter they will
-            sign. That is a different document from a reference sheet: one page of 300–450 words in four parts
-            — relationship context, quantified strengths, character, and an unequivocal endorsement. Our guide
-            to{' '}
+            Sometimes the referee asks you to draft the letter they will sign. That is a different document
+            from a reference sheet: one page of 300–450 words in four parts — relationship context, quantified
+            strengths, character and an unequivocal endorsement. See{' '}
             <a href="/recommendation-letter-guide" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">how to write a recommendation letter</a>{' '}
-            explains each part with a worked example.
+            for what belongs in each part.
           </p>
         </div>
 
