@@ -111,7 +111,7 @@ interface GeneratedOption {
 }
 
 interface SummaryObjectiveGeneratorProps {
-  onNavigate?: (page: string) => void;
+  onNavigate?: (page: string, countryId?: string) => void;
   onApplyToResume?: (summaryText: string) => void;
   initialTab?: 'generator' | 'templates';
   initialMode?: SummaryMode;
@@ -1198,6 +1198,19 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
               </p>
             </div>
           </div>
+        </div>
+
+        {/* Contextual route into the country guides for the markets that differ most */}
+        <div className="border-t border-neutral-200 dark:border-neutral-800 pt-6">
+          <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            The summary is the part of the document that changes most between markets. A US resume opens with a
+            two-to-three-line professional summary; a UK CV opens with a short personal profile and is expected to run
+            to two pages. The{' '}
+            <a href="/country/us" onClick={(e) => { e.preventDefault(); onNavigate?.('country-detail', 'us'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">United States resume guide</a>{' '}
+            and the{' '}
+            <a href="/country/uk" onClick={(e) => { e.preventDefault(); onNavigate?.('country-detail', 'uk'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">United Kingdom CV guide</a>{' '}
+            show the section order and length each market expects, with sources.
+          </p>
         </div>
 
         {/* Builder CTA */}
