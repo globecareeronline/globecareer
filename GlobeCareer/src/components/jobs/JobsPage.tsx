@@ -601,6 +601,19 @@ export const JobsPage: React.FC<JobsPageProps> = ({
             and we will re-check it.
           </p>
         </section>
+
+        <section className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-2">
+          <h2 className="text-base font-bold text-neutral-900 dark:text-neutral-100 tracking-tight">
+            Keeping track of applications once you apply
+          </h2>
+          <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            A verified listing is only the start of the process. The{' '}
+            <a href="/job-tracker" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">job application tracker</a>{' '}
+            keeps every role you are chasing on a five-column board — wishlist, applied, interviewing, offered
+            and archived — with the CV version you sent, the date you applied and notes on what happens next.
+            It runs in the browser without an account; signing in only adds sync across devices. It is free.
+          </p>
+        </section>
       </div>
 
       {/* Modals */}
