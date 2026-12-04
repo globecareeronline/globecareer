@@ -17,7 +17,7 @@ import {
 
 interface ResumeReferencesGuidePageProps {
   onStartBuilder: () => void;
-  onNavigate: (page: string) => void;
+  onNavigate: (page: string, countryId?: string) => void;
 }
 
 const REFERENCE_SHEET_TEMPLATE = `SARAH JENNINGS
@@ -122,6 +122,16 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
 
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
             The short answer is <strong>no</strong>. Learn why including references or writing "References available upon request" hurts your resume, how to create a separate professional Reference Sheet, and copy our email templates to ask referees.
+          </p>
+
+          {/* Contextual route into the country guides: UK guidance recommends the phrase this page argues against. */}
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed border-l-2 border-blue-500 pl-3">
+            One market is the exception. UK official guidance recommends writing "references are available on request"
+            rather than listing referees, the reverse of US practice — see what the{' '}
+            <a href="/country/uk" onClick={(e) => { e.preventDefault(); onNavigate('country-detail', 'uk'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">United Kingdom CV guide</a>{' '}
+            and the{' '}
+            <a href="/country/us" onClick={(e) => { e.preventDefault(); onNavigate('country-detail', 'us'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">United States resume guide</a>{' '}
+            expect, side by side.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">

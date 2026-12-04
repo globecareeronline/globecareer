@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { getCountryById, getCountriesByRegion } from '../../data/countries';
 import { getCountryInsight } from '../../data/countryInsights';
 import { COUNTRY_READING } from '../../data/countryReading';
+import { getCountryDeepDive } from '../../data/countryDeepDive';
 import { sectionOrderHeading } from '../../utils/countryHeading';
 import { generateSampleResume, SamplePersonaType } from '../../data/sampleResumes';
 import { exportResumeToDocx } from '../../utils/docxExport';
@@ -62,6 +63,7 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
 }) => {
   const country = getCountryById(countryId);
   const insight = getCountryInsight(country.id);
+  const deepDive = getCountryDeepDive(country.id);
   const [samplePersona, setSamplePersona] = useState<SamplePersonaType>('experienced');
   const sampleResume = generateSampleResume(country.id, samplePersona);
 
@@ -286,6 +288,42 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
                     </li>
                   ))}
                 </ul>
+              </div>
+            </div>
+          )}
+
+          {/* Sourced, market-specific detail: rendered only for markets with recorded search demand */}
+          {deepDive && (
+            <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-4">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                Verified Detail for {country.name}
+              </h3>
+              <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                {deepDive.intro}
+              </p>
+              <div className="space-y-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+                {deepDive.points.map((point) => (
+                  <div key={point.heading} className="space-y-1.5">
+                    <h4 className="text-xs font-bold text-neutral-900 dark:text-neutral-100">
+                      {point.heading}
+                    </h4>
+                    <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
+                      {point.detail}
+                    </p>
+                    <p className="text-[11px] text-neutral-500 leading-relaxed">
+                      <span className="font-semibold uppercase tracking-wider">Source:</span>{' '}
+                      <a
+                        href={point.source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline hover:text-blue-700 dark:hover:text-blue-300"
+                      >
+                        {point.source.institution} — {point.source.label}
+                      </a>
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           )}

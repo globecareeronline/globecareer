@@ -547,6 +547,64 @@ export const GlobalResumeMap: React.FC<GlobalResumeMapProps> = ({
         </ul>
       </nav>
 
+      {/* Exceptions the matrix cannot express. Both come from the publishing institution,
+          not from CV folklore, so a reader can check them. Plain anchors, like the country
+          index above: no routing interception, crawlable, one destination each. */}
+      <section
+        aria-labelledby="map-exceptions"
+        className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-3 shadow-xs"
+      >
+        <h2 id="map-exceptions" className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+          Two exceptions the table cannot show
+        </h2>
+        <ul className="space-y-3 text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          <li>
+            <strong className="text-neutral-900 dark:text-neutral-100">United States, federal jobs.</strong>{' '}
+            The one-page US row describes a private-sector resume. A federal (USAJOBS) application is a separate
+            document: the Office of Personnel Management has limited federal resumes to <strong>two pages</strong>{' '}
+            since 27 September 2025, and each job entry needs month and year dates, hours worked per week and, for
+            federal service, the pay plan, series and grade.{' '}
+            <a
+              href="https://www.opm.gov/policy-data-oversight/hiring-information/merit-hiring-plan-resources/applicant-guidance-on-the-two-page-resume-limit"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-blue-700 dark:text-blue-400 hover:text-blue-800"
+            >
+              OPM guidance
+            </a>{' '}
+            ·{' '}
+            <a href="/country/us" className="underline text-blue-700 dark:text-blue-400 hover:text-blue-800">
+              United States guide
+            </a>
+          </li>
+          <li>
+            <strong className="text-neutral-900 dark:text-neutral-100">United Kingdom, personal details.</strong>{' '}
+            The UK row marks photographs as discouraged; the official guidance is wider than that. The National
+            Careers Service says a CV should not include your age, date of birth, marital status or nationality at
+            all, and recommends the wording &ldquo;references are available on request&rdquo; instead of listing referees.{' '}
+            <a
+              href="https://nationalcareers.service.gov.uk/careers-advice/cv-sections"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline text-blue-700 dark:text-blue-400 hover:text-blue-800"
+            >
+              National Careers Service
+            </a>{' '}
+            ·{' '}
+            <a href="/country/uk" className="underline text-blue-700 dark:text-blue-400 hover:text-blue-800">
+              United Kingdom guide
+            </a>
+          </li>
+        </ul>
+        <p className="text-xs text-neutral-500 leading-relaxed">
+          Three markets carry sourced detail beyond this table:{' '}
+          <a href="/country/us" className="underline text-blue-700 dark:text-blue-400 hover:text-blue-800">United States</a>,{' '}
+          <a href="/country/uk" className="underline text-blue-700 dark:text-blue-400 hover:text-blue-800">United Kingdom</a>{' '}
+          and{' '}
+          <a href="/country/in" className="underline text-blue-700 dark:text-blue-400 hover:text-blue-800">India</a>.
+        </p>
+      </section>
+
       {/* Internal Linking Strip */}
       <div className="p-6 rounded-2xl bg-neutral-100 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">

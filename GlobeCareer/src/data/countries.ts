@@ -28,7 +28,7 @@ export const COUNTRIES: CountryConfig[] = [
     },
     atsRecommendations: 'Use single-column layout, standard headers (Experience, Education, Skills), no columns or header text boxes, strong action verbs, and quantifiable metrics ($ saved, % increased).',
     recommendedStructure: ['summary', 'skills', 'experience', 'education', 'certifications', 'projects'],
-    governmentSectorAdvice: 'Federal resumes (USAJOBS) are a major exception: they require 4–6 pages including GS rating, supervisor names, contact info, hours worked per week, and salary history.',
+    governmentSectorAdvice: 'Federal (USAJOBS) resumes are a separate document with their own rules. Since 27 September 2025 OPM limits them to two pages, and every job entry needs month/year dates and hours worked per week, plus the pay plan, series and grade for federal service. The vacancy announcement decides the rest.',
     keyHiringNuances: [
       'Strict 1-page rule for early-to-mid career professionals',
       'Never include age, marital status, gender, religion, or headshot',
@@ -135,9 +135,9 @@ export const COUNTRIES: CountryConfig[] = [
       'ATS systems used by UK employers (Workday, Taleo, Greenhouse) parse standard headings; avoid creative section names'
     ],
     sources: [
-      { title: 'How to write a CV', institution: 'National Careers Service (UK Gov)', notes: 'UK official employment standards' },
+      { title: 'How to write a CV', url: 'https://nationalcareers.service.gov.uk/careers-advice/cv-sections', institution: 'National Careers Service (UK Gov)', notes: 'Official UK CV structure, and the details it says to leave out (age, date of birth, marital status, nationality)' },
       { title: 'Writing a CV', institution: 'Prospects (UK graduate careers)', notes: 'Degree classification expectations and CV structure for graduates' },
-      { title: 'Right to work in the UK', institution: 'UK Home Office', notes: 'Official guidance on work authorization and visa requirements' }
+      { title: 'Checking a job applicant’s right to work', url: 'https://www.gov.uk/check-job-applicant-right-to-work', institution: 'GOV.UK / UK Home Office', notes: 'Share codes and document checks employers must complete before employment starts' }
     ]
   },
   {
@@ -1517,7 +1517,8 @@ export const COUNTRIES: CountryConfig[] = [
       'Hiring is often through consultancies and job portals (Naukri, LinkedIn); ATS keyword density matters more than formatting'
     ],
     sources: [
-      { title: 'National Career Service Portal', institution: 'Ministry of Labour and Employment (Government of India)', notes: 'Indian Government employment guidelines' },
+      { title: 'National Career Service Portal', url: 'https://www.ncs.gov.in/', institution: 'Ministry of Labour and Employment (Government of India)', notes: 'Government job-matching portal: vacancies from registered employers, career counselling and skilling information' },
+      { title: 'EPFO FAQs — UAN and PF transfer', url: 'https://www.epfo.gov.in/faq-epfo', institution: 'Employees’ Provident Fund Organisation (Government of India)', notes: 'UAN is a permanent 12-digit number; the PF account is consolidated on a job change by filing a transfer claim' },
       { title: 'Employment Exchange', institution: 'Ministry of Labour and Employment', notes: 'Official employment registration and job search portal' },
       { title: 'Passport Services', institution: 'Ministry of External Affairs (Government of India)', notes: 'Official passport and visa services for offshore deployment' }
     ]
