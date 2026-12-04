@@ -610,7 +610,7 @@ export const JobsPage: React.FC<JobsPageProps> = ({
             A verified listing is only the start of the process. The{' '}
             <a href="/job-tracker" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">job application tracker</a>{' '}
             keeps every role you are chasing on a five-column board — wishlist, applied, interviewing, offered
-            and archived — with the CV version you sent, the date you applied and notes on what happens next.
+            and archived — with the CV version you sent, the date you applied and notes on next steps.
             It runs in the browser without an account; signing in only adds sync across devices. It is free.
           </p>
         </section>
