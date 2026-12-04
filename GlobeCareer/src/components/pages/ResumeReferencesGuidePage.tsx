@@ -196,7 +196,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
 
         {/* How to Build a Professional Reference Sheet */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-2xl font-black text-neutral-950 dark:text-white">
                 The Correct Solution: A Standalone Reference Sheet
@@ -286,6 +286,14 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
           <pre className="p-5 rounded-2xl bg-neutral-950 text-neutral-200 text-xs font-mono leading-relaxed overflow-x-auto border border-neutral-800">
             {EMAIL_TEMPLATE_MANAGER}
           </pre>
+
+          <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed border-l-2 border-blue-500 pl-3">
+            Sometimes the referee asks you to draft the letter they will sign. That is a different document
+            from a reference sheet: one page of 300–450 words in four parts — relationship context, quantified
+            strengths, character and an unequivocal endorsement. See{' '}
+            <a href="/recommendation-letter-guide" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">how to write a recommendation letter</a>{' '}
+            for what belongs in each part.
+          </p>
         </div>
 
         {/* FAQ Section */}
