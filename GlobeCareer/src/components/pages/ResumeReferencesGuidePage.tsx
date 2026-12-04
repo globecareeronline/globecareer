@@ -196,7 +196,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
 
         {/* How to Build a Professional Reference Sheet */}
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="text-2xl font-black text-neutral-950 dark:text-white">
                 The Correct Solution: A Standalone Reference Sheet
