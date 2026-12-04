@@ -591,6 +591,18 @@ export const ApplicationTrackerPage: React.FC<ApplicationTrackerPageProps> = ({
         </div>
       </section>
 
+      <section className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl p-6 space-y-2">
+        <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">After you apply</h2>
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          A tracked application is the start, not the finish. When an interview is booked, the{' '}
+          <a href="/interview-prep" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">interview preparation guide</a>{' '}
+          covers how to prepare and structure answers for the formats employers actually use. If you need to
+          chase a decision or send a follow-up after no reply, the{' '}
+          <a href="/email-generator" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">job application email generator</a>{' '}
+          drafts the message. Neither needs an account.
+        </p>
+      </section>
+
     </div>
   );
 };

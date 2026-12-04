@@ -179,6 +179,13 @@ export const RecommendationGuidePage: React.FC<{
           </div>
         </section>
 
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed border-l-2 border-blue-500 pl-3">
+          A worked example is easier than a blank page. The{' '}
+          <a href="/recommendation-letter" className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">recommendation letter builder</a>{' '}
+          produces a one-page draft from the same four-part structure described above, and every line stays
+          editable before export.
+        </p>
+
         {/* Bottom CTA */}
         <div className="p-8 bg-neutral-900 dark:bg-neutral-100 text-white dark:text-neutral-900 rounded-3xl flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-md">
           <div className="space-y-1">
