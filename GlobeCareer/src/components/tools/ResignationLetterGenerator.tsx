@@ -976,9 +976,7 @@ export const ResignationLetterGenerator: React.FC<ResignationLetterGeneratorProp
         </div>
       )}
 
-      {/* =========================================================================
-          EDUCATIONAL RESIGNATION GUIDE & COMPLIANCE SECTION
-          ========================================================================= */}
+      {isLibrary && (
       <div className="p-8 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-8 no-print">
         <div>
           <span className="text-xs uppercase font-bold tracking-wider text-blue-600 dark:text-blue-400 block mb-1">
@@ -1104,6 +1102,50 @@ export const ResignationLetterGenerator: React.FC<ResignationLetterGeneratorProp
           </button>
         </div>
       </div>
+      )}
+
+      {!isLibrary && (
+      <div className="p-8 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-8 no-print">
+        <div>
+          <span className="text-xs uppercase font-bold tracking-wider text-blue-600 dark:text-blue-400 block mb-1">
+            Practical Resignation Guidance
+          </span>
+          <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+            How to use the generated letter
+          </h2>
+          <p className="text-xs text-neutral-500 mt-1 max-w-2xl">
+            The generator assembles a formal letter from your details and notice type. Check it against your contract and company process before you send it.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Check the notice period</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Your contract and local law decide the notice period. The generated letter states the date you enter, so verify it before sending.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Keep the reason brief</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              A resignation letter is not the place for a full explanation. State the decision, the last working day and the handover plan.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Send it to your manager first</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Tell your manager directly before emailing the letter. Keep a copy for your own records and confirm receipt in writing.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Use the builder for your next CV</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              After you resign, update your CV while the work is fresh. The resume builder formats it for your target country.
+            </p>
+          </div>
+        </div>
+      </div>
+      )}
+
     </div>
   );
 };
