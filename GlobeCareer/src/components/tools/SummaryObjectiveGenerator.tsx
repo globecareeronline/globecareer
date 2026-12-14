@@ -1091,9 +1091,7 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
         </div>
       )}
 
-      {/* =========================================================================
-          EDUCATIONAL GUIDE & ATS STRATEGY SECTION (BOTH MODES)
-          ========================================================================= */}
+      {isLibrary && (
       <div className="p-8 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-8">
         <div>
           <span className="text-xs uppercase font-bold tracking-wider text-blue-600 dark:text-blue-400 block mb-1">
@@ -1231,6 +1229,50 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
           </button>
         </div>
       </div>
+      )}
+
+      {!isLibrary && (
+      <div className="p-8 bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl space-y-8">
+        <div>
+          <span className="text-xs uppercase font-bold tracking-wider text-blue-600 dark:text-blue-400 block mb-1">
+            Practical Writing Guidance
+          </span>
+          <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+            How to turn generated statements into your own
+          </h2>
+          <p className="text-xs text-neutral-500 mt-1 max-w-2xl">
+            The generator assembles your facts into three lengths. Treat each result as a first draft and check it against the role you are applying for.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Check the first sentence</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              It should name the exact target role and the kind of work you do. If a recruiter could swap in another candidate's name, rewrite it.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Keep one measurable claim</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Choose one number, scale or outcome you can explain in an interview. Remove any claim you cannot support with evidence.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Match the market</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              A US resume usually opens with a two or three line summary. A UK CV often uses a shorter personal profile. Check the country guide before you paste the text.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h4 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">Use the builder</h4>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Send the statement into the resume builder so the wording stays with the rest of the document. Edit it there if the section order changes.
+            </p>
+          </div>
+        </div>
+      </div>
+      )}
+
     </div>
   );
 };

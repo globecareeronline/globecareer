@@ -11,7 +11,7 @@ import { COUNTRIES } from '../src/data/countries';
  */
 
 test('deep dives cover exactly the priority markets', () => {
-  assert.deepEqual(Object.keys(COUNTRY_DEEP_DIVE).sort(), ['in', 'uk', 'us']);
+  assert.deepEqual(Object.keys(COUNTRY_DEEP_DIVE).sort(), ['au', 'ca', 'de', 'in', 'pk', 'sg', 'uk', 'us']);
 });
 
 test('every deep dive belongs to a real country', () => {
@@ -57,7 +57,7 @@ test('the retired four-to-six-page federal resume claim is gone', () => {
 });
 
 test('unknown countries get no deep dive', () => {
-  assert.equal(getCountryDeepDive('de'), null);
+  assert.equal(getCountryDeepDive('fr'), null);
   assert.equal(getCountryDeepDive(undefined), null);
   assert.equal(getCountryDeepDive(''), null);
 });
