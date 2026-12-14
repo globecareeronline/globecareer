@@ -199,6 +199,7 @@ async function renderRoute(target) {
   if (!container) throw new Error('template has no #root container');
 
   const root = createRoot(container);
+  let unmounted = false;
   try {
     root.render(React.createElement(App));
 
@@ -235,12 +236,29 @@ async function renderRoute(target) {
       throw new Error('error boundary content rendered');
     }
 
-    prepareStaticShell(document);
+    // Order matters. Take the markup as a string while React still owns the nodes,
+    // then unmount (a clean removal from #root), and only then build the static
+    // shell from that string. Unmounting after prepareStaticShell() removes nodes
+    // React no longer parents, which threw DOMException NotFoundError once per
+    // route even though the written HTML was correct.
+    const rendered = container.innerHTML;
+    root.unmount();
+    unmounted = true;
+    prepareStaticShell(document, rendered);
+
     dom.window.document.documentElement.setAttribute('data-prerendered', 'true');
     const html = `<!doctype html>\n${dom.window.document.documentElement.outerHTML}\n`;
     return html;
   } finally {
-    root.unmount();
+    if (!unmounted) {
+      // A route that failed before the clean unmount above still needs its root
+      // released; a throw here must not mask the original error.
+      try {
+        root.unmount();
+      } catch {
+        /* the container was already detached by the failing render */
+      }
+    }
     dom.window.close();
   }
 }
@@ -255,9 +273,13 @@ async function renderRoute(target) {
  * then the two swap in a single frame. If JavaScript never runs, the static
  * page simply stays on screen.
  */
-function prepareStaticShell(document) {
+function prepareStaticShell(document, renderedMarkup) {
   const container = document.getElementById('root');
   if (!container) return;
+
+  // Rebuild the nodes from the snapshot. React has already unmounted, so nothing
+  // here is still referenced by a fiber and the copy can be moved freely.
+  container.innerHTML = renderedMarkup;
 
   const staticShell = document.createElement('div');
   staticShell.id = 'prerender';
