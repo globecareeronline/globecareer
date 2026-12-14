@@ -134,6 +134,181 @@ export const COUNTRY_DEEP_DIVE: Record<string, CountryDeepDive> = {
       },
     ],
   },
+
+  ca: {
+    intro:
+      'Canadian applications are shaped by the federal Job Bank, the work-permit rules and the short, skimmable resume convention. Each point below quotes the public source behind it.',
+    points: [
+      {
+        heading: 'Job Bank is the federal portal and it is free',
+        detail:
+          'Job Bank is the Government of Canada\'s official job board. It lists up to 2,000 new jobs every day and offers a free Resume Builder, a Plus account that matches skills to vacancies, and a stream for newcomers and for temporary foreign workers. A listing on Job Bank has passed a government registration step, which makes it a useful starting point even when most hiring happens through private portals.',
+        source: {
+          label: 'Look for jobs in Canada',
+          institution: 'Government of Canada',
+          url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/new-immigrants/prepare-life-canada/prepare-work/look-jobs.html',
+        },
+      },
+      {
+        heading: 'A work permit is checked before you can apply or work',
+        detail:
+          'There are two kinds of work permit, employer-specific and open. Without a valid permit you cannot legally work in Canada and cannot truthfully state on an application that you are allowed to work. Job Bank runs a stream for temporary foreign workers, which is where a vacancy that supports a permit is easiest to find.',
+        source: {
+          label: 'Employer-specific work permits',
+          institution: 'Immigration, Refugees and Citizenship Canada',
+          url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/employer-specific.html',
+        },
+      },
+      {
+        heading: 'The resume is a short, skimmable document',
+        detail:
+          'Job Bank describes a resume as telling an employer who you are, what you have accomplished, your qualifications and why you want the job, and usually includes contact information, an objective, work experience, education and credentials. Alberta government guidance puts the length at one to two pages. Echo the advert\'s wording because many Canadian employers screen against the National Occupational Classification.',
+        source: {
+          label: 'How to Write a Great Resumé',
+          institution: 'Government of Alberta (alis)',
+          url: 'https://alis.alberta.ca/look-for-work/resumes-and-references/how-to-write-a-great-resume',
+        },
+      },
+    ],
+  },
+
+  au: {
+    intro:
+      'Australian applications are shaped by the federal Workforce Australia service and the official resume guidance. Each point below quotes the public source behind it.',
+    points: [
+      {
+        heading: 'Workforce Australia is the official job-search service',
+        detail:
+          'Workforce Australia is the Australian Government service for searching and applying for jobs. It replaced jobactive on 4 July 2022. Its job search tool filters by keyword and location, and a free account lets you save jobs, set alerts and share a resume with employers.',
+        source: {
+          label: 'Finding a job',
+          institution: 'Department of Employment and Workplace Relations, Australian Government',
+          url: 'https://www.dewr.gov.au/aii/employment/finding-job',
+        },
+      },
+      {
+        heading: 'The official resume guidance sets a two-page target',
+        detail:
+          'Workforce Australia says a resume should include personal details, skills, work or employment history, education, qualifications and licences, and referee contact details, and should be about two pages long. The What\'s Next guidance puts the limit at one to two pages and asks for an easy-to-read font and a simple layout. Referees are commonly listed with contact details because Australian employers do contact them.',
+        source: {
+          label: 'Write a resume',
+          institution: 'Workforce Australia',
+          url: 'https://www.workforceaustralia.gov.au/individuals/coaching/job-applications/resumes',
+        },
+      },
+      {
+        heading: 'Work rights are checked through VEVO',
+        detail:
+          'The Department of Employment and Workplace Relations directs migrants to check their visa details and conditions through Visa Entitlement Verification Online (VEVO) before applying, and to confirm the right visa to work. Stating your work status plainly in the header, rather than leaving it to be asked, matches that screening step.',
+        source: {
+          label: 'Resources for migrants looking for work in Australia',
+          institution: 'Department of Employment and Workplace Relations, Australian Government',
+          url: 'https://www.dewr.gov.au/employment/finding-job/resources-migrants-looking-work-australia',
+        },
+      },
+    ],
+  },
+
+  de: {
+    intro:
+      'German applications are shaped by the Federal Employment Agency\'s guidance on the Lebenslauf and on job search. Each point below quotes the public source behind it.',
+    points: [
+      {
+        heading: 'The federal jobs portal and the Make it in Germany portal',
+        detail:
+          'The Bundesagentur für Arbeit runs one of Germany\'s largest online job boards, with free registration, saved searches and alerts, and the agency is present across the country. Make it in Germany is the federal government portal for skilled workers from abroad. Both are free to job seekers and do not charge a placement fee.',
+        source: {
+          label: 'Einen Job in Deutschland suchen',
+          institution: 'Bundesagentur für Arbeit',
+          url: 'https://www.arbeitsagentur.de/arbeiten-in-deutschland/jobs-finden',
+        },
+      },
+      {
+        heading: 'The Lebenslauf is tabular and at most two pages',
+        detail:
+          'The Federal Employment Agency says a Lebenslauf should be tabular and chronological, run to at most two A4 pages, and list personal details, education, vocational training or study, work experience with month and year dates, and skills. Gaps of two or three months need not be explained; longer gaps should be stated briefly and factually. Keywords from the vacancy should appear in the document because many employers run it through an applicant tracking system first.',
+        source: {
+          label: 'Den perfekten Lebenslauf erstellen',
+          institution: 'Bundesagentur für Arbeit',
+          url: 'https://www.arbeitsagentur.de/bildung/bewerbung/lebenslauf',
+        },
+      },
+      {
+        heading: 'A photo is a convention, not a requirement',
+        detail:
+          'The Federal Employment Agency states that a Bewerbungsfoto is no longer obligatory and that employers may not require one, while noting that many applicants still include one. A signed, dated tabular CV with copies of Zeugnisse (employment and degree certificates) and a separate Anschreiben remains the standard package for German-speaking employers.',
+        source: {
+          label: 'Bewerbungsunterlagen: Das gehört rein',
+          institution: 'Bundesagentur für Arbeit',
+          url: 'https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsunterlagen',
+        },
+      },
+    ],
+  },
+
+  sg: {
+    intro:
+      'Singapore hiring is shaped by the Ministry of Manpower\'s work-pass framework and the official job-search channels. Each point below quotes the public source behind it.',
+    points: [
+      {
+        heading: 'Work-pass eligibility is checked against a two-stage framework',
+        detail:
+          'For an Employment Pass, the Ministry of Manpower applies a two-stage eligibility framework: first the candidate must earn at least the EP qualifying salary, benchmarked to the top third of local PMET salaries by age; then, unless exempted, the candidate must pass the points-based COMPASS assessment. Candidates who fail the first stage are not eligible regardless of COMPASS points.',
+        source: {
+          label: 'Eligibility for Employment Pass',
+          institution: 'Ministry of Manpower, Singapore',
+          url: 'https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility',
+        },
+      },
+      {
+        heading: 'MyCareersFuture is the government job portal',
+        detail:
+          'MyCareersFuture is Singapore\'s government job portal and lists vacancies from employers who are registered with the portal. It is free to job seekers and is the place to check that a vacancy has passed a government registration step, which is useful when weighing offers from agencies.',
+        source: {
+          label: 'MyCareersFuture',
+          institution: 'Government of Singapore',
+          url: 'https://www.mycareersfuture.gov.sg/',
+        },
+      },
+    ],
+  },
+
+  pk: {
+    intro:
+      'Pakistani government hiring runs through the NEXT portal, which sets out exactly what a profile must contain. Each point below quotes that portal.',
+    points: [
+      {
+        heading: 'The NEXT portal is the national government job board',
+        detail:
+          'The NEXT Portal is the Government of Pakistan\'s national platform for job seekers and employers. It lists government, overseas and a small number of private vacancies, and it is free to job seekers. A profile must include personal details (including date of birth) and at least one qualification before an application can be submitted; experience is required only when the vacancy asks for it.',
+        source: {
+          label: 'How to apply for a job',
+          institution: 'NEXT Portal, Government of Pakistan',
+          url: 'https://jobs.gov.pk/JobSeeker/HowToApply',
+        },
+      },
+      {
+        heading: 'Profile completeness is scored, not just checked',
+        detail:
+          'The portal weights a profile as 35% personal details, 30% qualifications, 30% experience and 5% questionnaire. That is a useful checklist for any Pakistani application: personal details and qualifications first, then experience, with the questionnaire optional but helpful for age relaxation.',
+        source: {
+          label: 'How to apply for a job',
+          institution: 'NEXT Portal, Government of Pakistan',
+          url: 'https://jobs.gov.pk/JobSeeker/HowToApply',
+        },
+      },
+      {
+        heading: 'CNIC and photo belong to the official process, not the CV',
+        detail:
+          'The NEXT portal asks for CNIC and a photo inside the verified profile, and employers in banking, teaching and government-linked sectors often expect a photo on the CV. For private-sector and multinational applications a photo is usually not expected. Keeping the CNIC off the CV and supplying it only through an official hiring process reduces identity-theft risk.',
+        source: {
+          label: 'How to apply for a job',
+          institution: 'NEXT Portal, Government of Pakistan',
+          url: 'https://jobs.gov.pk/JobSeeker/HowToApply',
+        },
+      },
+    ],
+  },
 };
 
 export function getCountryDeepDive(countryId?: string | null): CountryDeepDive | null {
