@@ -269,6 +269,15 @@ export const ContactPage: React.FC = () => {
           </a>{" "}
           that govern the tools.
         </p>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          We typically reply within two business days. To help us respond faster, include the country
+          or role you are asking about, the tool or page you were using, and any error message you saw.
+          For privacy questions, see our{" "}
+          <a href="/privacy" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">
+            privacy policy
+          </a>{" "}
+          before sending personal details.
+        </p>
       </div>
 
       <div className="p-8 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl shadow-sm">
