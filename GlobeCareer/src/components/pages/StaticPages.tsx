@@ -184,7 +184,8 @@ export const AboutUsPage: React.FC = () => {
           Hiring conventions change, and country guidance goes stale faster than most content on a careers site. If a
           page describes a practice that no longer matches what you are seeing in a market, tell us which page and what
           changed: <a href="/contact" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">contact GlobeCareer</a>. The{" "}
-          <a href="/privacy" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">privacy policy</a> explains what the site stores and where.
+          <a href="/privacy" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">privacy policy</a> explains what the site stores and where, and the{" "}
+          <a href="/terms" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">terms of service</a> set out the rules for using the tools.
         </p>
       </div>
     </div>
@@ -254,8 +255,19 @@ export const ContactPage: React.FC = () => {
         <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
           Contact GlobeCareer Support
         </h1>
-        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                          <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
           Have questions about country guidelines, legal compliance, or document exports? Reach out to our team.
+        </p>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          New here? Read{" "}
+          <a href="/about" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">
+            about how GlobeCareer is put together
+          </a>{" "}
+          and the{" "}
+          <a href="/terms" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">
+            terms of service
+          </a>{" "}
+          that govern the tools.
         </p>
       </div>
 
@@ -510,6 +522,11 @@ export const PrivacyPolicyPage: React.FC = () => {
           infrastructure that serves the site or by the anti-bot check on the contact form. The types of cookies in
           use, and how to control them in your browser, are set out in the{" "}
           <a href="/cookie-policy" className="text-blue-600 dark:text-blue-400 font-semibold underline">Cookie Policy</a>.
+        </p>
+        <p>
+          The companion{" "}
+          <a href="/terms" className="text-blue-600 dark:text-blue-400 font-semibold underline">Terms of Service</a>{" "}
+          set out the rules for using the tools and the limits on what GlobeCareer promises.
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
