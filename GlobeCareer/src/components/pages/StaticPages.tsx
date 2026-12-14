@@ -156,6 +156,11 @@ export const AboutUsPage: React.FC = () => {
           </li>
         </ol>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          The tools on this site (CV builder, cover-letter builder, salary converter, tax calculator) are maintained
+          alongside the guides and follow the same rules: no fabricated data, no invented statistics, and corrections
+          published when a source changes. They are free to use and do not require an account.
+        </p>
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
           When a reader reports that something is out of date, we re-check it against the source, correct the page and
           change its date. If you need to know why a particular statement is on a page, ask through the{" "}
           <a href="/contact" className="text-blue-600 dark:text-blue-400 font-semibold underline">contact page</a>{" "}
