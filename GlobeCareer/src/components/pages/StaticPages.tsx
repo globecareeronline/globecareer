@@ -285,6 +285,76 @@ export const ContactPage: React.FC = () => {
         </p>
       </div>
 
+      <div className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          What we can help with
+        </h2>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          GlobeCareer is a small editorial team, so the messages we can act on fastest are specific and
+          verifiable. The topics below are the ones we handle directly.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Country guideline corrections</h3>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              A practice that no longer matches what you see in a market, a broken or outdated source link,
+              or a rule we described as common that an employer now treats differently.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Tool and export issues</h3>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              A builder that will not load, an export that is blank or clipped, a field that rejects valid
+              input, or a page that looks wrong on your device or browser.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Privacy and data requests</h3>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Questions about what the site stores, a request to remove a synced copy of your tracker data,
+              or a report of something that looks like a data leak. See the{" "}
+              <a href="/privacy" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">privacy policy</a>{" "}
+              first.
+            </p>
+          </div>
+          <div className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl space-y-1">
+            <h3 className="font-bold text-neutral-900 dark:text-neutral-100">Accessibility and language</h3>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              A page that does not work with a keyboard or screen reader, text that is hard to read, or a
+              translation or country name that is wrong.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          Before you send a message
+        </h2>
+        <ul className="list-disc pl-5 space-y-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          <li>Include the country or role you are asking about and the exact page or tool you were using.</li>
+          <li>For a bug, include your browser and device, and copy any error message you saw.</li>
+          <li>For a guideline correction, link the public source you are relying on, if you have one.</li>
+          <li>Do not send CVs, identity documents, passwords, or other sensitive personal data through this form.</li>
+        </ul>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          We cannot give legal, immigration, tax, or recruitment advice, and we cannot influence any
+          employer&rsquo;s hiring decision. Messages asking for those are read but cannot be answered with the
+          specific guidance you would need.
+        </p>
+      </div>
+
+      <div className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          Other ways to reach us
+        </h2>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          If the form does not work for you, or you prefer email, write to{" "}
+          <span className="font-mono">info@globecareer.online</span>. Messages sent to that address are read by
+          the same team and answered on the same schedule.
+        </p>
+      </div>
+
       <div className="p-8 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl shadow-sm">
         {submitted ? (
           <div className="p-6 text-center space-y-3">
