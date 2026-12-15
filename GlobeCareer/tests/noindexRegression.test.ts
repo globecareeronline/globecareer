@@ -27,7 +27,7 @@ const PREVIOUSLY_INDEXED = [
   '/faq',
 ];
 
-function distFile(urlPath) {
+function distFile(urlPath: string) {
   if (urlPath === '/') return path.join(DIST, 'index.html');
   return path.join(DIST, `${urlPath.replace(/^\//, '')}.html`);
 }
