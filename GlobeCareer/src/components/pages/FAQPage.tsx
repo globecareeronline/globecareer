@@ -115,6 +115,16 @@ export const FAQPage: React.FC = () => {
         </div>
       </div>
 
+      <div className="space-y-3">
+        <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+          Questions and answers
+        </h2>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          Browse by category or search the questions below. Each answer links to the country guide or tool it
+          refers to where that is useful.
+        </p>
+      </div>
+
       {/* Accordion List */}
       <div className="space-y-3">
         {filtered.map((faq, idx) => {
@@ -157,6 +167,19 @@ export const FAQPage: React.FC = () => {
             </div>
           );
         })}
+      </div>
+
+      <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+        <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+          Did not find your answer?
+        </h2>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          If your question is about a specific country, open that country&rsquo;s guide from the{" "}
+          <a href="/country-guides" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">country guide directory</a>{" "}
+          and check the sources panel on the page. For everything else, send us a message through the{" "}
+          <a href="/contact" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">contact page</a>{" "}
+          and we will reply within two business days.
+        </p>
       </div>
     </div>
   );
