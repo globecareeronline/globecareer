@@ -105,7 +105,7 @@ export const ReverseChronologicalGuidePage: React.FC<ReverseChronologicalGuidePa
           </h1>
 
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-            Over 95% of recruiters, hiring managers, and Applicant Tracking Systems (ATS) prefer the reverse chronological resume format. Learn why it dominates global hiring, how to structure each section, and copy our proven template.
+            Reverse chronological order is the standard structure expected by most recruiters and applicant tracking systems (ATS) because it shows your most recent work first. Learn how to structure each section and use a clear template.
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -187,7 +187,7 @@ export const ReverseChronologicalGuidePage: React.FC<ReverseChronologicalGuidePa
             Resume Format Comparison: Which Should You Use?
           </h2>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            Compare the three primary resume structures to understand why reverse-chronological wins in almost all hiring environments.
+            Compare the three primary resume structures to understand why reverse-chronological is the usual default for private-sector applications.
           </p>
 
           <div className="overflow-x-auto">
@@ -196,7 +196,7 @@ export const ReverseChronologicalGuidePage: React.FC<ReverseChronologicalGuidePa
                 <tr>
                   <th className="p-4">Format</th>
                   <th className="p-4">Primary Focus</th>
-                  <th className="p-4">ATS Compatibility</th>
+                  <th className="p-4">Typical ATS parsing</th>
                   <th className="p-4">Best For</th>
                   <th className="p-4">Recommendation</th>
                 </tr>
@@ -207,8 +207,8 @@ export const ReverseChronologicalGuidePage: React.FC<ReverseChronologicalGuidePa
                     Reverse Chronological
                   </td>
                   <td className="p-4">Career progression, promotions, and recent achievements</td>
-                  <td className="p-4 font-bold text-emerald-600 dark:text-emerald-400">100% — Flawless</td>
-                  <td className="p-4">95%+ of all professionals, career climbers, and standard corporate applicants</td>
+                  <td className="p-4 font-bold text-emerald-600 dark:text-emerald-400">Usually high with standard headings</td>
+                  <td className="p-4">Most private-sector applicants with a steady work history</td>
                   <td className="p-4 font-bold text-emerald-600">Standard &amp; Strongly Recommended</td>
                 </tr>
                 <tr>
@@ -216,7 +216,7 @@ export const ReverseChronologicalGuidePage: React.FC<ReverseChronologicalGuidePa
                     Hybrid / Combination
                   </td>
                   <td className="p-4">Blends extensive skill categories with chronological job history</td>
-                  <td className="p-4 font-semibold text-blue-600">90% — Good</td>
+                  <td className="p-4 font-semibold text-blue-600">Moderate to high, depends on structure</td>
                   <td className="p-4">Senior executives, consultants, career changers with transferable skills</td>
                   <td className="p-4 text-neutral-500">Viable for 10+ years experience</td>
                 </tr>
@@ -225,9 +225,9 @@ export const ReverseChronologicalGuidePage: React.FC<ReverseChronologicalGuidePa
                     Functional (Skills-Based)
                   </td>
                   <td className="p-4">Hides employer names/dates; groups duties by abstract skill buckets</td>
-                  <td className="p-4 font-bold text-rose-600">Very Poor (&lt;40%)</td>
+                  <td className="p-4 font-bold text-rose-600">Lower for dated layouts; parsing can fail</td>
                   <td className="p-4">Severe employment gaps, returning to workforce</td>
-                  <td className="p-4 font-bold text-rose-600">Avoid. ATS fails to parse dates/titles</td>
+                  <td className="p-4 font-bold text-rose-600">Avoid by default: ATS parsing of dates and titles can fail</td>
                 </tr>
               </tbody>
             </table>

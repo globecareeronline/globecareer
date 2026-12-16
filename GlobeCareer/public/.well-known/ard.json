@@ -7,21 +7,15 @@
       "displayName": "GlobeCareer Resume & CV Builder",
       "type": "application/a2a-agent-card+json",
       "url": "https://globecareer.online/resume-builder",
-      "description": "Interactive country-tailored resume and CV builder supporting 40+ countries, US Letter and A4 formats, with 100% ATS-friendly vector PDF and DOCX export.",
-      "tags": [
-        "resume",
-        "cv",
-        "career",
-        "ats",
-        "jobs"
-      ],
+      "description": "Free browser-based resume and CV builder with country guidance for 47 jurisdictions, A4 and US Letter layouts, and PDF/DOCX export. Independent career-guidance site; not a government or recruitment agency.",
+      "tags": ["resume", "cv", "career", "ats"],
       "representativeQueries": [
-        "Build a free ATS resume for United States jobs",
-        "Create a European standard CV with A4 formatting",
-        "Export professional resume to PDF and DOCX"
+        "Build a free ATS-friendly resume",
+        "Create a European CV with A4 formatting",
+        "Export a resume to PDF and DOCX"
       ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-09T00:00:00Z"
+      "version": "1.1.0",
+      "updatedAt": "2026-12-16T00:00:00Z"
     },
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
@@ -29,78 +23,59 @@
       "displayName": "GlobeCareer ATS Resume Checker",
       "type": "application/mcp-server-card+json",
       "url": "https://globecareer.online/ats-checker",
-      "description": "Real-time client-side ATS resume parsing and scoring tool comparing keyword relevance, section hierarchy, and formatting compliance.",
-      "tags": [
-        "ats",
-        "resume-checker",
-        "recruiting",
-        "parser"
-      ],
+      "description": "Client-side resume diagnostic comparing a resume with a job description for keyword coverage, structure, and formatting issues.",
+      "tags": ["ats", "resume-checker", "career"],
       "representativeQueries": [
-        "Check my resume score against ATS systems",
-        "Analyze CV keywords for software engineering roles"
+        "Check a resume against an ATS keyword list",
+        "Compare a CV with a job description"
       ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-09T00:00:00Z"
+      "version": "1.1.0",
+      "updatedAt": "2026-12-16T00:00:00Z"
     },
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
       "identifier": "urn:air:globecareer.online:catalog:templates",
-      "displayName": "GlobeCareer International Templates",
+      "displayName": "GlobeCareer Resume Templates",
       "type": "application/json",
       "url": "https://globecareer.online/templates",
-      "description": "Curated library of single-column no-photo ATS templates and European photo CV formats tailored for 40+ countries.",
-      "tags": [
-        "templates",
-        "cv-templates",
-        "resume-templates"
-      ],
+      "description": "Resume template catalogue with practical notes on ATS-friendly, single-column, and European photo CV layouts.",
+      "tags": ["templates", "cv-templates", "resume-templates"],
       "representativeQueries": [
         "Find free ATS-friendly resume templates",
-        "Browse Germany photo CV formats and layouts"
+        "Compare European CV layouts"
       ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-09T00:00:00Z"
+      "version": "1.1.0",
+      "updatedAt": "2026-12-16T00:00:00Z"
     },
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
       "identifier": "urn:air:globecareer.online:directory:jobs",
-      "displayName": "GlobeCareer Verified Global Jobs",
+      "displayName": "GlobeCareer Jobs & Verification Policy",
       "type": "application/json",
       "url": "https://globecareer.online/jobs",
-      "description": "Directory of verified global jobs and cross-border career listings with direct employer application links.",
-      "tags": [
-        "jobs",
-        "careers",
-        "remote-work",
-        "international"
-      ],
+      "description": "No live vacancies are published. The page explains the listing verification policy, records that all 16 previously listed vacancies were rechecked on 2026-11-29 and withdrawn, and links official public employment portals.",
+      "tags": ["jobs-policy", "official-portals", "career"],
       "representativeQueries": [
-        "Search verified jobs in Europe and North America",
-        "Find visa-sponsored international job vacancies"
+        "Where can I search official public employment portals?",
+        "How does GlobeCareer verify job listings?"
       ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-09T00:00:00Z"
+      "version": "1.1.0",
+      "updatedAt": "2026-12-16T00:00:00Z"
     },
     {
       "@context": "https://agenticresourcediscovery.org/context/v1",
       "identifier": "urn:air:globecareer.online:guides:countries",
-      "displayName": "GlobeCareer 40+ Country Career Guides",
+      "displayName": "GlobeCareer Country Career Guides",
       "type": "application/json",
-      "url": "https://globecareer.online/countries",
-      "description": "Comprehensive hiring standards, photo rules, work permit and visa requirements across 40+ countries.",
-      "tags": [
-        "country-guides",
-        "work-visas",
-        "hiring-norms",
-        "relocation"
-      ],
+      "url": "https://globecareer.online/country-guides",
+      "description": "CV and job-search guides for 47 countries. Separates legal requirements, common local employer conventions, and editorial recommendations; lists public sources where available.",
+      "tags": ["country-guides", "cv-conventions", "relocation", "career"],
       "representativeQueries": [
-        "What are the CV photo rules in Japan and Germany?",
-        "How do salary expectations work on Swiss resumes?"
+        "What are the CV photo conventions in Europe?",
+        "How is a resume formatted for jobs in Canada?"
       ],
-      "version": "1.0.0",
-      "updatedAt": "2026-11-09T00:00:00Z"
+      "version": "1.1.0",
+      "updatedAt": "2026-12-16T00:00:00Z"
     }
   ]
 }

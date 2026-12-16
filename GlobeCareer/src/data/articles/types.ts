@@ -40,6 +40,12 @@ export interface ArticleFaq {
   a: string;
 }
 
+export interface ArticleSource {
+  label: string;
+  institution: string;
+  url: string;
+}
+
 export interface ArticleCta {
   heading: string;
   body: string;
@@ -67,6 +73,8 @@ export interface Article {
   sections: ArticleSection[];
   faqs: ArticleFaq[];
   related: string[];
+  /** Official or institutional references used to check factual claims. */
+  sources?: ArticleSource[];
   /**
    * Country guides this article's question actually applies to. Omitted on
    * articles that answer a question no single market owns, so the block is

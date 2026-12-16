@@ -182,7 +182,7 @@ export const ResumeSkillsGuidePage: React.FC<ResumeSkillsGuidePageProps> = ({
             Top Skills to Put on a Resume: <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-blue-300 to-indigo-300">Hard, Soft & Technical</span>
           </h1>
           <p className="text-lg sm:text-xl text-neutral-300 max-w-3xl mx-auto mb-8 font-light leading-relaxed">
-            Discover verified hard skills, soft skills, and technical proficiencies categorized by industry. Learn how to format skills for Applicant Tracking Systems (ATS) and insert them directly into your resume.
+            Explore hard skills, soft skills, and technical proficiencies by industry. Learn how to format skills for Applicant Tracking Systems (ATS) and insert them directly into your resume.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -504,7 +504,7 @@ export const ResumeSkillsGuidePage: React.FC<ResumeSkillsGuidePageProps> = ({
                 <ArrowRight className="w-4 h-4 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
-                Integrate hard skills into high-converting Google X-Y-Z accomplishment statements.
+                Integrate hard skills into clear Google X-Y-Z accomplishment statements.
               </p>
             </button>
 

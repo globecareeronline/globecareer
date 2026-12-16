@@ -25,7 +25,8 @@ export const AboutUsPage: React.FC = () => {
           <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100 block">47 Country Guides</span>
           <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
             Each profile collects local CV terminology, expected length, photo conventions, personal-data rules and
-            ATS notes, with the public bodies and careers services behind each claim listed on the page.
+            ATS notes. Where a public source is available, the page names it and links to it so you can check the
+            guidance yourself.
           </p>
         </div>
         <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
@@ -139,8 +140,8 @@ export const AboutUsPage: React.FC = () => {
             keyword needs a landing page.
           </li>
           <li>
-            Country guidance is checked against the public bodies, regulators and university careers services listed in
-            the Sources panel on the page, and the page links them so you can check the claim yourself.
+            Country guidance is checked against public bodies, regulators and university careers services. Where a
+            claim comes from a particular source, the page names it and links to it when a stable public URL exists.
           </li>
           <li>
             Legal requirements, common conventions and our own recommendations are kept apart, because they carry very
@@ -156,9 +157,11 @@ export const AboutUsPage: React.FC = () => {
           </li>
         </ol>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          The tools on this site (CV builder, cover-letter builder, salary converter, tax calculator) are maintained
-          alongside the guides and follow the same rules: no fabricated data, no invented statistics, and corrections
-          published when a source changes. They are free to use and do not require an account.
+          The tools on this site — the CV and cover-letter builders, recommendation and resignation letter generators,
+          application email writer, ATS checker, interview preparation and writing helpers such as the bullet, summary
+          and word-count tools — are maintained alongside the guides and follow the same rules: no fabricated data, no
+          invented statistics, and corrections published when a source changes. They are free to use and do not
+          require an account.
         </p>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
           When a reader reports that something is out of date, we re-check it against the source, correct the page and
@@ -473,7 +476,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           Privacy Policy
         </h1>
         <p className="text-sm text-neutral-600 dark:text-neutral-400">
-          Last updated: November 2026.
+          Last updated: December 2026.
         </p>
       </div>
 
@@ -482,7 +485,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           1. Data Minimization & Local Storage Architecture
         </h2>
         <p>
-          GlobeCareer operates under strict privacy-by-design standards. We do not require registration or personal account creation. Any information you input into the resume or cover letter builder—including your full name, contact information, work history, education, and uploaded photos—is stored strictly within your browser’s local client storage (<code className="font-mono bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded">window.localStorage</code>).
+          GlobeCareer operates under strict privacy-by-design standards. We do not require registration or personal account creation. Any information you input into the resume or cover letter builder—including your full name, contact information, work history, education, and uploaded photos—is stored in your browser’s local client storage (<code className="font-mono bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded">window.localStorage</code>) unless you choose to sign in and save a resume to Cloud Resumes, which uploads that saved resume content to your Firebase account as described in section 5.
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
@@ -496,7 +499,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           3. Document Generation
         </h2>
         <p>
-          Both PDF print output and Microsoft Word (.docx) generation occur directly in-memory on your device using client-side JavaScript libraries. No copies of your documents are stored on remote web servers.
+          Both PDF print output and Microsoft Word (.docx) generation occur directly in-memory on your device using client-side JavaScript libraries. Generated files are not stored on remote web servers. If you choose to save a resume to Cloud Resumes, the saved resume content is stored in Firebase as described in section 5.
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
@@ -518,13 +521,14 @@ export const PrivacyPolicyPage: React.FC = () => {
           5. Optional account and cross-device sync
         </h2>
         <p>
-          Account sign-in is optional and is used to synchronise the job application tracker between devices.
-          Administrator accounts additionally control access to the internal contact-message console. If you choose to
-          sign in, your account email address and your tracker entries are stored in our Firebase (Google Cloud) database
-          under your user ID, so that the same board appears on each device you sign in from. Resume
-          drafts, generated letters, bios and emails are not uploaded as part of this sync. Signing out stops further
-          synchronisation and leaves the most recent copy in your browser. If you never sign in, no account record is
-          created.
+          Account sign-in is optional. It synchronises the job application tracker between devices and stores basic
+          account profile information in our Firebase (Google Cloud) database under your user ID. This includes your
+          email address, display name and, for Google sign-in, profile photo URL, plus timestamps and subscription or
+          usage status. If you use Cloud Resumes, the full resume content you save is stored in Firebase under your user
+          ID so it can be opened on your other devices. Signing in does not upload resume drafts unless you save one to
+          Cloud Resumes. Generated letters, bios and emails are not uploaded. Administrator accounts additionally control
+          access to the internal contact-message console. Signing out stops further synchronisation and leaves the most
+          recent copy in your browser. If you never sign in, no account record is created.
         </p>
 
         <h2 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">

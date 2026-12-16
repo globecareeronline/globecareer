@@ -451,7 +451,7 @@ export const ResumeWritingGuidePage: React.FC<ResumeWritingGuidePageProps> = ({ 
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
             <p className="text-[11px] text-neutral-500 mt-1">
-              Master the layout structure preferred by 95% of international hiring teams.
+              Learn the reverse-chronological layout used in most private-sector applications.
             </p>
           </button>
 

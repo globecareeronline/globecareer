@@ -3,7 +3,6 @@ import { useAuth } from '../../context/AuthContext';
 import { useTranslation } from '../../context/LanguageContext';
 import { GUIDE_NAV_LINKS, guidePageKey } from '../../data/guideNav';
 import { GlobeCareerLogo } from '../common/GlobeCareerLogo';
-import { LanguageSelector } from '../common/LanguageSelector';
 import {
   Sun,
   Moon,
@@ -239,7 +238,7 @@ export const Header: React.FC<HeaderProps> = ({
                     </div>
                   </a>
 
-                  {/* 4. Country Guides (40+) */}
+                  {/* 4. Country Guides (47) */}
                   <a
                     href="/country-guides"
                     onClick={(e) => {
@@ -250,7 +249,7 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <Globe className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-bold text-neutral-900 dark:text-neutral-100">{t('nav.countryGuides', 'Country Guides (40+)')}</div>
+                      <div className="font-bold text-neutral-900 dark:text-neutral-100">{t('nav.countryGuides', '47 Country Guides')}</div>
                       <div className="text-[11px] text-neutral-500">Explore country-specific resume rules, photo requirements, paper sizes, and hiring standards.</div>
                     </div>
                   </a>
@@ -315,7 +314,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <Clock className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-neutral-900 dark:text-neutral-100">Reverse Chronological Format</div>
-                      <div className="text-[11px] text-neutral-500">The gold standard resume layout preferred by 95% of ATS and recruiters.</div>
+                      <div className="text-[11px] text-neutral-500">A common resume layout for private-sector applications, with reverse-ordered work history.</div>
                     </div>
                   </a>
 
@@ -805,7 +804,7 @@ export const Header: React.FC<HeaderProps> = ({
                   >
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
-                      <div className="font-bold text-neutral-900 dark:text-neutral-100">{t('nav.verifiedJobs', 'Verified Jobs Portal')}</div>
+                      <div className="font-bold text-neutral-900 dark:text-neutral-100">{t('nav.verifiedJobs', 'Jobs & Verification')}</div>
                       <div className="text-[11px] text-neutral-500">Authenticated global vacancies</div>
                     </div>
                   </a>
@@ -899,13 +898,8 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
         </nav>
 
-        {/* Zone 3: Language Selector (Desktop only) + Dark Mode + User Account / Sign In / Sign Up */}
+        {/* Zone 3: Dark Mode + User Account / Sign In / Sign Up */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Desktop Language Selector only: hidden on mobile (< md) */}
-          <div className="hidden md:block">
-            <LanguageSelector variant="header" />
-          </div>
-
           <button
             type="button"
             onClick={onToggleDarkMode}
@@ -1140,7 +1134,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800"
             >
               <Globe className="w-4 h-4 text-emerald-600" />
-              <span>{t('nav.countryGuides', 'Country Guides (40+)')}</span>
+              <span>{t('nav.countryGuides', '47 Country Guides')}</span>
             </a>
           </div>
 
@@ -1389,7 +1383,7 @@ export const Header: React.FC<HeaderProps> = ({
               className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl hover:bg-neutral-100 dark:hover:bg-neutral-800"
             >
               <ShieldCheck className="w-4 h-4 text-emerald-600" />
-              <span>{t('nav.verifiedJobs', 'Verified Jobs Portal')}</span>
+              <span>{t('nav.verifiedJobs', 'Jobs & Verification')}</span>
             </a>
             <a
               href="/job-tracker"
@@ -1436,23 +1430,17 @@ export const Header: React.FC<HeaderProps> = ({
             ))}
           </div>
 
-          {/* Mobile Language Selector & Theme */}
-          <div className="border-t border-neutral-100 dark:border-neutral-800 pt-3 flex items-center justify-between px-2">
-            <span className="text-xs font-semibold text-neutral-600 dark:text-neutral-400">
-              {t('common.language', 'Language')}
-            </span>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                onClick={onToggleDarkMode}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-                title="Toggle Light / Dark Mode"
-                aria-label="Toggle theme"
-              >
-                {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-              <LanguageSelector variant="header" />
-            </div>
+          {/* Mobile Theme Toggle */}
+          <div className="border-t border-neutral-100 dark:border-neutral-800 pt-3 flex items-center justify-end px-2">
+            <button
+              type="button"
+              onClick={onToggleDarkMode}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center p-2.5 text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              title="Toggle Light / Dark Mode"
+              aria-label="Toggle theme"
+            >
+              {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
           </div>
 
           {/* Mobile Auth Actions */}

@@ -813,7 +813,7 @@ export const ResignationLetterGenerator: React.FC<ResignationLetterGeneratorProp
                       Ready to Generate Your Resignation Letter
                     </h4>
                     <p className="text-xs text-neutral-500 max-w-sm mx-auto leading-relaxed">
-                      Fill in your company details and last working day, or pick a sample preset to generate a dignified, legally sound departure letter.
+                      Fill in your company details and last working day, or pick a sample preset to generate a clear, professional departure letter.
                     </p>
                   </div>
                 )}

@@ -36,13 +36,13 @@ export const JobExamplesPage: React.FC<JobExamplesPageProps> = ({ onSelectCatego
       {/* Page Header */}
       <div className="space-y-3">
         <span className="text-xs uppercase font-bold tracking-widest text-blue-600 block">
-          18+ Industry Repertoires & Quantified Bullets
+          {JOB_CATEGORIES.length} Industry Categories & Practical Bullets
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
           Job-Specific Resume Examples & Keyword Repositories
         </h1>
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-          Explore battle-tested achievement bullets, verified hard skills, and high-frequency ATS keywords across 18 major employment industries. Use these frameworks to craft high-impact resumes with genuine metric achievements.
+          Explore practical achievement bullets, relevant skills, and common ATS keywords across {JOB_CATEGORIES.length} employment industries. Use these frameworks to write resumes with genuine metric achievements.
         </p>
       </div>
 

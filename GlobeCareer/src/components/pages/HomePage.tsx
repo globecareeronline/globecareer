@@ -62,11 +62,11 @@ export const HomePage: React.FC<HomePageProps> = ({
     },
     {
       q: "How does GlobeCareer verify international job listings?",
-      a: "Every job listing in our portal is manually audited from official employer career portals, authorized ATS links (Greenhouse, Lever, Workday), or verified government registries. We confirm the vacancy is actively accepting candidates, record actual closing deadlines when published (or state 'No closing date published'), and show the exact verification timestamp. Expired jobs are immediately tagged and removed from active priority."
+      a: "We publish a vacancy only after opening the employer's own page for that exact role and confirming it is still open. We record the verification date and withdraw any listing we cannot confirm. On 29 November 2026, all 16 previously published listings were re-checked and none could be confirmed, so no listings are shown right now. The jobs page links official public employment portals instead."
     },
     {
       q: "Is GlobeCareer completely free to use?",
-      a: "Yes. GlobeCareer is 100% free at launch. All 9 Career Tools (Resume Builder, Cover Letter Builder, Recommendation Letter Builder, Job Application Email Generator, Professional Bio Generator, Resume Summary & Objective Generator, Resignation Letter Generator, Interview Preparation, and ATS Resume Checker) are available without paywalls, subscriptions, quotas, or credit cards."
+      a: "Yes. Every tool is free to use without a paywall, subscription or credit card. That includes the Resume Builder, Cover Letter Builder, Recommendation Letter Builder, Job Application Email Generator, Professional Bio Generator, Resume Summary & Objective Generator, Resignation Letter Generator, Interview Preparation, ATS Resume Checker, and the bullet, phrase and word-count helpers."
     },
     {
       q: "Are PDF and DOCX downloads really 100% free with no watermark?",
@@ -101,7 +101,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           {/* Official Subtitle */}
           <p className="text-base sm:text-lg text-neutral-600 dark:text-neutral-400 max-w-2xl mx-auto leading-relaxed">
-            {t('home.heroSubtitle', 'Create country-tailored resumes and cover letters, generate professional outreach emails, prepare for international interviews, and discover verified opportunities — 100% free.')}
+            {t('home.heroSubtitle', 'Create country-tailored resumes and cover letters, generate professional outreach emails, prepare for international interviews, and use checked job-search guidance — 100% free.')}
           </p>
 
           {/* Dual Primary Call-to-Action Buttons */}
@@ -122,7 +122,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="w-full sm:w-auto px-8 py-3.5 bg-white dark:bg-neutral-900 border border-neutral-300 dark:border-neutral-700 text-neutral-900 dark:text-neutral-100 font-bold text-xs uppercase tracking-wider rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors shadow-2xs flex items-center justify-center gap-2 cursor-pointer"
             >
               <Briefcase className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-              <span>{t('nav.verifiedJobs', 'Explore Verified Jobs')}</span>
+              <span>{t('nav.verifiedJobs', 'Jobs & Verification')}</span>
             </button>
           </div>
 
@@ -332,7 +332,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="p-6 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                  Category A · 100% ATS Parsing
+                  Category A · ATS-Friendly Parsing
                 </span>
                 <span className="text-xs font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">
                   No Photo
@@ -449,13 +449,13 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="space-y-3 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-900/60 border border-blue-700 rounded-full text-xs font-bold text-blue-300 uppercase tracking-wider">
                 <Briefcase className="w-3.5 h-3.5" />
-                <span>Verified Opportunities Only</span>
+                <span>Checked Before Publishing</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Verified International Jobs Portal
+                Job Search and Verification Policy
               </h2>
               <p className="text-sm text-neutral-300 leading-relaxed">
-                Connect your country-tailored CV to legitimate vacancies. We research and import real opportunities from official employer career pages, verified ATS portals, and authorized platforms across 47 countries.
+                We publish a vacancy only after opening the employer&rsquo;s own page for that exact role and confirming it is still open. If we cannot confirm a listing, we withdraw it instead of leaving a dead link. When no vacancy passes the check, the jobs page links official public employment portals instead.
               </p>
             </div>
 
@@ -464,7 +464,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               onClick={() => onNavigate('jobs')}
               className="px-8 py-3.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors shadow-md inline-flex items-center justify-center gap-2 shrink-0 cursor-pointer"
             >
-              <span>Explore Verified Jobs</span>
+              <span>Read the policy &amp; find official portals</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
@@ -473,30 +473,30 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="space-y-2">
               <div className="text-blue-400 font-bold text-sm flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
-                Zero Fabricated Postings
+                No Invented Vacancies
               </div>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Every listing is verified directly from official career pages (e.g. Stripe, Monzo, Canva, ASML) or employer ATS boards. Never synthetic vacancies.
+                No listing is created to fill the page. All 16 previously published listings were re-checked on 29 November 2026 and none could be confirmed, so they were withdrawn.
               </p>
             </div>
 
             <div className="space-y-2">
               <div className="text-blue-400 font-bold text-sm flex items-center gap-2">
                 <Clock className="w-4 h-4" />
-                Actual Deadlines & Verification Timestamps
+                Closure Dates &amp; Re-checks
               </div>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                We record actual published closing dates or state "No closing date published". Expired vacancies are automatically labelled and filtered.
+                Where an employer publishes a closing date, the listing expires on that date. Otherwise it is re-checked before it is shown again.
               </p>
             </div>
 
             <div className="space-y-2">
               <div className="text-blue-400 font-bold text-sm flex items-center gap-2">
                 <Send className="w-4 h-4" />
-                Direct Official Application Gateways
+                Official Application Pages
               </div>
               <p className="text-xs text-neutral-300 leading-relaxed">
-                Subscribers receive direct links to official employer ATS application pages and verified employer contact emails where legitimately published.
+                When a vacancy is published, the listing links to the employer&rsquo;s own vacancy or ATS page. Until then, search the official portals listed on the jobs page.
               </p>
             </div>
           </div>
@@ -628,7 +628,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <ul className="space-y-2 pt-3 border-t border-neutral-100 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
-                  <span>47 Country legal guidelines built in</span>
+                  <span>47 country formatting conventions built in</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0" />
@@ -698,7 +698,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">Formal Endorsement</span>
                 <h3 className="text-xl font-bold">Recommendation Letter Builder</h3>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  Draft authoritative reference letters for employment, graduate admissions, scholarships, and international visa applications with structured tone controls.
+                  Draft clear reference letters for employment, graduate admissions, scholarships, and international visa applications with structured tone controls.
                 </p>
               </div>
               <ul className="space-y-2 pt-3 border-t border-neutral-100 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
@@ -926,7 +926,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">Career Transition</span>
                 <h3 className="text-xl font-bold">Resignation Letter Generator</h3>
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  Produce legally sound, respectful formal resignation notices for standard 2 weeks, short notice, immediate departure, career change, or relocation.
+                  Produce clear, respectful formal resignation notices for standard 2 weeks, short notice, immediate departure, career change, or relocation.
                 </p>
               </div>
               <ul className="space-y-2 pt-3 border-t border-neutral-100 dark:border-neutral-800 text-xs text-neutral-600 dark:text-neutral-400">
@@ -1042,7 +1042,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             Authoritative Guides, Global Formats &amp; Standards
           </h2>
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
-            Master the regional rules, ATS parsing architectures, and proven resume formulas used by top international applicants.
+            Learn regional conventions, ATS parsing basics and resume structures that recruiters expect.
           </p>
         </div>
 
@@ -1067,7 +1067,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Reverse Chronological Resume Format
               </h3>
               <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                The gold standard resume structure preferred by 95% of recruiters, featuring section breakdowns and copyable templates.
+                A common reverse-chronological structure for private-sector applications, with section breakdowns and copyable templates.
               </p>
             </div>
             <span className="text-xs font-bold text-blue-700 dark:text-blue-400 flex items-center gap-1 pt-2 group-hover:translate-x-0.5 transition-transform">
@@ -1291,7 +1291,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 ATS Resume Maker Workspace
               </h3>
               <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Single-column verified layouts guaranteed to parse cleanly into Workday, Taleo, Greenhouse, and Lever.
+                Single-column layouts designed to parse cleanly into Workday, Taleo, Greenhouse, and Lever.
               </p>
             </div>
             <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400 flex items-center gap-1 pt-2 group-hover:translate-x-0.5 transition-transform">
@@ -1475,7 +1475,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="w-full sm:w-auto px-8 py-3.5 bg-neutral-800 hover:bg-neutral-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-colors inline-flex items-center justify-center gap-2 cursor-pointer border border-neutral-700"
             >
               <Briefcase className="w-4 h-4 text-blue-400" />
-              <span>Explore Verified Jobs</span>
+              <span>Jobs &amp; Verification</span>
             </button>
           </div>
         </div>

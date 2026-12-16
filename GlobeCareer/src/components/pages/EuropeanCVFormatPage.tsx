@@ -47,13 +47,13 @@ export const EuropeanCVFormatPage: React.FC<EuropeanCVFormatPageProps> = ({
         <div className="max-w-5xl mx-auto text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/20 border border-blue-400/30 text-blue-200 text-xs font-semibold uppercase tracking-wider mb-6">
             <Globe className="w-4 h-4 text-blue-400" />
-            European Union Hiring Standard
+            European CV Conventions
           </div>
           <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
             European CV Format & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-300">Modern EU Templates</span>
           </h1>
           <p className="text-lg sm:text-xl text-neutral-300 max-w-3xl mx-auto mb-8 font-light leading-relaxed">
-            Create a standardized, ATS-compliant Curriculum Vitae tailored to European recruiters. Includes verified ISO A4 standards, CEFR language grids, country-by-country photo regulations, and instant vector PDF export.
+            Create a clear, ATS-friendly European CV tailored to recruiters in EU markets. Includes standard A4 setup, CEFR language levels, country-by-country photo conventions, and vector PDF export.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

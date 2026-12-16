@@ -8,6 +8,7 @@ import { getCountryById, COUNTRIES } from '../data/countries';
 import { getRoleExample } from '../data/roleExamples';
 import { buildCountryDescription } from './countryDescription';
 import { ARTICLES, getArticle, getArticlePath } from '../data/articles';
+import { FAQS } from '../data/faq';
 
 export interface PageSEOMetadata {
   title: string;
@@ -68,6 +69,15 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
           url: BASE_DOMAIN,
           logo: `${BASE_DOMAIN}/globecareer-logo.png`,
           sameAs: []
+        },
+        {
+          '@type': 'WebSite',
+          '@id': `${BASE_DOMAIN}/#website`,
+          name: 'GlobeCareer',
+          url: BASE_DOMAIN,
+          inLanguage: 'en',
+          description: 'Independent career-guidance website with CV and job-search guides for 47 countries and free browser-based document tools.',
+          publisher: { '@id': `${BASE_DOMAIN}/#organization` }
         }
       ]
     }
@@ -579,7 +589,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
   'letter-templates': () => ({
     title: 'Cover Letter, Reference & Email Templates | GlobeCareer',
-    description: 'Explore verified cover letter formats, recommendation letter templates, and job application email templates for international career advancement.',
+            description: 'Explore practical cover letter formats, recommendation letter templates, and job application email templates for international career advancement.',
     canonicalPath: '/letter-templates',
     ogType: 'website',
     keywords: [
@@ -948,32 +958,11 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What paper size should I use: A4 or US Letter?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'If applying to companies in the US, Canada, or the Philippines, format your document as US Letter (8.5 × 11 in). For virtually all other countries worldwide (UK, EU, Australia, Singapore, India, Middle East), International A4 (210 × 297 mm) is standard.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can any tool guarantee a 100% ATS score?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. No automated algorithm can guarantee an interview. GlobeCareer ensures your document parses cleanly without formatting glitches by using single-column flow, standard headers, and UTF-8 vector text.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does GlobeCareer store or sell my private resume data?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Never. GlobeCareer is built with privacy-by-design architecture. Your resume data, photos, and files reside in your local browser storage unless you voluntarily choose to sync with your private cloud account.'
-          }
-        }
-      ]
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
     }
   }),
 
@@ -1087,7 +1076,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
   'resume-skills': () => ({
     title: 'Top Skills for a Resume: Hard & Soft | GlobeCareer',
-    description: 'Discover verified hard skills, soft skills, and technical proficiencies for resumes by industry. Includes ATS formatting rules and instant builder insertion.',
+            description: 'Explore hard skills, soft skills, and technical proficiencies for resumes by industry. Includes ATS formatting rules and instant builder insertion.',
     canonicalPath: '/resume-skills',
     ogType: 'article',
     keywords: [
@@ -1219,7 +1208,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               name: 'How many words should a resume be?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'A 1-page resume should ideally contain between 350 and 500 words. A 2-page resume for senior professionals should contain between 600 and 950 words.'
+                text: 'A one-page resume commonly runs about 350–500 words and a two-page resume about 600–950 words, but layout, font size, and local norms vary. Follow the length expected in the target market and vacancy.'
               }
             },
             {
@@ -1227,7 +1216,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               name: 'Does ATS have a maximum resume word count?',
               acceptedAnswer: {
                 '@type': 'Answer',
-                text: 'While ATS systems do not enforce a hard word count limit, resumes over 1,000 words dilute keyword density and risk parsing errors, reducing your overall match score.'
+                text: 'ATS systems do not enforce one universal word-count limit. Focus on relevant, readable content for the target market instead of padding to a specific total.'
               }
             }
           ]

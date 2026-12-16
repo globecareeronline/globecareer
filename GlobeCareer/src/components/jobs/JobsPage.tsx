@@ -379,13 +379,15 @@ export const JobsPage: React.FC<JobsPageProps> = ({
                 the official portals further down this page are the reliable route.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={resetFilters}
-              className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold"
-            >
-              Reset All Filters
-            </button>
+            {VERIFIED_JOBS.length > 0 && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold"
+              >
+                Reset All Filters
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -562,11 +564,16 @@ export const JobsPage: React.FC<JobsPageProps> = ({
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               {[
                 { label: 'USAJOBS — United States federal', href: 'https://www.usajobs.gov/' },
-                { label: 'Find a job — UK (DWP)', href: 'https://findajob.dwp.gov.uk/' },
+                { label: 'Find a job — UK (DWP)', href: 'https://www.gov.uk/find-a-job' },
                 { label: 'Job Bank — Canada', href: 'https://www.jobbank.gc.ca/' },
                 { label: 'APS Jobs — Australia', href: 'https://www.apsjobs.gov.au/' },
                 { label: 'Bundesagentur für Arbeit — Germany', href: 'https://www.arbeitsagentur.de/jobsuche/' },
                 { label: 'France Travail — France', href: 'https://candidat.francetravail.fr/offres/recherche' },
+                { label: 'Werk.nl — Netherlands (UWV)', href: 'https://www.werk.nl/nl/werk-zoeken' },
+                { label: 'Hello Work — Japan (MHLW)', href: 'https://www.mhlw.go.jp/hellowork' },
+                { label: 'Emprega Brasil / SINE — Brazil', href: 'https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine' },
+                { label: 'BOESL — Bangladesh (overseas employment)', href: 'https://brms.boesl.gov.bd/' },
+                { label: 'U.AE job search — United Arab Emirates', href: 'https://u.ae/en/information-and-services/jobs/Find-a-job/searching-for-a-job' },
               ].map((portal) => (
                 <li key={portal.href}>
                   <a

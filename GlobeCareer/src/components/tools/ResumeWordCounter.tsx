@@ -774,7 +774,7 @@ export const ResumeWordCounter: React.FC<ResumeWordCounterProps> = ({
                   <span>Chronological Format</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
-                <p className="text-[11px] text-neutral-500">The 1-page standard preferred by 95% of recruiters.</p>
+                <p className="text-[11px] text-neutral-500">A common target for early-career and private-sector resumes; some countries and senior roles allow two pages.</p>
               </a>
 
               <a
