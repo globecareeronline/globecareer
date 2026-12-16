@@ -1038,7 +1038,7 @@ export const ROLE_EXAMPLES: RoleExample[] = [
     h1: 'Executive Assistant Resume Example & Writing Guide',
     metaTitle: 'Executive Assistant Resume Example (ATS) | GlobeCareer',
     metaDescription:
-      'Executive assistant resume example with scheduling, communication, confidentiality and operational responsibilities, plus ATS keywords for executive support roles.',
+      'Executive assistant resume example with scheduling, communication, confidentiality and operational responsibilities, plus ATS terms for executive support roles.',
     alsoCalled: ['EA', 'Executive Secretary', 'Senior Administrative Assistant', 'C-Suite Assistant'],
     intro: [
       'An executive assistant resume is screened for trust and discretion before anything else. The hiring manager — often the executive themselves — needs to see that you can manage a calendar, protect confidential information and keep an executive productive without being asked twice. Those three capabilities are harder to evidence than technical skills, which is why most EA resumes fail: they list administrative tasks instead of executive support outcomes.',
