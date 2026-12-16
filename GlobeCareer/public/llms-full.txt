@@ -8,7 +8,7 @@ Last reviewed: 2026-12-16
 
 - **47 country guides** covering local CV/resume terms, common length conventions, photo expectations, personal-data norms, paper size, and ATS notes. URL: https://globecareer.online/country-guides
 - **Sourced factual articles** explaining European CV formats, Europass, EQF levels, the Diploma Supplement, CV photo conventions, and selected application routes. Each article lists its public sources.
-- **Free browser-based tools** for resumes, cover letters, recommendation letters, resignation letters, job-application emails, ATS checks, interview preparation, bios, summaries, word counts, bullets, and application tracking. Drafts stay in the browser unless a visitor chooses to sign in for cross-device tracker sync.
+- **Free browser-based tools** for resumes, cover letters, recommendation letters, resignation letters, job-application emails, ATS checks, interview preparation, bios, summaries, word counts, bullets, and application tracking. Drafts stay in the browser unless a signed-in visitor chooses to save a resume to Cloud Resumes, which uploads that saved resume to Firebase; sign-in also syncs the optional job tracker and account profile data.
 - **Jobs and verification policy page** at https://globecareer.online/jobs. No live vacancies are currently published. All 16 previously listed vacancies were rechecked on 2026-11-29 and withdrawn because none could be confirmed on the employer's own page for that exact role from outside. The page explains the verification policy and links official public employment portals instead of showing unverified listings.
 
 ## 2. Important limits
@@ -84,7 +84,7 @@ These are government or public employment services, not GlobeCareer partners or 
 ## 7. Services and standards
 
 - **Free access:** no subscription, credit card, or watermark is required for the core tools.
-- **Privacy:** drafts stay in browser local storage unless a visitor chooses to sign in for the job tracker; account sign-in is optional.
+- **Privacy:** drafts stay in browser local storage unless a signed-in visitor chooses to save a resume to Cloud Resumes. Account sign-in is optional and syncs account profile details, subscription or usage status, and job-tracker entries in Firebase; generated letters, bios and emails are not uploaded.
 - **Language:** the interface language selector is in the footer and offers 22 language options; core guidance content is written in English. Do not assume all guidance is translated into every interface language.
 - **Exports:** selectable-text vector PDF and native DOCX files are generated in the browser for supported builders.
 - **Canonical domain:** https://globecareer.online

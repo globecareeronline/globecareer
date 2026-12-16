@@ -80,9 +80,35 @@ test('key pages do not contain unsupported or outdated claims', () => {
     assert.doesNotMatch(readSource(file), banned, `${file} still contains an outdated claim`);
   }
 
-  const faq = readSource('src/components/pages/FAQPage.tsx');
+  const faq = readSource('src/data/faq.ts');
   assert.match(faq, /href:\s*'\/jobs'/, 'FAQ must link to the jobs page');
   assert.match(faq, /Jobs & Verification/, 'FAQ must explain job verification');
+});
+
+test('FAQ structured data is built from the visible FAQ data', () => {
+  const seo = readSource('src/utils/seo.ts');
+  assert.match(seo, /import \{ FAQS \} from '\.\.\/data\/faq'/);
+  assert.match(seo, /mainEntity: FAQS\.map/, 'FAQPage schema must use the visible FAQ list');
+  assert.doesNotMatch(seo, /What paper size should I use: A4 or US Letter\?/,
+    'stale FAQ schema questions must not return');
+
+  const faq = readSource('src/data/faq.ts');
+  assert.match(faq, /Cloud Resumes/, 'FAQ privacy answer must disclose optional Cloud Resumes sync');
+  assert.match(faq, /full resume content you save is uploaded/, 'FAQ must describe what Cloud Resumes uploads');
+  assert.doesNotMatch(faq, /resume drafts and generated letters are not uploaded/,
+    'FAQ must not claim that no resume data is uploaded');
+});
+
+test('privacy policy and AI visibility files disclose optional Cloud Resumes sync', () => {
+  const privacy = readSource('src/components/pages/StaticPages.tsx');
+  assert.match(privacy, /save a resume to Cloud Resumes/, 'privacy policy must disclose Cloud Resumes');
+  assert.match(privacy, /full resume content you save is stored in Firebase/,
+    'privacy policy must describe the stored Cloud Resumes content');
+
+  const llms = readSource('public/llms.txt');
+  const llmsFull = readSource('public/llms-full.txt');
+  assert.match(llms, /Cloud Resumes/, 'llms.txt must disclose optional Cloud Resumes sync');
+  assert.match(llmsFull, /Cloud Resumes/, 'llms-full.txt must disclose optional Cloud Resumes sync');
 });
 
 test('the jobs page lists the additional official public portals', () => {

@@ -83,7 +83,7 @@
 ## Platform standards
 
 - **Free access:** no subscription, credit card, or watermark is required for the core tools.
-- **Privacy:** drafts stay in browser local storage unless a visitor chooses to sign in for the job tracker.
+- **Privacy:** drafts stay in browser local storage unless a signed-in visitor chooses to save one to Cloud Resumes. Optional account sign-in also syncs account profile details, subscription or usage status, and job-tracker entries to Firebase.
 - **Canonical domain:** https://globecareer.online
 - **Sitemap:** https://globecareer.online/sitemap.xml
 - **Last reviewed:** 2026-12-16

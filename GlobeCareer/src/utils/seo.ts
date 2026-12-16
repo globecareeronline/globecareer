@@ -8,6 +8,7 @@ import { getCountryById, COUNTRIES } from '../data/countries';
 import { getRoleExample } from '../data/roleExamples';
 import { buildCountryDescription } from './countryDescription';
 import { ARTICLES, getArticle, getArticlePath } from '../data/articles';
+import { FAQS } from '../data/faq';
 
 export interface PageSEOMetadata {
   title: string;
@@ -957,32 +958,11 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
     structuredData: {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What paper size should I use: A4 or US Letter?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'If applying to companies in the US, Canada, or the Philippines, format your document as US Letter (8.5 × 11 in). For virtually all other countries worldwide (UK, EU, Australia, Singapore, India, Middle East), International A4 (210 × 297 mm) is standard.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can any tool guarantee a 100% ATS score?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'No. No automated algorithm can guarantee an interview. GlobeCareer ensures your document parses cleanly without formatting glitches by using single-column flow, standard headers, and UTF-8 vector text.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Does GlobeCareer store or sell my private resume data?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Never. GlobeCareer is built with privacy-by-design architecture. Your resume data, photos, and files reside in your local browser storage unless you voluntarily choose to sync with your private cloud account.'
-          }
-        }
-      ]
+      mainEntity: FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a }
+      }))
     }
   }),
 
