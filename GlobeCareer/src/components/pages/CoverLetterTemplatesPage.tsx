@@ -428,7 +428,7 @@ export const LetterAndEmailTemplatesPage: React.FC<LetterAndEmailTemplatesPagePr
           Letter &amp; Email Templates
         </h1>
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-          Explore {totalCount} verified cover letter, recommendation letter, and job application email templates. Each template is calibrated for international hiring standards, complete with instant preview, copy-to-clipboard, and one-click transfer into our free builders.
+          Explore {totalCount} practical cover letter, recommendation letter, and job application email templates. Each template is designed for international hiring conventions, with instant preview, copy-to-clipboard, and one-click transfer into our free builders.
         </p>
       </div>
 

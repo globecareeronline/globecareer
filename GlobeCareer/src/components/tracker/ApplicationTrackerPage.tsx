@@ -544,8 +544,8 @@ export const ApplicationTrackerPage: React.FC<ApplicationTrackerPageProps> = ({
               with identical titles can need different documents, different paper sizes and different follow-up
               etiquette. Keep the country on the card, then check the conventions before you send:
               <a href="/country-guides" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300"> country CV guides</a> cover photo rules, length and
-              terminology, and <a href="/jobs" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">verified job listings</a> take you to the employer's
-              own application system rather than an aggregator.
+              terminology. The <a href="/jobs" className="text-blue-600 dark:text-blue-400 font-semibold underline hover:text-blue-700 dark:hover:text-blue-300">jobs and verification page</a> explains why no live
+              vacancies are currently published and links official public employment portals where you can search directly.
             </p>
           </div>
 

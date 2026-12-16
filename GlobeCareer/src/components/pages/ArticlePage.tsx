@@ -249,6 +249,33 @@ export const ArticlePage: React.FC<{ slug: string } & NavigateProps> = ({ slug, 
           </section>
         )}
 
+        {/* Sources: official or institutional references used for factual claims */}
+        {article.sources?.length ? (
+          <section className="mt-12 rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800/40 p-5">
+            <h2 className="text-lg font-bold text-neutral-900 dark:text-white mb-2 flex items-center gap-2">
+              <Info className="w-4 h-4 text-blue-600 dark:text-blue-400" /> Sources and further reading
+            </h2>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-4">
+              These official or institutional pages were used to check the factual claims in this guide. They open in a new tab.
+            </p>
+            <ul className="space-y-2">
+              {article.sources.map((source) => (
+                <li key={source.url} className="text-sm leading-6">
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-blue-700 dark:text-blue-300 underline hover:text-blue-800 dark:hover:text-blue-200"
+                  >
+                    {source.label}
+                  </a>
+                  <span className="text-neutral-600 dark:text-neutral-400"> — {source.institution}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+
         {/* Country guides: rendered only where the article's question is market-specific */}
         {article.relatedCountries?.length ? (
           <section className="mt-12">

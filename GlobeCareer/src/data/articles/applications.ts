@@ -20,7 +20,7 @@ export const APPLICATION_ARTICLES: Article[] = [
     keywords: ['european cover letter', 'cover letter europass', 'motivation letter europe', 'lettre de motivation'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 8,
     keyTakeaways: [
       'Germany, France and Austria commonly expect a letter; the UK, Ireland and the Netherlands often do not.',
@@ -129,6 +129,11 @@ export const APPLICATION_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'europass-cv-format-explained', 'job-in-switzerland'],
+    sources: [
+      { label: 'Anschreiben: Aufbau und Tipps', institution: 'Bundesagentur für Arbeit', url: 'https://www.arbeitsagentur.de/bildung/bewerbung/anschreiben' },
+      { label: 'Living and working conditions: France', institution: 'EURES', url: 'https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-france_fr' },
+      { label: 'Create your Europass CV', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/create-europass-cv' },
+    ],
     cta: {
       heading: 'Draft the letter next to the CV',
       body: 'GlobeCareer\'s cover letter builder generates a structured one-page letter that pulls the role, company and your key evidence from the same profile, so the two documents always agree.',
@@ -148,7 +153,7 @@ export const APPLICATION_ARTICLES: Article[] = [
     keywords: ['job in switzerland', 'swiss work permit', 'switzerland cv format', 'working in switzerland'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 9,
     keyTakeaways: [
       'EU/EFTA citizens have free access to the labour market; non-EU nationals face quotas and a labour-market test.',
@@ -255,6 +260,11 @@ export const APPLICATION_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'cv-photo-europe', 'eu-work-visa-us-citizens'],
+    sources: [
+      { label: 'Working in Switzerland', institution: 'State Secretariat for Migration (SEM), Switzerland', url: 'https://www.sem.admin.ch/en/working-in-ch' },
+      { label: 'Non-EU/EFTA nationals', institution: 'State Secretariat for Migration (SEM), Switzerland', url: 'https://www.sem.admin.ch/en/non-eu-efta-nationals' },
+      { label: 'Create your Europass CV', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/create-europass-cv' },
+    ],
     cta: {
       heading: 'Build a Swiss-format CV',
       body: 'Select Switzerland in GlobeCareer and the builder applies A4 paper, the Swiss two-page convention and the photo default, then exports a clean PDF with a languages block that reads correctly to a Swiss recruiter.',
@@ -274,7 +284,7 @@ export const APPLICATION_ARTICLES: Article[] = [
     keywords: ['working in europe as an american', 'eu blue card', 'europe jobs for americans', 'us citizen work permit europe'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 9,
     keyTakeaways: [
       'Each EU country issues its own work permit; there is no single EU work visa.',
@@ -374,6 +384,11 @@ export const APPLICATION_ARTICLES: Article[] = [
       },
     ],
     related: ['eu-cv-format-vs-us-resume', 'eqf-levels-explained', 'job-in-switzerland'],
+    sources: [
+      { label: 'EU Blue Card', institution: 'European Commission, Migration and Home Affairs', url: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/eu-blue-card_en' },
+      { label: 'EU Immigration Portal', institution: 'European Commission, Migration and Home Affairs', url: 'https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en' },
+      { label: 'Create your Europass CV', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/create-europass-cv' },
+    ],
     cta: {
       heading: 'Produce the European version of your resume',
       body: 'GlobeCareer converts a US-style profile into an A4, two-page European CV with CEFR language levels, a permit-status line and the right photo default for your target country.',

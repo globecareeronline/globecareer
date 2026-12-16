@@ -168,7 +168,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onNavigate('jobs');
                 }}
                 className="text-neutral-600 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >{t('nav.verifiedJobs', 'Verified Jobs Portal')}</a>
+              >{t('nav.verifiedJobs', 'Jobs & Verification')}</a>
               <a
                 href="/job-tracker"
                 onClick={(e) => {
@@ -184,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onNavigate('guides');
                 }}
                 className="text-neutral-600 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
-              >{t('nav.countryGuides', 'Country Guides (40+)')}</a>
+              >{t('nav.countryGuides', '47 Country Guides')}</a>
               <a
                 href="/recommendation-letter-guide"
                 onClick={(e) => {
@@ -399,7 +399,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         {/* Global Compliance & Trust Strip */}
         <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-600 dark:text-neutral-400">
-          <p>© {new Date().getFullYear()} GlobeCareer. All rights reserved. Free international career platform.</p>
+          <p>© 2026 GlobeCareer.online All rights reserved. Free International Career Platform</p>
           <div className="flex items-center gap-6">
             <span>{t('common.allCountries', '47 Countries Supported')}</span>
             <span>•</span>

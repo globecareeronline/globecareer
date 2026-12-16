@@ -21,7 +21,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     keywords: ['europass cv', 'europass template', 'europass cv structure', 'european cv format'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 9,
     keyTakeaways: [
       'Europass is an EU initiative that publishes a standard CV structure; the format is not mandatory for most jobs.',
@@ -137,6 +137,10 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'eu-cv-format-vs-us-resume', 'cv-photo-europe'],
+    sources: [
+      { label: 'Create your Europass CV', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/create-europass-cv' },
+      { label: 'Europass information pages', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en' },
+    ],
     cta: {
       heading: 'Build the equivalent, without the grid',
       body: 'GlobeCareer gives you a single-column A4 CV with dedicated language (CEFR) and digital-skills blocks, country-aware photo rules and vector PDF export, so the information a European recruiter looks for is always in the expected place.',
@@ -156,7 +160,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     keywords: ['eu cv template', 'cv template european', 'european resume template', 'cv european style', 'european cv format'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 9,
     keyTakeaways: [
       'Two pages is the working norm in most of continental Europe; one page is a US habit.',
@@ -305,6 +309,12 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['europass-cv-format-explained', 'eu-cv-format-vs-us-resume', 'eqf-levels-explained'],
+    sources: [
+      { label: 'Create your Europass CV', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/create-europass-cv' },
+      { label: 'Den perfekten Lebenslauf erstellen', institution: 'Bundesagentur für Arbeit', url: 'https://www.arbeitsagentur.de/bildung/bewerbung/lebenslauf' },
+      { label: 'Curriculum vitae (CV)', institution: 'Service-Public (France)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33336' },
+      { label: 'How to write a CV', institution: 'National Careers Service (UK Government)', url: 'https://nationalcareers.service.gov.uk/careers-advice/cv-sections' },
+    ],
     cta: {
       heading: 'Start from a template that already gets this right',
       body: 'GlobeCareer\'s builder sets A4 by default, keeps a single readable column, gives languages and digital skills their own blocks with CEFR levels, and applies the photo rule for your target country automatically.',
@@ -324,7 +334,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     keywords: ['european union cv format', 'eu resume format', 'eu resume', 'european resume', 'us resume vs european cv'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 8,
     keyTakeaways: [
       'The US resume is a one-page marketing document; the European CV is a two-page record.',
@@ -431,6 +441,11 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'eqf-levels-explained', 'cv-photo-europe'],
+    sources: [
+      { label: 'Create your Europass CV', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/create-europass-cv' },
+      { label: 'How to write a CV', institution: 'National Careers Service (UK Government)', url: 'https://nationalcareers.service.gov.uk/careers-advice/cv-sections' },
+      { label: 'Resume Guide', institution: 'CareerOneStop (US Department of Labor)', url: 'https://www.careeronestop.org/JobSearch/Resumes/ResumeGuide.aspx' },
+    ],
     relatedCountries: [
       { href: '/country/us', label: 'United States resume guide' },
       { href: '/country/uk', label: 'United Kingdom CV guide' },
@@ -455,7 +470,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     keywords: ['cv europeo', 'cv italiano', 'italian cv format', 'curriculum vitae formato europeo'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 8,
     keyTakeaways: [
       'Italian CVs are reverse chronological and commonly include a short data-processing consent line.',
@@ -572,6 +587,10 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'europass-cv-format-explained', 'cv-photo-europe'],
+    sources: [
+      { label: 'Create your Europass CV', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/create-europass-cv' },
+      { label: 'Living and working conditions: Italy', institution: 'EURES', url: 'https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-italy_it' },
+    ],
     relatedCountries: [
       { href: '/country/it', label: 'Italy CV format guide' },
     ],
@@ -594,7 +613,7 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
     keywords: ['photo on cv europe', 'cv photo germany', 'resume photo rules', 'european cv photo'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 7,
     keyTakeaways: [
       'Photos are customary in Germany, Austria, Spain and Switzerland, and uncommon in the UK, Ireland and the Netherlands.',
@@ -694,6 +713,12 @@ export const EUROPEAN_CV_ARTICLES: Article[] = [
       },
     ],
     related: ['european-cv-template', 'italian-cv-format', 'eu-cv-format-vs-us-resume'],
+    sources: [
+      { label: 'Bewerbungsunterlagen: Das gehört rein', institution: 'Bundesagentur für Arbeit', url: 'https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsunterlagen' },
+      { label: 'How to write a CV', institution: 'National Careers Service (UK Government)', url: 'https://nationalcareers.service.gov.uk/careers-advice/cv-sections' },
+      { label: 'How to write a CV', institution: 'Wageningen University & Research (WUR)', url: 'https://support.wur.nl/esc?id=kb_article&sysparm_article=KB0017218' },
+      { label: 'Curriculum vitae (CV)', institution: 'Service-Public (France)', url: 'https://www.service-public.gouv.fr/particuliers/vosdroits/F33336' },
+    ],
     relatedCountries: [
       { href: '/country/de', label: 'Germany: photo customary, Bewerbungsfoto conventions' },
       { href: '/country/uk', label: 'United Kingdom: photo discouraged under equality guidance' },

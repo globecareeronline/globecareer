@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getCountryById, getCountriesByRegion } from '../../data/countries';
+import { getCountryById, getRelatedCountries } from '../../data/countries';
 import { getCountryInsight } from '../../data/countryInsights';
 import { COUNTRY_READING } from '../../data/countryReading';
 import { getCountryDeepDive } from '../../data/countryDeepDive';
@@ -8,7 +8,7 @@ import { generateSampleResume, SamplePersonaType } from '../../data/sampleResume
 import { exportResumeToDocx } from '../../utils/docxExport';
 import { 
   ArrowLeft, ArrowRight, ShieldCheck, AlertTriangle, 
-  BookOpen, CheckCircle, FileText, Download, Printer, ExternalLink,
+  BookOpen, Briefcase, CheckCircle, FileText, Download, Printer, ExternalLink,
   Sparkles, Zap, Globe, Target, Layers, Compass
 } from 'lucide-react';
 
@@ -67,10 +67,17 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
   const [samplePersona, setSamplePersona] = useState<SamplePersonaType>('experienced');
   const sampleResume = generateSampleResume(country.id, samplePersona);
 
-  // Determine neighboring countries in the same region for semantic topical linking
-  const regionalNeighbors = getCountriesByRegion(country.region)
-    .filter(c => c.id !== country.id)
-    .slice(0, 4);
+  // Related market guides: regional ring rotation plus a deep-dive fallback for small regions.
+  const regionalNeighbors = getRelatedCountries(country.id);
+  const sameRegionNeighbors = regionalNeighbors.filter(c => c.region === country.region).length;
+  const neighborHeading = sameRegionNeighbors === regionalNeighbors.length
+    ? `Explore Neighboring ${country.region} Job Markets`
+    : sameRegionNeighbors > 0
+      ? `Explore ${country.region} and Related Job Markets`
+      : 'Explore Other Job Markets with Detailed Guides';
+  const neighborDescription = sameRegionNeighbors === regionalNeighbors.length
+    ? `Compare ${country.name} requirements with adjacent countries in ${country.region}.`
+    : `Compare ${country.name} requirements with other markets where we publish detailed, sourced guides.`;
 
   const handleDownloadSampleDocx = () => {
     exportResumeToDocx(sampleResume, `${country.name}_Sample_${sampleResume.design.templateId}`);
@@ -122,7 +129,7 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
             <span className="text-4xl">{country.flag}</span>
             <div>
               <span className="text-xs uppercase font-bold tracking-widest text-blue-600 block">
-                Official Hiring Guide
+                Independent Hiring Guide
               </span>
               <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
                 {country.name} CV & Resume Guide
@@ -173,7 +180,7 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
           as <strong>{country.addressConvention}</strong>.
         </p>
         <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          Conventions, the exceptions that matter and the public sources behind each point are below. To compare
+          Conventions, the exceptions that matter and the sources used to prepare this guide are below. To compare
           markets, see the{' '}
           <a href="/country-guides" className="font-semibold text-blue-700 dark:text-blue-300 underline">
             full directory of country CV guides
@@ -297,7 +304,7 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
             <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-4">
               <h3 className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                Verified Detail for {country.name}
+                Sourced Market Detail for {country.name}
               </h3>
               <p className="text-xs text-neutral-700 dark:text-neutral-300 leading-relaxed">
                 {deepDive.intro}
@@ -487,6 +494,23 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
               </a>
 
               <a
+                href="/jobs"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate?.('jobs');
+                }}
+                className="p-3 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-xl hover:border-blue-500 transition-colors flex items-start gap-2 group"
+              >
+                <Briefcase className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <div>
+                  <div className="font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-rose-700 transition-colors">
+                    Job Search &amp; Verification Policy
+                  </div>
+                  <div className="text-[11px] text-neutral-500">Official public portals and how vacancies are checked.</div>
+                </div>
+              </a>
+
+              <a
                 href="/resume-bullet-generator"
                 onClick={(e) => {
                   e.preventDefault();
@@ -550,8 +574,13 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
           {/* Authoritative Sources & Regulatory Bodies */}
           <div className="p-6 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-3">
             <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
-              Verified Legal & Public Sources
+              Sources and Further Reading
             </h3>
+            <p className="text-[11px] text-neutral-500 leading-relaxed">
+              GlobeCareer is independent and is not a government agency. These are the public bodies, careers
+              services and guidance we used to prepare this page. Links open in a new tab where a public URL is
+              available; always check the current rule with the official body before applying.
+            </p>
             <div className="space-y-2">
               {country.sources.map((src, idx) => (
                 <div key={idx} className="text-xs text-neutral-600 dark:text-neutral-400 flex items-start gap-2">
@@ -710,10 +739,10 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
-                Explore Neighboring {country.region} Job Markets
+                {neighborHeading}
               </h2>
               <p className="text-xs text-neutral-500">
-                Compare {country.name} requirements with adjacent countries in {country.region}.
+                {neighborDescription}
               </p>
             </div>
             <button

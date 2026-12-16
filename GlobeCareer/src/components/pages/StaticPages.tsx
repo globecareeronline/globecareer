@@ -25,7 +25,8 @@ export const AboutUsPage: React.FC = () => {
           <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100 block">47 Country Guides</span>
           <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
             Each profile collects local CV terminology, expected length, photo conventions, personal-data rules and
-            ATS notes, with the public bodies and careers services behind each claim listed on the page.
+            ATS notes. Where a public source is available, the page names it and links to it so you can check the
+            guidance yourself.
           </p>
         </div>
         <div className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
@@ -139,8 +140,8 @@ export const AboutUsPage: React.FC = () => {
             keyword needs a landing page.
           </li>
           <li>
-            Country guidance is checked against the public bodies, regulators and university careers services listed in
-            the Sources panel on the page, and the page links them so you can check the claim yourself.
+            Country guidance is checked against public bodies, regulators and university careers services. Where a
+            claim comes from a particular source, the page names it and links to it when a stable public URL exists.
           </li>
           <li>
             Legal requirements, common conventions and our own recommendations are kept apart, because they carry very
@@ -156,9 +157,11 @@ export const AboutUsPage: React.FC = () => {
           </li>
         </ol>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-          The tools on this site (CV builder, cover-letter builder, salary converter, tax calculator) are maintained
-          alongside the guides and follow the same rules: no fabricated data, no invented statistics, and corrections
-          published when a source changes. They are free to use and do not require an account.
+          The tools on this site — the CV and cover-letter builders, recommendation and resignation letter generators,
+          application email writer, ATS checker, interview preparation and writing helpers such as the bullet, summary
+          and word-count tools — are maintained alongside the guides and follow the same rules: no fabricated data, no
+          invented statistics, and corrections published when a source changes. They are free to use and do not
+          require an account.
         </p>
         <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
           When a reader reports that something is out of date, we re-check it against the source, correct the page and

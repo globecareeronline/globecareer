@@ -654,16 +654,16 @@ export const COUNTRY_INSIGHTS: Record<string, CountryInsight> = {
   },
   bd: {
     edge:
-      'The Bangladeshi CV conventionally runs to two pages even for fresh graduates, includes a passport-style photo, and often lists every public examination (SSC, HSC) with results, plus a declaration and signature. English is the default for private-sector, banking and NGO roles, while government recruitment uses its own prescribed biodata format.',
+      'Bangladeshi CVs commonly run to one or two pages (two pages is typical for experienced candidates), often list public examinations such as SSC and HSC with results, and follow the vacancy or government circular on photographs, declarations and signatures. English is the default for private-sector, banking and NGO roles, while government recruitment uses its own prescribed biodata format.',
     mistakes: [
-      'Cutting to one page and dropping projects and internships; two pages is normal here, including for graduates.',
+      'Dropping projects, training or internships to fit one page when the vacancy allows two; keep the relevant evidence.',
       'Omitting SSC and HSC results or CGPA, which banks and traditional employers screen on.',
-      'Using a Western no-photo resume for a bank, government or traditional corporate application where a photo is expected.',
+      'Sending a no-photo CV when the vacancy, bank or government circular explicitly asks for a passport-style photograph.',
     ],
     faq: [
       {
         q: 'Is a photo required on a Bangladeshi CV?',
-        a: 'It is expected at most private-sector, banking and government-facing employers, usually passport-style on a plain background. Fintech, IT and multinational graduate programmes often prefer no photo.',
+        a: 'Only when the vacancy or circular asks. Many banks, government forms and traditional employers request a passport-size photo, while IT firms, multinationals and some graduate programmes prefer no photo. Follow the instructions for that application.',
       },
     ],
   },

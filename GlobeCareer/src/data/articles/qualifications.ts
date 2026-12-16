@@ -22,7 +22,7 @@ export const QUALIFICATION_ARTICLES: Article[] = [
     keywords: ['eqf', 'eqf level meaning', 'level in eqf', 'european qualifications framework', 'eqf level 6'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 9,
     keyTakeaways: [
       'The EQF is an 8-level translation grid, not a qualification in itself.',
@@ -150,6 +150,10 @@ export const QUALIFICATION_ARTICLES: Article[] = [
       },
     ],
     related: ['diploma-supplement-explained', 'european-cv-template', 'eu-cv-format-vs-us-resume'],
+    sources: [
+      { label: 'Description of the eight EQF levels', institution: 'Europass / European Union', url: 'https://europass.europa.eu/en/description-eight-eqf-levels' },
+      { label: 'Diploma Supplement', institution: 'European Commission, European Education Area', url: 'https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/diploma-supplement' },
+    ],
     cta: {
       heading: 'Put your qualification where a recruiter will find it',
       body: 'The GlobeCareer CV builder has education and certification blocks that keep your qualification, its level and its awarding body together, so a reader in another country can verify what you claim at a glance.',
@@ -169,7 +173,7 @@ export const QUALIFICATION_ARTICLES: Article[] = [
     keywords: ['degree supplement', 'diploma supplement meaning', 'what is a diploma supplement', 'diploma supplement vs transcript'],
     intent: 'informational',
     published: '2026-11-20',
-    updated: '2026-11-20',
+    updated: '2026-12-16',
     readingMinutes: 8,
     keyTakeaways: [
       'The Diploma Supplement explains a degree in plain language for readers outside the awarding country.',
@@ -276,6 +280,10 @@ export const QUALIFICATION_ARTICLES: Article[] = [
       },
     ],
     related: ['eqf-levels-explained', 'european-cv-template', 'eu-work-visa-us-citizens'],
+    sources: [
+      { label: 'Diploma Supplement', institution: 'European Commission, European Education Area', url: 'https://education.ec.europa.eu/education-levels/higher-education/inclusive-and-connected-higher-education/diploma-supplement' },
+      { label: 'ENIC-NARIC network', institution: 'European Commission / Council of Europe / UNESCO', url: 'https://www.enic-naric.net/' },
+    ],
     cta: {
       heading: 'Keep your education section clean and verifiable',
       body: 'The GlobeCareer builder gives each qualification its own entry with institution, dates and level, so supporting documents slot in without cluttering the page a recruiter actually reads.',

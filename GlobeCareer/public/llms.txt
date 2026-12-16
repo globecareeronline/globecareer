@@ -1,57 +1,89 @@
-# GlobeCareer — International Career Platform
+# GlobeCareer — International Career Guidance and CV Tools
 
-> [GlobeCareer](https://globecareer.online) is a 100% free international CV and resume builder, career document suite, and global job search platform. It features country-specific CV formatting across 47 jurisdictions, ATS optimization, and zero paywalls or subscriptions.
+> [GlobeCareer](https://globecareer.online) is an independent, free career-guidance website. It publishes country-by-country CV and job-search guides, practical writing tools, and plain-language explanations of common hiring conventions. It is not a government agency, recruitment agency, or official immigration authority. It does not sell jobs or guarantee interviews, visas, or job offers.
 
-## Core Free Capabilities
+## Important limits and how to use this source
 
-- [International Resume Builder](https://globecareer.online/resume-builder): Interactive CV creator with real-time ATS keyword matching, photo and no-photo compliance for 47 countries, and free vector PDF and DOCX export.
-- [ATS Resume Maker](https://globecareer.online/ats-resume-maker): Guided ATS-first resume workflow that starts from a country and industry preset.
-- [Resume & CV Templates](https://globecareer.online/templates): Country-tailored single-column ATS layouts and European photo CV formats, downloadable as Microsoft Word (.docx) or PDF.
-- [Cover Letter Builder](https://globecareer.online/cover-letter-builder): Tailored cover letters with country-specific norms and export.
-- [Cover Letter & Letter Templates](https://globecareer.online/letter-templates): Curated cover letter, recommendation letter, and outreach templates.
-- [ATS Resume Checker](https://globecareer.online/ats-checker): Real-time resume versus job description match score, missing skills analysis, and formatting audits.
-- [Job Application Email Generator](https://globecareer.online/email-generator): Formal application emails, cold outreach messages, and follow-ups.
-- [Recommendation Letter Builder](https://globecareer.online/recommendation-letter): Academic, employment, and graduate reference letters.
-- [Recommendation Letter Guide](https://globecareer.online/recommendation-letter-guide): Step-by-step guidance on requesting and structuring reference letters.
-- [Interview Preparation](https://globecareer.online/interview-prep): STAR method frameworks, mock practice questions, and international hiring etiquette.
-- [Professional Bio Generator](https://globecareer.online/bio-generator): Industry templates with Short, Medium, and Extended outputs.
-- [Bio Templates](https://globecareer.online/bio-templates): First-person and third-person professional bio examples.
-- [Resume Summary & Objective Generator](https://globecareer.online/summary-generator): ATS-tested professional summaries and LinkedIn headlines.
-- [Resume Summary Templates](https://globecareer.online/summary-templates): Copy-ready resume summaries and career objectives by industry.
-- [Resume Objective Generator](https://globecareer.online/resume-objective-generator): Career objective and objective statement examples.
-- [Resignation Letter Generator](https://globecareer.online/resignation-letter): Departure scenarios with global notice rules for US, UK, Germany, and Australia.
-- [Resignation Letter Templates](https://globecareer.online/resignation-letter-templates): Two weeks notice, short notice, and relocation letters.
-- [Resume Word Counter](https://globecareer.online/resume-word-counter): Word count, readability, and one-page versus two-page fit analysis.
-- [Resume Bullet Point Generator](https://globecareer.online/resume-bullet-generator): Action-verb achievement statements tailored for applicant tracking systems.
-- [Resume Phrase Generator](https://globecareer.online/resume-phrase-generator): Professional phrasing for experience and skills sections.
-- [Verified Jobs Portal](https://globecareer.online/jobs): Authenticated international and remote positions with verified employer links and anti-scam safeguards.
-- [Job Application Tracker](https://globecareer.online/job-tracker): Free Kanban pipeline for tracking wishlists, applied roles, interviews, offers, and follow-up deadlines.
-- [Online Resume Map](https://globecareer.online/resume-map): Interactive comparison of global CV standards.
+- **No live vacancies are currently published.** All 16 previously listed vacancies were rechecked on 29 November 2026 and withdrawn when they could not be confirmed on the employer's own page. The jobs page explains the verification policy and links official public employment portals: https://globecareer.online/jobs
+- **Country guides separate three things:** legal requirements, common local employer conventions, and GlobeCareer's editorial recommendations. A local convention is not automatically a legal rule. Follow the vacancy instructions and the official authority for legal or visa decisions.
+- **Sources:** factual articles and country pages name the public bodies, regulators, careers services, or official portals used where a public URL is available. Check the current rule with the official body before applying.
+- **Updated content:** factual articles show an updated date. Pages without a listed source rely on editorial guidance and should not be treated as legal advice.
 
-## Editorial Guides
+## Core guides and reference pages
 
-- [47 Country CV Hiring Guides](https://globecareer.online/country-guides): Specific rules on photos, paper sizes (Letter vs. A4), document length, and data privacy for 47 nations.
-- [Resume Writing Guide](https://globecareer.online/resume-writing-guide): How long a resume should be by country, the XYZ achievement formula, how to list certifications and volunteer work.
-- [ATS Optimization Handbook](https://globecareer.online/ats-guide): How applicant tracking systems parse resumes and which formatting breaks them.
-- [European CV Format](https://globecareer.online/european-cv-format): ISO A4 dimensions, CEFR language levels, and EU photo conventions.
-- [CV vs Resume](https://globecareer.online/cv-vs-resume): Length, terminology, and photo differences between US resumes and UK/EU CVs.
-- [Top Resume Skills](https://globecareer.online/resume-skills): Hard, soft, and technical skills by industry.
-- [Reverse Chronological Resume Format](https://globecareer.online/reverse-chronological-resume-format): The standard work-history layout.
-- [References on a Resume](https://globecareer.online/references-on-resume): Why references stay off the resume and how to format a reference sheet.
-- [Resume Examples by Role](https://globecareer.online/resume-examples): Industry achievement bullets, ATS keyword banks, and guidance for applying abroad.
-- [Customer Service Resume Guide](https://globecareer.online/resume-examples/customer-service): Responsibilities, CRM fluency, escalation handling and screening keywords for support roles.
-- [Software Engineer Resume Guide](https://globecareer.online/resume-examples/software-engineer): Systems, testing and reliability evidence by engineering level.
-- [Registered Nurse Resume Guide](https://globecareer.online/resume-examples/registered-nurse): Licence-first structure, clinical responsibilities and safe ways to quantify caseload.
-- [Teacher Resume Guide](https://globecareer.online/resume-examples/teacher): Curriculum, phase and safeguarding evidence for school applications.
-- [Data Analyst Resume Guide](https://globecareer.online/resume-examples/data-analyst): SQL depth, dashboard ownership and decision-level impact.
-- [Project Manager Resume Guide](https://globecareer.online/resume-examples/project-manager): Scope, budget and recovery stories by seniority.
-- [Marketing Manager Resume Guide](https://globecareer.online/resume-examples/marketing-manager): Channel ownership, budget management and honest attribution.
-- [Sales Representative Resume Guide](https://globecareer.online/resume-examples/sales-representative): Quota attainment, deal shape and CRM evidence.
-- [Frequently Asked Questions](https://globecareer.online/faq): Resume formats, ATS compliance, photo rules, and international employment.
+- [Country CV and hiring guides](https://globecareer.online/country-guides): how to read the guides, regional differences, and links to all 47 country pages.
+- [How to read the country guides](https://globecareer.online/country-guides): distinguishes law, convention, and recommendation.
+- [FAQ](https://globecareer.online/faq): CV photos, paper size (US Letter vs A4), resume vs CV, ATS scores, privacy, and job verification.
+- [About GlobeCareer](https://globecareer.online/about): who publishes the site, how guidance is researched, and what the tools do.
+- [Contact](https://globecareer.online/contact): how to report a correction or ask a question.
+- [Jobs and verification policy](https://globecareer.online/jobs): why no live listings are shown, the checks used, and official public employment portals.
+- [European CV format](https://globecareer.online/european-cv-format): A4 setup, CEFR language levels, and country photo conventions.
+- [CV vs resume](https://globecareer.online/cv-vs-resume): terminology and length differences across markets.
+- [Reverse chronological resume format](https://globecareer.online/reverse-chronological-resume-format): standard work-history structure.
+- [ATS guide](https://globecareer.online/ats-guide): how applicant tracking systems parse documents and what formatting causes problems.
+- [Resume writing guide](https://globecareer.online/resume-writing-guide): length, evidence, skills, and application basics.
+- [Resume map](https://globecareer.online/resume-map): comparison of CV conventions across markets.
 
-## Platform Standards
+## Sourced factual articles
 
-- **100% Free:** No credit cards, no subscriptions, no watermarks, no gated downloads.
-- **Privacy First:** Client-side local storage draft persistence.
-- **Canonical Domain:** [GlobeCareer Official Site](https://globecareer.online)
-- **Sitemap:** [XML Sitemap](https://globecareer.online/sitemap.xml)
+- [Europass CV format explained](https://globecareer.online/blog/europass-cv-format-explained)
+- [European CV template guide](https://globecareer.online/blog/european-cv-template)
+- [EU CV format vs US resume](https://globecareer.online/blog/eu-cv-format-vs-us-resume)
+- [CV photo conventions in Europe](https://globecareer.online/blog/cv-photo-europe)
+- [Italian CV format](https://globecareer.online/blog/italian-cv-format)
+- [EQF levels explained](https://globecareer.online/blog/eqf-levels-explained)
+- [Diploma Supplement explained](https://globecareer.online/blog/diploma-supplement-explained)
+- [Cover letter for a European CV](https://globecareer.online/blog/cover-letter-for-european-cv)
+- [Finding a job in Switzerland](https://globecareer.online/blog/job-in-switzerland)
+- [EU work visa for US citizens](https://globecareer.online/blog/eu-work-visa-us-citizens)
+
+## Selected country guides with deeper sourcing
+
+- [Netherlands](https://globecareer.online/country/nl)
+- [Japan](https://globecareer.online/country/jp)
+- [France](https://globecareer.online/country/fr)
+- [Germany](https://globecareer.online/country/de)
+- [United Arab Emirates](https://globecareer.online/country/ae)
+- [Bangladesh](https://globecareer.online/country/bd)
+- [Brazil](https://globecareer.online/country/br)
+- [United States](https://globecareer.online/country/us)
+- [United Kingdom](https://globecareer.online/country/uk)
+- [India](https://globecareer.online/country/in)
+
+## Free tools
+
+- [Resume builder](https://globecareer.online/resume-builder)
+- [ATS resume maker](https://globecareer.online/ats-resume-maker)
+- [ATS resume checker](https://globecareer.online/ats-checker)
+- [Cover letter builder](https://globecareer.online/cover-letter-builder)
+- [Job application email generator](https://globecareer.online/email-generator)
+- [Recommendation letter builder](https://globecareer.online/recommendation-letter)
+- [Resignation letter generator](https://globecareer.online/resignation-letter)
+- [Interview preparation](https://globecareer.online/interview-prep)
+- [Professional bio generator](https://globecareer.online/bio-generator)
+- [Resume summary and objective generator](https://globecareer.online/summary-generator)
+- [Resume word counter](https://globecareer.online/resume-word-counter)
+- [Resume bullet point generator](https://globecareer.online/resume-bullet-generator)
+- [Job application tracker](https://globecareer.online/job-tracker)
+
+## Official public employment portals referenced
+
+- [USAJOBS — United States federal jobs](https://www.usajobs.gov/)
+- [Find a job — UK government](https://www.gov.uk/find-a-job)
+- [Job Bank — Canada](https://www.jobbank.gc.ca/)
+- [APS Jobs — Australian Public Service](https://www.apsjobs.gov.au/)
+- [Bundesagentur für Arbeit — Germany](https://www.arbeitsagentur.de/jobsuche/)
+- [France Travail — France](https://candidat.francetravail.fr/offres/recherche)
+- [Werk.nl — Netherlands (UWV)](https://www.werk.nl/nl/werk-zoeken)
+- [Hello Work — Japan (MHLW)](https://www.mhlw.go.jp/hellowork)
+- [Emprega Brasil / SINE — Brazil](https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine)
+- [BOESL — Bangladesh overseas employment](https://brms.boesl.gov.bd/)
+- [U.AE job search — United Arab Emirates](https://u.ae/en/information-and-services/jobs/Find-a-job/searching-for-a-job)
+
+## Platform standards
+
+- **Free access:** no subscription, credit card, or watermark is required for the core tools.
+- **Privacy:** drafts stay in browser local storage unless a visitor chooses to sign in for the job tracker.
+- **Canonical domain:** https://globecareer.online
+- **Sitemap:** https://globecareer.online/sitemap.xml
+- **Last reviewed:** 2026-12-16

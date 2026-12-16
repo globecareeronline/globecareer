@@ -317,21 +317,37 @@ const queryRows = (queries || []).map((r) => ({
 }));
 
 if (queryRows.length) {
-  const totalClicks = queryRows.reduce((s, r) => s + r.clicks, 0);
-  const totalImpressions = queryRows.reduce((s, r) => s + r.impressions, 0);
-  const weightedPos = totalImpressions
-    ? queryRows.reduce((s, r) => s + r.position * r.impressions, 0) / totalImpressions
+  const visibleQueryClicks = queryRows.reduce((s, r) => s + r.clicks, 0);
+  const visibleQueryImpressions = queryRows.reduce((s, r) => s + r.impressions, 0);
+  const visibleQueryPos = visibleQueryImpressions
+    ? queryRows.reduce((s, r) => s + r.position * r.impressions, 0) / visibleQueryImpressions
     : 0;
+  const chartClicks = (chart || []).reduce((s, r) => s + num(r.Clicks), 0);
+  const chartImpressions = (chart || []).reduce((s, r) => s + num(r.Impressions), 0);
+  const hasChartTotals = chart && chart.length && chartImpressions > 0;
+  const totalClicks = hasChartTotals ? chartClicks : visibleQueryClicks;
+  const totalImpressions = hasChartTotals ? chartImpressions : visibleQueryImpressions;
   const dateRange = chart && chart.length
     ? `${chart[0].Date} to ${chart[chart.length - 1].Date}`
     : 'not supplied (Chart.csv missing)';
 
+  // Property average position comes from the device rows (the headline metric);
+  // query-table rows are a subset because GSC hides low-volume queries.
+  const deviceRows = (devices || []).map((r) => ({ impressions: num(r.Impressions), position: num(r.Position) }));
+  const deviceImpressions = deviceRows.reduce((s, r) => s + r.impressions, 0);
+  const propertyPosition = deviceImpressions
+    ? deviceRows.reduce((s, r) => s + r.position * r.impressions, 0) / deviceImpressions
+    : visibleQueryPos;
+
   baseline.push({ metric: 'date_range', value: dateRange, interpretation: 'Search Console reporting window covered by this export.' });
-  baseline.push({ metric: 'total_clicks', value: totalClicks, interpretation: 'Sum of clicks across all queries in the export.' });
-  baseline.push({ metric: 'total_impressions', value: totalImpressions, interpretation: 'Sum of impressions across all queries in the export.' });
-  baseline.push({ metric: 'average_ctr', value: `${totalImpressions ? ((totalClicks / totalImpressions) * 100).toFixed(2) : '0.00'}%`, interpretation: 'Clicks divided by impressions.' });
-  baseline.push({ metric: 'average_position', value: weightedPos.toFixed(1), interpretation: 'Impression-weighted mean position.' });
-  baseline.push({ metric: 'distinct_queries', value: queryRows.length, interpretation: 'Queries with at least one impression in the window.' });
+  baseline.push({ metric: 'total_clicks', value: totalClicks, interpretation: hasChartTotals ? 'Property headline total (Chart.csv / daily series), including queries withheld from the visible query table.' : 'Sum of clicks across visible query rows only.' });
+  baseline.push({ metric: 'total_impressions', value: totalImpressions, interpretation: hasChartTotals ? 'Property headline total (Chart.csv / daily series), including queries withheld from the visible query table.' : 'Sum of impressions across visible query rows only.' });
+  baseline.push({ metric: 'average_ctr', value: `${totalImpressions ? ((totalClicks / totalImpressions) * 100).toFixed(2) : '0.00'}%`, interpretation: 'Clicks divided by impressions for the total shown above.' });
+  baseline.push({ metric: 'average_position', value: propertyPosition.toFixed(1), interpretation: 'Impression-weighted mean position from the Devices table (property headline).' });
+  baseline.push({ metric: 'distinct_queries', value: queryRows.length, interpretation: 'Queries with at least one visible impression in the query table; low-volume queries are withheld by GSC.' });
+  baseline.push({ metric: 'visible_query_rows_clicks', value: visibleQueryClicks, interpretation: `Clicks in the ${queryRows.length} visible query rows; do not treat as the property total when Chart.csv totals are higher.` });
+  baseline.push({ metric: 'visible_query_rows_impressions', value: visibleQueryImpressions, interpretation: `Impressions in the ${queryRows.length} visible query rows; remaining impressions are withheld by GSC low-volume suppression.` });
+  baseline.push({ metric: 'visible_query_average_position', value: visibleQueryPos.toFixed(1), interpretation: 'Impression-weighted mean position of visible query rows only.' });
 }
 
 for (const r of countries || []) {

@@ -57,13 +57,13 @@ export const CountryGuidesPage: React.FC<CountryGuidesPageProps> = ({
       {/* Page Header */}
       <div className="space-y-3">
         <span className="text-xs uppercase font-bold tracking-widest text-blue-600 block">
-          Verified Hiring Norms & Legal Regulations
+          Country-by-Country Hiring Guidance
         </span>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-neutral-900 dark:text-neutral-100 tracking-tight">
           Country-Specific CV & Resume Guides (47 Countries)
         </h1>
         <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-3xl leading-relaxed">
-          Hiring practices differ radically worldwide. In the US, UK, and Canada, candidate photos risk immediate rejection due to anti-bias laws; in Germany, Switzerland, and the Gulf, photos and personal declarations are customary. Explore verified standards for each jurisdiction.
+          Hiring practices differ by country and by employer. Careers guidance in the US, UK, Canada and Australia generally advises leaving photos and personal details off a CV; in Germany, Austria, Switzerland, Japan and parts of the Gulf, a professional photo is often customary. These are conventions, not universal laws. Each guide separates common practice from legal requirements and names the public sources used where available.
         </p>
       </div>
 
@@ -75,10 +75,10 @@ export const CountryGuidesPage: React.FC<CountryGuidesPageProps> = ({
               <span className="w-2 h-2 rounded-full bg-rose-500"></span>
               North America &amp; Commonwealth
             </span>
-            <span className="text-[10px] text-neutral-400 font-mono">1-Page Strictly</span>
+            <span className="text-[10px] text-neutral-400 font-mono">1–2 pages (varies)</span>
           </div>
           <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            US, Canada, UK, Australia: No photos, no age, no marital status. Learn the standard <a href="/reverse-chronological-resume-format" onClick={(e) => { e.preventDefault(); onNavigate?.('reverse-chronological'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">Reverse Chronological Resume Format</a> and verify 1-page fit using our <a href="/resume-word-counter" onClick={(e) => { e.preventDefault(); onNavigate?.('resume-word-counter'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">Resume Word Counter</a>.
+            US and Canada usually use US Letter and 1–2 pages; UK CVs usually run 2 pages and Australian resumes 2–3. Photos and personal details are generally left off; anti-discrimination law governs hiring decisions but does not ban a CV photo. Learn the standard <a href="/reverse-chronological-resume-format" onClick={(e) => { e.preventDefault(); onNavigate?.('reverse-chronological'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">Reverse Chronological Resume Format</a> and verify 1-page fit using our <a href="/resume-word-counter" onClick={(e) => { e.preventDefault(); onNavigate?.('resume-word-counter'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">Resume Word Counter</a>.
           </p>
         </div>
 
@@ -88,10 +88,10 @@ export const CountryGuidesPage: React.FC<CountryGuidesPageProps> = ({
               <span className="w-2 h-2 rounded-full bg-blue-500"></span>
               Continental Europe (EU &amp; DACH)
             </span>
-            <span className="text-[10px] text-neutral-400 font-mono">2-Page Standard</span>
+            <span className="text-[10px] text-neutral-400 font-mono">1–2 pages</span>
           </div>
           <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            Germany, France, Switzerland, Netherlands: Tabular Lebenslauf and A4 paper dimensions. Consult our authoritative <a href="/european-cv-format" onClick={(e) => { e.preventDefault(); onNavigate?.('european-cv-format'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">European CV Format Guide</a> and explore <a href="/cv-vs-resume" onClick={(e) => { e.preventDefault(); onNavigate?.('cv-vs-resume'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">CV vs Resume Differences</a>.
+            Germany, France, Switzerland, Netherlands: A4 paper and a one-to-two-page CV, from the tabular Lebenslauf to the French CV. Consult our <a href="/european-cv-format" onClick={(e) => { e.preventDefault(); onNavigate?.('european-cv-format'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">European CV Format Guide</a> and explore <a href="/cv-vs-resume" onClick={(e) => { e.preventDefault(); onNavigate?.('cv-vs-resume'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">CV vs Resume Differences</a>.
           </p>
         </div>
 
@@ -101,13 +101,47 @@ export const CountryGuidesPage: React.FC<CountryGuidesPageProps> = ({
               <span className="w-2 h-2 rounded-full bg-purple-500"></span>
               Middle East, Gulf &amp; APAC
             </span>
-            <span className="text-[10px] text-neutral-400 font-mono">2-3 Pages</span>
+            <span className="text-[10px] text-neutral-400 font-mono">Varies by market</span>
           </div>
           <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            UAE, Saudi Arabia, Qatar, Japan: Professional headshot, nationality, visa status, and notice period. Scan requirements with our <a href="/ats-checker" onClick={(e) => { e.preventDefault(); onNavigate?.('ats-checker'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">ATS Resume Checker</a> and read the <a href="/ats-guide" onClick={(e) => { e.preventDefault(); onNavigate?.('ats-guide'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">Definitive Guide to ATS</a>.
+            UAE, Saudi Arabia, Qatar, Japan: A professional headshot is often requested in some sectors, while visa status and notice period are practical screening questions. Scan requirements with our <a href="/ats-checker" onClick={(e) => { e.preventDefault(); onNavigate?.('ats-checker'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">ATS Resume Checker</a> and read the <a href="/ats-guide" onClick={(e) => { e.preventDefault(); onNavigate?.('ats-guide'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700">ATS Guide</a>.
           </p>
         </div>
       </div>
+
+      {/* How to read the guides */}
+      <section className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-3">
+        <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
+          How to read these country guides
+        </h2>
+        <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed max-w-4xl">
+          Each guide separates three things that are easy to confuse: what the law requires, what local
+          employers usually expect, and our own practical recommendation. A photo being customary in one
+          market is not a legal rule there, and a law that protects candidates from discrimination does not
+          automatically ban a CV photo. Where a guide relies on a public body, regulator or university
+          careers service, the source is named on the page.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+            <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Legal requirements</span>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1">Data-protection and anti-discrimination rules that limit what an employer may collect or consider.</p>
+          </div>
+          <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+            <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Common conventions</span>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1">Local habits such as a photo, page length or personal details. They vary by sector and employer.</p>
+          </div>
+          <div className="p-3 rounded-xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
+            <span className="font-bold text-neutral-900 dark:text-neutral-100 block">Our recommendation</span>
+            <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed mt-1">Editorial advice you can adapt. Follow the vacancy when an employer asks for something specific.</p>
+          </div>
+        </div>
+        <p className="text-xs text-neutral-500 leading-relaxed">
+          Still unsure whether a photo or date of birth belongs on your CV? Read the{" "}
+          <a href="/faq" className="text-blue-600 dark:text-blue-400 font-semibold underline">FAQ</a>, compare{" "}
+          <a href="/blog/eu-cv-format-vs-us-resume" className="text-blue-600 dark:text-blue-400 font-semibold underline">EU and US resume formats</a>, or check{" "}
+          <a href="/about" className="text-blue-600 dark:text-blue-400 font-semibold underline">how this site is researched</a>.
+        </p>
+      </section>
 
       {/* Search & Region Filter Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -140,7 +174,7 @@ export const CountryGuidesPage: React.FC<CountryGuidesPageProps> = ({
         </div>
       </div>
 
-      {/* 40 Countries Grid */}
+      {/* 47 Countries Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filtered.map((country) => (
           <div

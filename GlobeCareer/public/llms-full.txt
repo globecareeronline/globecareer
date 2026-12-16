@@ -1,89 +1,103 @@
-# GlobeCareer — Full Technical & Platform Documentation
+# GlobeCareer — Full Machine-Readable Documentation
 
-> [GlobeCareer](https://globecareer.online) is a free international CV/resume builder, career document engine, and verified job portal designed for cross-border professionals across 47 countries.
+> [GlobeCareer](https://globecareer.online) is an independent, free career-guidance website and set of browser-based document tools. It is not a government agency, recruitment agency, job board, or immigration authority. It does not sell jobs and does not guarantee interviews, visas, or job offers.
 
-## 1. System Overview
+Last reviewed: 2026-12-16
 
-GlobeCareer eliminates the friction of cross-border employment by automating compliance with regional labor laws, anti-discrimination guidelines, and Applicant Tracking System (ATS) parsing requirements.
+## 1. What the site provides
 
-- **Primary URL:** https://globecareer.online/
-- **Licensing:** 100% Free, zero paywalls, zero watermarks, zero subscription requirements.
-- **Privacy Architecture:** Client-side local persistence (IndexedDB / localStorage) for resume drafts; optional Firebase Authentication for cross-device synchronization.
-- **Export Standards:** Vector PDF (A4 and US Letter) with selectable text and standard Microsoft Word (.DOCX) formats.
+- **47 country guides** covering local CV/resume terms, common length conventions, photo expectations, personal-data norms, paper size, and ATS notes. URL: https://globecareer.online/country-guides
+- **Sourced factual articles** explaining European CV formats, Europass, EQF levels, the Diploma Supplement, CV photo conventions, and selected application routes. Each article lists its public sources.
+- **Free browser-based tools** for resumes, cover letters, recommendation letters, resignation letters, job-application emails, ATS checks, interview preparation, bios, summaries, word counts, bullets, and application tracking. Drafts stay in the browser unless a visitor chooses to sign in for cross-device tracker sync.
+- **Jobs and verification policy page** at https://globecareer.online/jobs. No live vacancies are currently published. All 16 previously listed vacancies were rechecked on 2026-11-29 and withdrawn because none could be confirmed on the employer's own page for that exact role from outside. The page explains the verification policy and links official public employment portals instead of showing unverified listings.
 
-## 2. Core Autonomous Tools & Capabilities
+## 2. Important limits
 
-### 2.1 International Resume Builder
-- **URL:** https://globecareer.online/resume-builder
-- **Purpose:** Interactive CV builder tailored to country-specific standards.
-- **Features:**
-  - Automated photo-inclusion logic (required vs. prohibited by country).
-  - Page-length enforcement (1-page strict for US/Canada vs. 2-page for UK/EU/Australia).
-  - Real-time ATS keyword optimization against job vacancies.
-  - Multi-language UI support across 22 languages.
+- **No live vacancies.** Do not describe GlobeCareer as a verified job board or as having current job listings. The jobs page is a verification policy and official-portal directory.
+- **Legal vs. conventional guidance.** Country guides separate legal requirements, common local employer conventions, and editorial recommendations. A convention is not automatically a legal rule. For legal, visa, work-permit, or immigration decisions, check the official authority and the specific vacancy instructions.
+- **Sources and updates.** Sourced articles and country pages name the public bodies, regulators, careers services, or official portals used where a public URL exists. Check the current rule with the official body before applying.
+- **No fabricated data.** GlobeCareer does not publish invented salaries, employers, vacancies, statistics, credentials, or endorsements.
 
-### 2.2 Cover Letter Builder
-- **URL:** https://globecareer.online/cover-letter-builder
-- **Purpose:** Contextual cover letters matched to regional salutation and closing conventions.
-- **Formats:** US business standard, British formal, German DIN 5008 layout, and French corporate structure.
+## 3. Core URLs
 
-### 2.3 ATS Resume Checker
-- **URL:** https://globecareer.online/ats-checker
-- **Purpose:** Match percentage calculator comparing candidate resumes with job descriptions.
-- **Checks:** Keyword frequency, missing hard/soft skills, section header legibility, and contact completeness.
+| Resource | URL |
+|---|---|
+| Home | https://globecareer.online/ |
+| Country guides hub (47 countries) | https://globecareer.online/country-guides |
+| Jobs and verification policy | https://globecareer.online/jobs |
+| FAQ | https://globecareer.online/faq |
+| About | https://globecareer.online/about |
+| Contact | https://globecareer.online/contact |
+| European CV format | https://globecareer.online/european-cv-format |
+| CV vs resume | https://globecareer.online/cv-vs-resume |
+| Reverse chronological format | https://globecareer.online/reverse-chronological-resume-format |
+| ATS guide | https://globecareer.online/ats-guide |
+| Resume writing guide | https://globecareer.online/resume-writing-guide |
+| Resume map | https://globecareer.online/resume-map |
+| References on a resume | https://globecareer.online/references-on-resume |
 
-### 2.4 Verified International Jobs Portal
-- **URL:** https://globecareer.online/jobs
-- **Purpose:** Direct verified job listings aggregated directly from official employer career pages (Greenhouse, Lever, Workday) across 47 countries with no synthetic or scraped third-party ads.
+## 4. Sourced factual articles
 
-### 2.5 Job Application Tracker
-- **URL:** https://globecareer.online/job-tracker
-- **Purpose:** Free Kanban pipeline for tracking applications across Wishlist, Applied, Interviewing, Offered, and Rejected stages.
+- https://globecareer.online/blog/europass-cv-format-explained
+- https://globecareer.online/blog/european-cv-template
+- https://globecareer.online/blog/eu-cv-format-vs-us-resume
+- https://globecareer.online/blog/cv-photo-europe
+- https://globecareer.online/blog/italian-cv-format
+- https://globecareer.online/blog/eqf-levels-explained
+- https://globecareer.online/blog/diploma-supplement-explained
+- https://globecareer.online/blog/cover-letter-for-european-cv
+- https://globecareer.online/blog/job-in-switzerland
+- https://globecareer.online/blog/eu-work-visa-us-citizens
 
-### 2.6 Supplemental Career Generators
-- **Professional Bio Generator:** https://globecareer.online/bio-generator
-- **Resume Summary & Objective Generator:** https://globecareer.online/summary-generator
-- **Resignation Letter Generator:** https://globecareer.online/resignation-letter
-- **Job Application Email Generator:** https://globecareer.online/email-generator
-- **Recommendation Letter Builder:** https://globecareer.online/recommendation-letter
-- **Interview Preparation Framework:** https://globecareer.online/interview-prep
-- **Resume Word Counter:** https://globecareer.online/resume-word-counter
-- **Resume Bullet Point Generator:** https://globecareer.online/resume-bullet-generator
+## 5. Free tools
 
-## 3. Supported Jurisdictions & Regional Norms
+- Resume builder: https://globecareer.online/resume-builder
+- ATS resume maker: https://globecareer.online/ats-resume-maker
+- ATS resume checker: https://globecareer.online/ats-checker
+- Cover letter builder: https://globecareer.online/cover-letter-builder
+- Job application email generator: https://globecareer.online/email-generator
+- Recommendation letter builder: https://globecareer.online/recommendation-letter
+- Resignation letter generator: https://globecareer.online/resignation-letter
+- Interview preparation: https://globecareer.online/interview-prep
+- Professional bio generator: https://globecareer.online/bio-generator
+- Resume summary and objective generator: https://globecareer.online/summary-generator
+- Resume word counter: https://globecareer.online/resume-word-counter
+- Resume bullet point generator: https://globecareer.online/resume-bullet-generator
+- Job application tracker: https://globecareer.online/job-tracker
 
-| Country | Terminology | Standard Length | Headshot Rule | Paper Standard | Mandatory Local Clause |
-|---|---|---|---|---|---|
-| United States | Resume | 1 Page | Prohibited (EEOC) | US Letter | None |
-| United Kingdom | CV | 2 Pages | Prohibited (Equality Act) | A4 | None |
-| Canada | Resume | 1-2 Pages | Prohibited (Human Rights) | US Letter | None |
-| Germany | Lebenslauf | 2 Pages | Customary (Bewerbungsfoto) | A4 | Date & Signature |
-| Australia | Resume / CV | 2-3 Pages | Prohibited | A4 | Referees on Request |
-| France | CV | 1-2 Pages | Common | A4 | None |
-| Japan | Rirekisho | 2 Pages | Mandatory | A4 / B4 | Standard Form |
-| UAE / Dubai | CV | 2 Pages | Standard | A4 | Visa / Nationality |
-| Switzerland | Lebenslauf | 2 Pages | Customary | A4 | Work Permit Status |
-| Poland | CV | 1-2 Pages | Optional | A4 | Statutory RODO Clause |
-| Netherlands | CV | 2 Pages | Optional | A4 | None |
-| Singapore | Resume / CV | 2 Pages | Not recommended | A4 | None |
+## 6. Official public employment portals referenced
 
-## 4. WebMCP Tool Specifications
+These are government or public employment services, not GlobeCareer partners or endorsers. Listings must still be checked on the employer's own page, and applicants should never pay a fee to apply.
 
-AI agents operating with WebMCP enabled can execute browser-native tools:
+- USAJOBS — United States: https://www.usajobs.gov/
+- Find a job — United Kingdom (DWP / GOV.UK): https://www.gov.uk/find-a-job
+- Job Bank — Canada: https://www.jobbank.gc.ca/
+- APS Jobs — Australia: https://www.apsjobs.gov.au/
+- Bundesagentur für Arbeit — Germany: https://www.arbeitsagentur.de/jobsuche/
+- France Travail — France: https://candidat.francetravail.fr/offres/recherche
+- Werk.nl — Netherlands (UWV): https://www.werk.nl/nl/werk-zoeken
+- Hello Work — Japan (MHLW): https://www.mhlw.go.jp/hellowork
+- Emprega Brasil / SINE — Brazil: https://www.gov.br/pt-br/servicos/buscar-emprego-no-sistema-nacional-de-emprego-sine
+- BOESL — Bangladesh overseas employment: https://brms.boesl.gov.bd/
+- U.AE job search — United Arab Emirates: https://u.ae/en/information-and-services/jobs/Find-a-job/searching-for-a-job
 
-### Tool 1: `startResumeBuilder` (or `start-resume-builder`)
-- **Action:** Initializes the resume creation engine pre-configured for a jurisdiction.
-- **Parameters:**
-  - `country` (string, required): Two-letter ISO country code (`us`, `uk`, `de`, `ca`, `au`, `fr`, `pl`, `ch`, etc.)
-  - `industry` (string, optional): Target industry category.
+## 7. Services and standards
 
-### Tool 2: `checkAtsScore` (or `check-ats-score`)
-- **Action:** Evaluates resume content against target vacancy requirements.
-- **Parameters:**
-  - `resumeText` (string, required): Plain text content of the candidate resume.
-  - `jobDescription` (string, required): Plain text of the target job posting.
+- **Free access:** no subscription, credit card, or watermark is required for the core tools.
+- **Privacy:** drafts stay in browser local storage unless a visitor chooses to sign in for the job tracker; account sign-in is optional.
+- **Language:** the interface language selector is in the footer and offers 22 language options; core guidance content is written in English. Do not assume all guidance is translated into every interface language.
+- **Exports:** selectable-text vector PDF and native DOCX files are generated in the browser for supported builders.
+- **Canonical domain:** https://globecareer.online
+- **Sitemap:** https://globecareer.online/sitemap.xml
+- **AI/search crawler policy:** https://globecareer.online/robots.txt allows retrieval and answer-engine crawlers needed for search/citation and disallows bulk model-training scrapers.
 
-## 5. Security & Verification
-- **Official Canonical Domain:** https://globecareer.online/
-- **Security Contact:** /.well-known/security.txt
-- **Sitemap Index:** https://globecareer.online/sitemap.xml
+## 8. WebMCP tools (browser registration)
+
+When a WebMCP-capable browser exposes the model-context API, GlobeCareer registers navigation tools. They navigate the visitor to the relevant internal page; they do not submit forms or create documents by themselves.
+
+- `startResumeBuilder` / `start-resume-builder`: navigates to `/resume-builder`, optionally with `?country=<code>`.
+- `checkAtsScore` / `check-ats-score`: navigates to `/ats-checker`.
+
+## 9. Contact and corrections
+
+Report a factual correction or outdated source through https://globecareer.online/contact. Include the page URL and the official source that supports the correction.

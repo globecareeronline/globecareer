@@ -1,4 +1,5 @@
 import { CountryConfig } from '../types/country';
+import { COUNTRY_DEEP_DIVE } from './countryDeepDive';
 
 export const COUNTRIES: CountryConfig[] = [
   {
@@ -266,7 +267,7 @@ export const COUNTRIES: CountryConfig[] = [
     code: 'FR',
     flag: '🇫🇷',
     cvTerminology: 'CV (Curriculum Vitae)',
-    standardLength: 'Strictly 1 page for junior/mid, 2 pages for senior/exec',
+    standardLength: '1 to 2 pages (2 pages maximum)',
     paperSize: 'a4',
     photoRule: 'standard',
     photoNotice: 'A clean professional photo is a common convention on French CVs, not a legal requirement. French labour law bars discrimination in hiring and limits applicant data to what relates directly to the job.',
@@ -288,7 +289,7 @@ export const COUNTRIES: CountryConfig[] = [
     atsRecommendations: '1-page density, clear sections: Formation, Expérience Professionnelle, Compétences, Langues.',
     recommendedStructure: ['summary', 'experience', 'education', 'skills', 'languages', 'certifications'],
     keyHiringNuances: [
-      '1 page is golden in France for under 10 years of experience',
+      'One page is common early in a career; two pages is the practical maximum',
       'Driving license (Permis B) and mobility range are frequently noted',
       'Languages must be explicit with CEFR or fluency scale (Courant, Bilingue, Notions)',
       'Leitmotif or objective title directly under your name'
@@ -1339,7 +1340,7 @@ export const COUNTRIES: CountryConfig[] = [
     standardLength: '2 to 3 pages',
     paperSize: 'a4',
     photoRule: 'recommended',
-    photoNotice: 'A professional photograph is standard and recommended in the UAE. Employers and recruiters in Dubai and Abu Dhabi routinely screen candidates with headshots, nationality, and visa status.',
+    photoNotice: 'A professional photograph is common on UAE CVs and preferred by many recruiters, especially in customer-facing roles, but practice varies by employer and sector. Follow the vacancy instruction, and state nationality and visa status where relevant.',
     dateConvention: 'DD/MM/YYYY or MM/YYYY',
     dateFormatExample: '01/2021 – Present',
     addressConvention: 'City, Emirate, UAE (e.g., Dubai Marina, Dubai, UAE)',
@@ -1568,10 +1569,10 @@ export const COUNTRIES: CountryConfig[] = [
     code: 'BD',
     flag: '🇧🇩',
     cvTerminology: 'Curriculum Vitae (CV)',
-    standardLength: '2 pages standard',
+    standardLength: '1 to 2 pages (two pages common)',
     paperSize: 'a4',
     photoRule: 'standard',
-    photoNotice: 'A professional passport-size photograph with a clean white or light blue background is customary on Bangladeshi CVs, especially in corporate, banking, and government organizations.',
+    photoNotice: 'A professional passport-size photograph is requested by many banks, government circulars and traditional employers; send one when the vacancy or circular asks for it.',
     dateConvention: 'DD/MM/YYYY',
     dateFormatExample: '01/08/2020 – Present',
     addressConvention: 'Area/Road, City, Postal Code (e.g., Dhanmondi, Dhaka 1205)',
@@ -1591,7 +1592,7 @@ export const COUNTRIES: CountryConfig[] = [
     recommendedStructure: ['summary', 'skills', 'experience', 'education', 'projects', 'certifications', 'references'],
     keyHiringNuances: [
       'Educational qualifications (degree, university, passing year, CGPA) carry substantial weight in Bangladeshi recruitment',
-      'Two professional references with workplace designations and official contact numbers are typically expected',
+      'References are usually listed only when the vacancy or circular asks; follow its instructions',
       'Banking and corporate conglomerates place high emphasis on formal presentation and verified milestones'
     ],
     sources: [
@@ -1800,6 +1801,61 @@ export function getCountryById(id: string): CountryConfig {
 export function getCountriesByRegion(region: string): CountryConfig[] {
   if (region === 'All') return COUNTRIES;
   return COUNTRIES.filter(c => c.region === region);
+}
+
+/**
+ * Up to four related market guides for a country page.
+ *
+ * Earlier this took the first four entries of the region list, which left every
+ * market after the fourth (including Bangladesh, Pakistan and most of Europe)
+ * with no inbound contextual links from other country pages. Walking the region
+ * ring spreads those links evenly: each member receives a link from the four
+ * pages ahead of it. Regions with fewer than five members are topped up with
+ * sourced deep-dive markets, rotated in country order, so smaller regions still
+ * link to useful, detailed guides.
+ */
+export function getRelatedCountries(countryId: string, limit = 4): CountryConfig[] {
+  const country = COUNTRIES.find(c => c.id === countryId);
+  if (!country || limit <= 0) return [];
+  const region = COUNTRIES.filter(c => c.region === country.region);
+  const regionIndex = region.findIndex(c => c.id === country.id);
+  const picked: CountryConfig[] = [];
+
+  for (let step = 1; step < region.length && picked.length < limit; step++) {
+    const candidate = region[(regionIndex + step) % region.length];
+    if (candidate.id !== country.id) picked.push(candidate);
+  }
+
+  if (picked.length < limit) {
+    // Small regions (fewer than five members) are topped up from the sourced
+    // deep-dive markets plus any single-market region (Brazil, South Africa),
+    // stepping through the pool so the same few markets are not chosen every time.
+    const loneRegionIds = COUNTRIES
+      .filter(c => COUNTRIES.filter(x => x.region === c.region).length === 1)
+      .map(c => c.id);
+    const poolIds = [...new Set([...loneRegionIds, ...Object.keys(COUNTRY_DEEP_DIVE)])];
+    const smallRegionPages = COUNTRIES.filter(c => COUNTRIES.filter(x => x.region === c.region && x.id !== c.id).length < limit);
+    let offset = 0;
+    for (const page of smallRegionPages) {
+      const peers = COUNTRIES.filter(x => x.region === page.region && x.id !== page.id).length;
+      const slots = limit - Math.min(limit, peers);
+      if (page.id === country.id) break;
+      offset += slots;
+    }
+    const seen = new Set<string>();
+    let index = offset % poolIds.length;
+    while (picked.length < limit && seen.size < poolIds.length) {
+      const id = poolIds[index % poolIds.length];
+      index += 1;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      if (id === country.id || picked.some(p => p.id === id)) continue;
+      const candidate = COUNTRIES.find(c => c.id === id);
+      if (candidate) picked.push(candidate);
+    }
+  }
+
+  return picked.slice(0, limit);
 }
 
 export function searchCountries(query: string): CountryConfig[] {

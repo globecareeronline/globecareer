@@ -94,7 +94,7 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({
             </div>
           </div>
 
-          {/* Full 40 Countries Dropdown */}
+          {/* Full 47 Countries Dropdown */}
           <div className="w-full sm:w-auto">
             <select
               id="country-selector-dropdown"
@@ -719,7 +719,7 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
             <p className="text-[11px] text-neutral-500 leading-relaxed">
-              Standard work history layout preferred by 95% of recruiters worldwide.
+              A common work-history layout used in most private-sector applications.
             </p>
           </a>
 
@@ -766,7 +766,7 @@ export const TemplatesPage: React.FC<TemplatesPageProps> = ({
             className="p-4 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 hover:border-blue-500 rounded-2xl transition-all space-y-1.5 shadow-2xs group cursor-pointer"
           >
             <div className="font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-blue-600 transition-colors flex items-center justify-between">
-              <span>Country Hiring Guides (40+)</span>
+              <span>Country Hiring Guides (47)</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </div>
             <p className="text-[11px] text-neutral-500 leading-relaxed">

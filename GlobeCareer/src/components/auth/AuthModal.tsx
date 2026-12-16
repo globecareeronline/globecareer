@@ -145,7 +145,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </h2>
             <p className="text-xs text-neutral-500 dark:text-neutral-400">
               {mode === 'signin' && t('auth.signInSubtitle', 'Access cloud resumes, saved drafts & job tracker')}
-              {mode === 'signup' && t('auth.signUpSubtitle', 'Start 100% free with unlimited export & verified jobs')}
+              {mode === 'signup' && t('auth.signUpSubtitle', 'Start 100% free with unlimited exports and job-search tools')}
               {mode === 'forgot' && t('auth.forgotSubtitle', 'Enter your email to receive password reset instructions')}
             </p>
           </div>

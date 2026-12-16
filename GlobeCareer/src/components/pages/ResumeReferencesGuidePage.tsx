@@ -166,21 +166,21 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
             <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 space-y-2">
               <span className="font-bold text-neutral-900 dark:text-white block">1. Wastes Prime Page Space</span>
               <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed text-xs">
-                Your resume should strictly contain 1 or 2 pages of high-impact achievements. Listing 3 references consumes 15–20% of a page that could otherwise prove quantifiable career wins.
+                Most private-sector resumes work best at 1–2 pages of relevant achievements (academic and medical CVs can be longer). A three-person reference block takes space that could otherwise show evidence of your impact.
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 space-y-2">
               <span className="font-bold text-neutral-900 dark:text-white block">2. Privacy &amp; Data Security (GDPR)</span>
               <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed text-xs">
-                When you upload your resume to public job boards, hundreds of automated bots crawl it. Publishing your former manager's personal phone and email exposes them to spam and violates GDPR in Europe.
+                Sharing a referee's personal phone number and email on public job boards can expose them to spam or unwanted contact. Data-protection rules such as the GDPR give people rights over their personal data; ask referees for permission and share their details only when an employer requests them.
               </p>
             </div>
 
             <div className="p-4 rounded-2xl bg-neutral-50 dark:bg-neutral-800/60 border border-neutral-200 dark:border-neutral-700 space-y-2">
               <span className="font-bold text-neutral-900 dark:text-white block">3. Premature in the Hiring Process</span>
               <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed text-xs">
-                Recruiters never call references during the initial resume review. References are only contacted at the final stage before issuing a formal job offer.
+                In most professional hiring processes, references are requested later, often after interviews or near the offer stage. Some employers and regulated sectors ask earlier, so follow the vacancy instructions.
               </p>
             </div>
           </div>
@@ -189,7 +189,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
           <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-900 dark:text-amber-200 space-y-1">
             <span className="font-bold">Avoid Writing: "References Available Upon Request"</span>
             <p className="text-xs text-amber-800 dark:text-amber-300 leading-relaxed">
-              Employers already assume references are available upon request. Stating it explicitly is considered dated filler text that dates your resume back to the 1990s. Delete the line completely.
+              Employers already know they can ask for references. Stating "References available upon request" is widely treated as dated filler, so it can be omitted. If the advert asks for referees, follow the advert instead.
             </p>
           </div>
         </div>
@@ -226,7 +226,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
             What Information to Include for Each Reference
           </h2>
           <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            For each of your 3 to 4 professional references, provide the following standard data fields:
+            For each of your professional references (often 2–3), provide the following standard data fields:
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
@@ -280,7 +280,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
           </div>
 
           <p className="text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-            Never list someone as a reference without asking their permission first. Referees caught by surprise may give hesitant answers that cost you the offer. Send this proven email:
+            Never list someone as a reference without asking their permission first. Referees caught by surprise may give hesitant answers that cost you the offer. Send this sample email:
           </p>
 
           <pre className="p-5 rounded-2xl bg-neutral-950 text-neutral-200 text-xs font-mono leading-relaxed overflow-x-auto border border-neutral-800">
@@ -308,7 +308,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
                 How many references should I have?
               </h3>
               <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Most employers ask for <strong>3 references</strong>. For senior executive roles, prepare 4 to 5 references (at least 2 direct managers, 1 peer/cross-functional partner, and 1 direct report to validate your management style).
+                Many employers ask for <strong>2–3 references</strong>; senior or executive roles may request more. Follow the number requested in the advert, and prepare at least 2 direct managers, a peer or cross-functional partner, and where relevant a direct report who can comment on your management style.
               </p>
             </div>
 
@@ -362,7 +362,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
                 Should I put references on my resume?
               </h3>
               <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                No. Modern resumes do not include references. Listing "References available upon request" wastes valuable space that should highlight your skills and achievements. Employers who want references will ask for them separately, usually during the final interview stage or after a verbal offer.
+                No. Most modern resumes do not include references. Listing "References available upon request" uses space that should highlight your skills and achievements. Employers who want references will ask for them separately, usually later in the process, though some ask earlier.
               </p>
             </div>
 
