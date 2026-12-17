@@ -739,7 +739,7 @@ export const Header: React.FC<HeaderProps> = ({
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                     <div>
                       <div className="font-bold text-neutral-900 dark:text-neutral-100">ATS Resume Maker</div>
-                      <div className="text-[11px] text-neutral-500">Build 100% ATS-proof single-column resumes for Workday and Greenhouse.</div>
+                      <div className="text-[11px] text-neutral-500">Build single-column resumes formatted for clean parsing in Workday and Greenhouse.</div>
                     </div>
                   </a>
 

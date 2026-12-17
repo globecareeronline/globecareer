@@ -1488,8 +1488,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'ats-maker': () => ({
-    title: 'Free ATS Resume Maker (ATS-Proof CV Builder) | GlobeCareer',
-    description: 'Create an ATS-proof resume guaranteed to parse cleanly into Workday, Taleo, Greenhouse, and Lever. Single-column templates with instant PDF & Word export.',
+    title: 'Free ATS Resume Maker (ATS-Friendly CV Builder) | GlobeCareer',
+    description: 'Create a single-column resume built for clean parsing in Workday, Taleo, Greenhouse, and Lever. ATS-friendly templates with instant PDF & Word export.',
     canonicalPath: '/ats-resume-maker',
     ogType: 'website',
     keywords: [
@@ -1542,7 +1542,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'resume-map': () => ({
-    title: 'Online Resume Map – Global CV Standards by Country | GlobeCareer',
+    title: 'Online Resume Map – Global CV Standards | GlobeCareer',
     description: 'Compare CV and resume standards in 47 countries: document name, page limit, photo rule, US Letter vs A4 paper and date format, with a country guide for each.',
     canonicalPath: '/resume-map',
     ogType: 'website',

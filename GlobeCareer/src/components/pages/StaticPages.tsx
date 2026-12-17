@@ -512,7 +512,7 @@ export const PrivacyPolicyPage: React.FC = () => {
           also exist from an earlier version), <code className="font-mono bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded">globecareer_applications</code> for
           the job application tracker, <code className="font-mono bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded">globecareer_interview_answers</code> for
           saved interview practice answers, <code className="font-mono bg-neutral-100 dark:bg-neutral-800 px-1 py-0.5 rounded">globecareer_offline_reports</code> for
-          reports queued while you are offline, and small preference keys for language and theme. Because this data lives
+          reports queued while you are offline, and small preference keys for language, output language, theme and cookie choices. Because this data lives
           in your browser, it is available to anyone who uses the same browser profile on this device. Clearing site
           data, or using the purge control below, removes it permanently.
         </p>

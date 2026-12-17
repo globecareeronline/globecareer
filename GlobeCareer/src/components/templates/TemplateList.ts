@@ -17,7 +17,7 @@ export const TEMPLATES: TemplateInfo[] = [
     name: 'ATS Classic Clean',
     category: 'no-photo',
     bestFor: 'United States, UK, Canada, Australia, Ireland',
-    description: 'A single-column layout optimized for 100% ATS parsing fidelity. Standard section headings and clean hierarchy.',
+    description: 'A single-column layout designed for clean ATS parsing, with standard section headings and a clear hierarchy.',
     columns: 1,
     atsCompliant: true
   },

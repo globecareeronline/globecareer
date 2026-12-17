@@ -592,7 +592,7 @@ export const ATSResumeMakerPage: React.FC<ATSResumeMakerPageProps> = ({
               </span>
             </div>
             <h3 className="text-lg sm:text-xl font-extrabold tracking-tight">
-              Ready to Build Your ATS-Proof Resume?
+              Ready to Build Your ATS-Ready Resume?
             </h3>
             <p className="text-xs text-blue-100 max-w-xl">
               Opens the full Resume Builder with your selected single-column layout, zero photo (matching US/UK convention), and verified industry skills pre-configured.

@@ -47,22 +47,46 @@ function parseCsv(text) {
   }
   if (field !== '' || row.length) { row.push(field); rows.push(row); }
   const header = (rows.shift() || []).map((h) => h.trim());
-  return rows.filter((r) => r.length > 1 && r.some((c) => c.trim() !== '')).map((r) => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? '').trim()])));
+  return rows.filter((r) => r.some((c) => c.trim() !== '')).map((r) => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? '').trim()])));
 }
-const readCsv = (dir, name) => { const p = resolve(dir, name); return existsSync(p) ? parseCsv(readFileSync(p, 'utf8')) : []; };
+const csvColumns = (text) => {
+  const firstLine = text.replace(/^\uFEFF/, '').split(/\r?\n/)[0] || '';
+  return firstLine.split(',').map((h) => h.trim().replace(/^"|"$/g, ''));
+};
+const readCsvValidated = (dir, name, required = []) => {
+  const p = resolve(dir, name);
+  if (!existsSync(p)) throw new Error(`DATA UNAVAILABLE: required export ${name} is missing in ${dir}`);
+  const text = readFileSync(p, 'utf8');
+  if (!text.trim()) throw new Error(`DATA UNAVAILABLE: required export ${name} is empty in ${dir}`);
+  const columns = csvColumns(text);
+  const missing = required.filter((column) => !columns.includes(column));
+  if (missing.length) throw new Error(`Invalid export ${name}: missing required column(s): ${missing.join(', ')}`);
+  return parseCsv(text);
+};
+const readCsvOptional = (dir, name, required = []) => {
+  const p = resolve(dir, name);
+  if (!existsSync(p)) return { rows: [], available: false };
+  const rows = readCsvValidated(dir, name, required);
+  return { rows, available: true };
+};
 const num = (v) => Number(String(v ?? '').replace(/[%,]/g, '')) || 0;
 const csvEscape = (v) => { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-const writeCsv = (name, cols, rows) => { writeFileSync(resolve(outDir, name), `${cols.join(',')}\n${rows.map((r) => cols.map((c) => csvEscape(r[c])).join(',')).join('\n')}\n`, 'utf8'); };
+const writeCsv = (name, cols, rows) => { const body = rows.map((r) => cols.map((c) => csvEscape(r[c])).join(',')).join('\n'); writeFileSync(resolve(outDir, name), body ? `${cols.join(',')}\n${body}\n` : `${cols.join(',')}\n`, 'utf8'); };
 const sum = (arr, k) => arr.reduce((s, x) => s + x[k], 0);
 const fmtCtr = (clicks, impressions) => (impressions ? `${((clicks / impressions) * 100).toFixed(2)}%` : '0.00%');
 
-const currentQueries = readCsv(currentDir, 'Queries.csv').map((r) => ({ query: r['Top queries'], clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
-const currentPages = readCsv(currentDir, 'Pages.csv').map((r) => ({ url: r['Top pages'], clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
-const countries = readCsv(currentDir, 'Countries.csv').map((r) => ({ label: r.Country, clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
-const devices = readCsv(currentDir, 'Devices.csv').map((r) => ({ label: r.Device, clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
-const chart = readCsv(currentDir, 'Chart.csv').map((r) => ({ date: r.Date, clicks: num(r.Clicks), impressions: num(r.Impressions), position: num(r.Position) }));
-const searchAppearance = readCsv(currentDir, 'Search appearance.csv');
-const previousQueries = readCsv(previousDir, 'Queries.csv').map((r) => ({ query: r['Top queries'], clicks: num(r.Clicks), impressions: num(r.Impressions), position: num(r.Position) }));
+const currentQueries = readCsvValidated(currentDir, 'Queries.csv', ['Top queries', 'Clicks', 'Impressions', 'CTR', 'Position']).map((r) => ({ query: r['Top queries'], clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
+const currentPages = readCsvValidated(currentDir, 'Pages.csv', ['Top pages', 'Clicks', 'Impressions', 'CTR', 'Position']).map((r) => ({ url: r['Top pages'], clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
+const countries = readCsvValidated(currentDir, 'Countries.csv', ['Country', 'Clicks', 'Impressions', 'CTR', 'Position']).map((r) => ({ label: r.Country, clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
+const devices = readCsvValidated(currentDir, 'Devices.csv', ['Device', 'Clicks', 'Impressions', 'CTR', 'Position']).map((r) => ({ label: r.Device, clicks: num(r.Clicks), impressions: num(r.Impressions), ctr: num(r.CTR), position: num(r.Position) }));
+const chart = readCsvValidated(currentDir, 'Chart.csv', ['Date', 'Clicks', 'Impressions', 'CTR', 'Position']).map((r) => ({ date: r.Date, clicks: num(r.Clicks), impressions: num(r.Impressions), position: num(r.Position) }));
+const searchAppearance = readCsvValidated(currentDir, 'Search appearance.csv', ['Search Appearance', 'Clicks', 'Impressions', 'CTR', 'Position']);
+const previousQueriesResult = readCsvOptional(previousDir, 'Queries.csv', ['Top queries', 'Clicks', 'Impressions', 'CTR', 'Position']);
+const previousQueries = previousQueriesResult.available ? previousQueriesResult.rows.map((r) => ({ query: r['Top queries'], clicks: num(r.Clicks), impressions: num(r.Impressions), position: num(r.Position) })) : [];
+const previousChartResult = readCsvOptional(previousDir, 'Chart.csv', ['Date', 'Clicks', 'Impressions', 'CTR', 'Position']);
+const previousChart = previousChartResult.available ? previousChartResult.rows.map((r) => ({ date: r.Date, clicks: num(r.Clicks), impressions: num(r.Impressions), position: num(r.Position) })) : [];
+const previousAvailable = previousQueriesResult.available;
+const previousDateRange = previousChart.length ? `${previousChart[0].date} to ${previousChart[previousChart.length - 1].date}` : (previousAvailable ? 'date range not supplied in previous export' : 'DATA UNAVAILABLE');
 const normQuery = (s) => String(s ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
 
 const dateRange = chart.length ? `${chart[0].date} to ${chart[chart.length - 1].date}` : 'date range not supplied';
@@ -70,7 +94,7 @@ const totals = {
   clicks: chart.length ? sum(chart, 'clicks') : sum(devices, 'clicks'),
   impressions: chart.length ? sum(chart, 'impressions') : sum(devices, 'impressions'),
 };
-const weightedPosition = (rows) => (sum(rows, 'impressions') ? (sum(rows.map((r) => ({ ...r, weighted: r.position * r.impressions })), 'weighted') / sum(rows, 'impressions')).toFixed(1) : '');
+const weightedPosition = (rows) => { const impressions = sum(rows, 'impressions'); return impressions ? (rows.reduce((total, r) => total + r.position * r.impressions, 0) / impressions).toFixed(1) : ''; };
 const topExamples = (rows, n = 5) => rows.slice(0, n).map((r) => `${r.query || r.url || r.label} (${r.impressions} impr, ${r.clicks} clk, pos ${r.position})`).join(' | ');
 
 // Request-specific regexes. They stay in the RE2 subset GSC accepts (no look-around, no back-references).
@@ -80,7 +104,7 @@ const RE_JOB_MOBILITY = /\b(job|jobs|apply|applying|application|applications|int
 const analyse = [];
 const addAnalysis = (row) => analyse.push(row);
 const querySet = (predicate) => currentQueries.filter(predicate).sort((a, b) => b.impressions - a.impressions);
-const base = { date_range: dateRange, dimensions: 'query', source: 'GSC Performance UI, read via signed-in AgentOS Chrome; CSV exported in _search-intelligence/raw-2026-12-16' };
+const base = { date_range: dateRange, dimensions: 'query', source: `GSC Performance UI, read via signed-in AgentOS Chrome; CSV exported in ${currentDir}; performance data only, not indexing status` };
 
 const highImprLowCtr = querySet((q) => q.impressions >= 3 && (q.clicks === 0 || q.ctr < 2));
 addAnalysis({
@@ -129,14 +153,14 @@ const queryChanges = currentQueries.map((q) => {
     impression_delta: q.impressions - (prev ? prev.impressions : 0),
     current_position: q.position,
     status: q.impressions > (prev ? prev.impressions : 0) ? 'impressions_up' : q.impressions < (prev ? prev.impressions : 0) ? 'impressions_down' : 'unchanged',
-    comparison_basis: 'Previous export 2026-10-25..2026-11-29 vs current 2026-10-25..2026-12-13; overlapping start, delta = later days + any re-crawl revision. Not an equal-length period comparison. Queries matched after whitespace/case normalisation.',
+    comparison_basis: `Previous export ${previousDateRange} vs current ${dateRange}; overlapping windows where present, delta = later days + any re-crawl revision. Not an equal-length period comparison. Queries matched after whitespace/case normalisation. ${previousAvailable ? '' : 'Previous export: DATA UNAVAILABLE.'}`.trim(),
   };
 });
 const improvements = queryChanges.filter((q) => q.impression_delta > 0).sort((a, b) => b.impression_delta - a.impression_delta);
 addAnalysis({
   analysis_id: 'Q3', analysis: 'Improving impressions with weak clicks',
   filter_definition: 'current impressions > previous export impressions AND current clicks = 0',
-  date_range: `${dateRange} (compared with 2026-10-25 to 2026-11-29)`, dimensions: 'query',
+  date_range: `${dateRange} (compared with ${previousDateRange})`, dimensions: 'query',
   source: 'Current and previous GSC exports; overlapping windows (delta reflects added days, not equal-length change)',
   matches: improvements.length, impressions: sum(improvements, 'current_impressions'), clicks: 0,
   ctr: '0.00%', avg_position: weightedPosition(improvements.map((q) => ({ impressions: q.current_impressions, position: q.current_position }))),
@@ -157,7 +181,7 @@ const dailySummary = `Daily chart: ${sum(chart, 'clicks')} clicks occurred on ${
 addAnalysis({
   analysis_id: 'Q4', analysis: 'Declining impressions or clicks',
   filter_definition: 'current impressions < previous export impressions OR query absent from current table',
-  date_range: `${dateRange} (compared with 2026-10-25 to 2026-11-29)`, dimensions: 'query + daily chart',
+  date_range: `${dateRange} (compared with ${previousDateRange})`, dimensions: 'query + daily chart',
   source: 'Current and previous GSC exports; overlapping windows',
   matches: declines.length + lostQueries.length, impressions: sum(declines, 'current_impressions'), clicks: sum(declines, 'current_clicks'),
   ctr: fmtCtr(sum(declines, 'current_clicks'), sum(declines, 'current_impressions')), avg_position: declines.length ? weightedPosition(declines.map((q) => ({ impressions: Math.max(q.current_impressions, 1), position: q.current_position }))) : '',
@@ -335,6 +359,7 @@ writeCsv('QUERY-CHANGE-REGISTER.csv', ['query', 'previous_clicks', 'previous_imp
 writeCsv('PAGE-OPPORTUNITY-MATRIX.csv', ['path', 'host_variants', 'clicks', 'impressions', 'ctr', 'avg_position', 'finding', 'recommended_action', 'priority'], pageMatrix);
 writeCsv('COUNTRY-DEVICE-PERFORMANCE.csv', ['dimension', 'label', 'clicks', 'impressions', 'ctr', 'position'], countryDevice);
 
+console.log('Scope note: search performance only; this script does not measure or claim indexing recovery.');
 console.log(`Custom GSC analysis written to ${outDir}`);
 console.log(`Headline: ${totals.clicks} clicks / ${totals.impressions} impressions (${dateRange})`);
 for (const a of analyse) console.log(`${a.analysis_id} | ${a.analysis} | matches=${a.matches} | impr=${a.impressions} | clicks=${a.clicks} | priority=${a.priority}`);
