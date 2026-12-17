@@ -160,7 +160,13 @@ export async function populateUrlInventory(env: Env): Promise<number> {
   const base = site.toString().replace(/\/+$/, '');
   const sitemapUrl = `${base}/sitemap.xml`;
   const urls = await readSitemap(sitemapUrl, site.origin, new Set(), 0);
-  const seenAt = new Date().toISOString();
+
+  // Make the run marker strictly greater than any stored last_seen so stale
+  // membership clears deterministically even when two runs share a millisecond.
+  const existingMax = await env.DB.prepare('SELECT MAX(last_seen) as m FROM urls').first() as any;
+  const maxMs = existingMax?.m ? Date.parse(existingMax.m) : NaN;
+  const nowMs = Date.now();
+  const seenAt = new Date(Math.max(nowMs, Number.isFinite(maxMs) ? maxMs + 1 : nowMs)).toISOString();
 
   // Only update D1 after the whole sitemap (and any index children) parses cleanly.
   for (const url of urls) {

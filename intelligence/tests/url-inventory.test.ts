@@ -63,6 +63,24 @@ test('URL inventory: reads sitemap index children from the same origin', async (
   }
 });
 
+test('URL inventory: repeated run in the same millisecond still clears removed URLs', async () => {
+  const { d1, raw, close } = createTestDb();
+  let body = `<urlset><url><loc>https://globecareer.online/</loc></url><url><loc>https://globecareer.online/removed</loc></url></urlset>`;
+  const fetchMock = mockFetch(() => xmlResponse(body));
+  try {
+    const env = createEnv(d1);
+    await populateUrlInventory(env);
+    body = `<urlset><url><loc>https://globecareer.online/</loc></url></urlset>`;
+    await populateUrlInventory(env);
+    const rows = raw.prepare('SELECT url, in_sitemap FROM urls ORDER BY url').all() as any[];
+    assert.equal(rows.find(r => r.url === 'https://globecareer.online/')?.in_sitemap, 1);
+    assert.equal(rows.find(r => r.url === 'https://globecareer.online/removed')?.in_sitemap, 0);
+  } finally {
+    fetchMock.restore();
+    close();
+  }
+});
+
 test('URL inventory: failures throw and leave existing inventory unchanged', async () => {
   const { d1, raw, close } = createTestDb();
   raw.prepare("INSERT INTO urls (url, is_indexable, in_sitemap, first_seen, last_seen) VALUES ('https://globecareer.online/keep', 1, 1, ?, ?)")
