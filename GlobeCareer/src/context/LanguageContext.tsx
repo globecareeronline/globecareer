@@ -130,7 +130,8 @@ export const EN_TRANSLATIONS: Translations = {
     // ATS Checker
     'ats.badge': 'Transparent Applicant Tracking System Diagnostic',
     'ats.title': 'ATS Resume Checker & Keyword Matcher',
-    'ats.subtitle': 'Evaluate how applicant tracking systems parse your resume. Compare your qualifications against target job descriptions, discover missing industry keywords, and fix formatting traps before applying.',
+    'ats.subtitle': 'Real ATS Resume Scoring & Alignment Engine',
+    'ats.description': 'Evaluate how applicant tracking systems parse your resume. Compare your qualifications against target job descriptions, discover missing industry keywords, and fix formatting traps before applying. Inspect keyword coverage, technical skills, quantified impact, section parsability, and country-specific anti-bias compliance, with zero fabricated scores.',
     'ats.dataSource': '1. Resume Data Source',
     'ats.activeResume': 'Active Resume',
     'ats.pasteText': 'Paste Custom Text',
