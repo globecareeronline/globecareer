@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { COUNTRIES } from '../src/data/countries';
 import { ARTICLES } from '../src/data/articles';
+import { ROLE_EXAMPLES } from '../src/data/roleExamples';
+import { ROLE_ONET_REFERENCES, getOnetSummaryUrl } from '../src/data/roleOnet';
 
 /**
  * Guards the 2026-12-16 low-value-content remediation: country records must not
@@ -121,5 +123,25 @@ test('the jobs page lists the additional official public portals', () => {
     'https://u.ae/en/information-and-services/jobs/Find-a-job/searching-for-a-job',
   ]) {
     assert.ok(jobs.includes(fragment), `jobs page is missing official portal: ${fragment}`);
+  }
+});
+
+test('every role guide carries a complete O*NET-SOC reference', () => {
+  assert.deepEqual(
+    Object.keys(ROLE_ONET_REFERENCES).sort(),
+    ROLE_EXAMPLES.map((role) => role.slug).sort(),
+    'each role guide must have exactly one O*NET reference',
+  );
+
+  for (const [slug, ref] of Object.entries(ROLE_ONET_REFERENCES)) {
+    assert.match(ref.code, /^\d{2}-\d{4}\.\d{2}$/, `${slug}: O*NET code format`);
+    assert.ok(ref.title.trim().length > 3, `${slug}: O*NET title is empty`);
+    assert.ok(ref.jobZone.trim().length > 3, `${slug}: Job Zone is empty`);
+    assert.ok(ref.education.trim().length > 3, `${slug}: education line is empty`);
+    assert.equal(
+      getOnetSummaryUrl(ref.code),
+      `https://www.onetonline.org/link/summary/${ref.code}`,
+      `${slug}: summary URL must point at its own code`,
+    );
   }
 });
