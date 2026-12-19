@@ -186,6 +186,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="text-neutral-600 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
               >{t('nav.countryGuides', '47 Country Guides')}</a>
               <a
+                href="/blog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('blog');
+                }}
+                className="text-neutral-600 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              >Career Guides</a>
+              <a
                 href="/recommendation-letter-guide"
                 onClick={(e) => {
                   e.preventDefault();

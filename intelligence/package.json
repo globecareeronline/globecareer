@@ -1,0 +1,20 @@
+{
+  "name": "globecareer-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:create": "wrangler d1 create globecareer-intelligence",
+    "db:migrate": "wrangler d1 execute globecareer-intelligence --remote --file=migrations/0001_initial.sql && wrangler d1 execute globecareer-intelligence --remote --file=migrations/0002_remediation.sql",
+    "db:migrate:local": "wrangler d1 execute globecareer-intelligence --local --file=migrations/0001_initial.sql && wrangler d1 execute globecareer-intelligence --local --file=migrations/0002_remediation.sql",
+    "test": "node --experimental-strip-types --import ./tests/loader.mjs --test tests/**/*.test.ts",
+    "secret:set": "wrangler secret put"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241201.0",
+    "typescript": "^5.7.0",
+    "wrangler": "^3.99.0"
+  }
+}

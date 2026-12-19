@@ -525,6 +525,14 @@ export const HomePage: React.FC<HomePageProps> = ({
             <span>Explore Full Guides Matrix</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
+          <a
+            href="/blog"
+            onClick={(e) => { e.preventDefault(); onNavigate('blog'); }}
+            className="text-xs font-bold text-blue-600 hover:text-blue-700 flex items-center gap-1"
+          >
+            <span>Career Guides</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-8 gap-3">

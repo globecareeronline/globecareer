@@ -54,6 +54,7 @@ const SECTION_NOTES: Record<string, string> = {
 };
 
 const lowerFirst = (value: string) => (value ? value.charAt(0).toLowerCase() + value.slice(1) : value);
+const upperFirst = (value: string) => (value ? value.charAt(0).toUpperCase() + value.slice(1) : value);
 
 export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
   countryId,
@@ -69,7 +70,10 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
 
   // Related market guides: regional ring rotation plus a deep-dive fallback for small regions.
   const regionalNeighbors = getRelatedCountries(country.id);
-  const sameRegionNeighbors = regionalNeighbors.filter(c => c.region === country.region).length;
+  // Same-region markets first; regions with no other member fall back to the
+  // related sourced markets.
+  const sameRegionPeers = regionalNeighbors.filter(c => c.region === country.region);
+  const sameRegionNeighbors = sameRegionPeers.length;
   const neighborHeading = sameRegionNeighbors === regionalNeighbors.length
     ? `Explore Neighboring ${country.region} Job Markets`
     : sameRegionNeighbors > 0
@@ -78,6 +82,13 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
   const neighborDescription = sameRegionNeighbors === regionalNeighbors.length
     ? `Compare ${country.name} requirements with adjacent countries in ${country.region}.`
     : `Compare ${country.name} requirements with other markets where we publish detailed, sourced guides.`;
+
+  // Comparison table peers: values only, from the same country records, so
+  // this adds no new claims.
+  const comparisonPeers = sameRegionPeers.length > 0 ? sameRegionPeers : regionalNeighbors;
+  const comparisonHeading = sameRegionPeers.length > 0
+    ? `${country.name} compared with other ${country.region} CV guides`
+    : `${country.name} compared with other sourced market guides`;
 
   const handleDownloadSampleDocx = () => {
     exportResumeToDocx(sampleResume, `${country.name}_Sample_${sampleResume.design.templateId}`);
@@ -202,6 +213,72 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
           {country.cvTerminology} in {country.name} differs from the rest.
         </p>
       </section>
+
+      {/* Same-region comparison: values only, taken from each country's sourced record */}
+      {comparisonPeers.length > 0 && (
+        <section
+          aria-labelledby="country-region-comparison"
+          className="p-6 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-3"
+        >
+          <h2 id="country-region-comparison" className="text-sm font-bold uppercase tracking-wider text-neutral-900 dark:text-neutral-100">
+            {comparisonHeading}
+          </h2>
+          <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            Five conventions side by side. Each value comes from that market&apos;s own country record.
+            Open a linked guide for its full rules and sources.
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-xs border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
+              <thead className="bg-neutral-100 dark:bg-neutral-800 text-left">
+                <tr>
+                  <th scope="col" className="p-2.5 font-bold">Country</th>
+                  <th scope="col" className="p-2.5 font-bold">Document</th>
+                  <th scope="col" className="p-2.5 font-bold">Length</th>
+                  <th scope="col" className="p-2.5 font-bold">Paper</th>
+                  <th scope="col" className="p-2.5 font-bold">Photo</th>
+                  <th scope="col" className="p-2.5 font-bold">Dates</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-neutral-200 dark:divide-neutral-800 text-neutral-700 dark:text-neutral-300">
+                <tr className="bg-blue-50/60 dark:bg-blue-950/20">
+                  <th scope="row" className="p-2.5 text-left font-semibold text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
+                    {country.flag} {country.name}
+                  </th>
+                  <td className="p-2.5">{country.cvTerminology}</td>
+                  <td className="p-2.5">{country.standardLength}</td>
+                  <td className="p-2.5">{country.paperSize.toUpperCase()}</td>
+                  <td className="p-2.5">{upperFirst(PHOTO_SUMMARY[country.photoRule] ?? country.photoRule)}</td>
+                  <td className="p-2.5">{country.dateConvention}</td>
+                </tr>
+                {comparisonPeers.map((peer) => (
+                  <tr key={peer.id}>
+                    <th scope="row" className="p-2.5 text-left font-semibold whitespace-nowrap">
+                      <a
+                        href={`/country/${peer.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigate?.('country-detail', peer.id);
+                        }}
+                        className="text-blue-700 dark:text-blue-300 underline hover:text-blue-800 dark:hover:text-blue-200"
+                      >
+                        {peer.flag} {peer.name}
+                      </a>
+                    </th>
+                    <td className="p-2.5">{peer.cvTerminology}</td>
+                    <td className="p-2.5">{peer.standardLength}</td>
+                    <td className="p-2.5">{peer.paperSize.toUpperCase()}</td>
+                    <td className="p-2.5">{upperFirst(PHOTO_SUMMARY[peer.photoRule] ?? peer.photoRule)}</td>
+                    <td className="p-2.5">{peer.dateConvention}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-[11px] text-neutral-500 leading-relaxed">
+            Sources for each market are listed on its own guide.
+          </p>
+        </section>
+      )}
 
       {/* Main Grid: Country Guidelines Breakdown */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">

@@ -1,11 +1,13 @@
 import React from 'react';
 import { getRoleExample, ROLE_EXAMPLES } from '../../data/roleExamples';
 import { JOB_CATEGORIES } from '../../data/jobCategories';
+import { getOnetSummaryUrl, getRoleOnetReference, ONET_SOURCE, ONET_VERIFIED_ON } from '../../data/roleOnet';
 import {
   ArrowRight,
   Briefcase,
   CheckCircle2,
   ChevronRight,
+  ExternalLink,
   FileText,
   HelpCircle,
   ListChecks,
@@ -54,6 +56,7 @@ export const RoleResumeExamplesPage: React.FC<RoleResumeExamplesPageProps> = ({
   }
 
   const category = JOB_CATEGORIES.find((c) => c.id === role.categoryId);
+  const onet = getRoleOnetReference(role.slug);
   const relatedRoles = role.related
     .map((slug) => ROLE_EXAMPLES.find((r) => r.slug === slug))
     .filter((r): r is NonNullable<typeof r> => Boolean(r));
@@ -357,6 +360,38 @@ export const RoleResumeExamplesPage: React.FC<RoleResumeExamplesPageProps> = ({
               </a>
             </div>
           </div>
+
+          {onet && (
+            <div className="p-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl shadow-sm space-y-2.5">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500">
+                Official occupational reference
+              </h2>
+              <p className="text-xs font-semibold text-neutral-900 dark:text-neutral-100 leading-snug">
+                <a
+                  href={getOnetSummaryUrl(onet.code)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-700 dark:text-blue-300 underline hover:text-blue-800 dark:hover:text-blue-200 inline-flex items-start gap-1"
+                >
+                  <span>{onet.title}</span>
+                  <ExternalLink className="w-3 h-3 shrink-0 mt-0.5" aria-hidden="true" />
+                </a>
+              </p>
+              <p className="text-[11px] text-neutral-500">O*NET-SOC code: {onet.code}</p>
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                <strong className="text-neutral-800 dark:text-neutral-200">Job Zone:</strong> {onet.jobZone}
+              </p>
+              <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                <strong className="text-neutral-800 dark:text-neutral-200">Typical education:</strong> {onet.education}
+              </p>
+              {onet.note ? (
+                <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">{onet.note}</p>
+              ) : null}
+              <p className="text-[11px] text-neutral-500 leading-relaxed">
+                Source: {ONET_SOURCE} (read {ONET_VERIFIED_ON}). O*NET is a US classification; local job titles and requirements vary.
+              </p>
+            </div>
+          )}
 
           <div className="p-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl shadow-sm space-y-3">
             <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-500 flex items-center gap-1.5">

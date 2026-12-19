@@ -158,7 +158,13 @@ export const Header: React.FC<HeaderProps> = ({
           aria-label="Primary Navigation"
           className="hidden lg:flex items-center gap-1 xl:gap-2 text-xs font-semibold text-neutral-600 dark:text-neutral-300"
         >
-          
+          <a
+            href="/blog"
+            onClick={(e) => { e.preventDefault(); handleNavClick('blog'); }}
+            className="px-3 py-2 rounded-xl transition-colors hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            Guides
+          </a>
           {/* Category 1: Resume & CV (Hover Dropdown, No Arrow) */}
           <div
             className="relative"
