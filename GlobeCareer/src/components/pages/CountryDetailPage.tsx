@@ -227,7 +227,15 @@ export const CountryDetailPage: React.FC<CountryDetailPageProps> = ({
             Five conventions side by side. Each value comes from that market&apos;s own country record.
             Open a linked guide for its full rules and sources.
           </p>
-          <div className="overflow-x-auto">
+          <p className="text-[11px] text-neutral-500 sm:hidden">
+            Swipe the table sideways to see Paper, Photo and Dates.
+          </p>
+          <div
+            className="overflow-x-auto rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            role="region"
+            aria-label={comparisonHeading}
+            tabIndex={0}
+          >
             <table className="w-full min-w-[640px] text-xs border border-neutral-200 dark:border-neutral-800 rounded-xl overflow-hidden">
               <thead className="bg-neutral-100 dark:bg-neutral-800 text-left">
                 <tr>
