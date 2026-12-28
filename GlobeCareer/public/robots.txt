@@ -1,6 +1,16 @@
 # ==============================================================================
 # GlobeCareer Robots.txt
 # https://globecareer.online
+# Last updated: 2026-12-28
+#
+# Policy (one rule set per crawler type):
+#   1. Search engine crawlers and AI search/answer retrieval crawlers: allowed,
+#      except the private/internal paths listed in each group.
+#   2. Model-training crawlers: blocked from the whole site. This group now
+#      includes Google-Extended so the training policy is consistent.
+#      Google-Extended is a control token for Gemini training and grounding.
+#      Google states it does not affect Google Search inclusion or ranking:
+#      https://developers.google.com/crawling/docs/google-extended
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
@@ -8,36 +18,50 @@
 # ------------------------------------------------------------------------------
 User-agent: Googlebot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Disallow: /assets/aistudio/
 Disallow: /ZIP_MANIFEST
 
 User-agent: Bingbot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Disallow: /assets/aistudio/
 Disallow: /ZIP_MANIFEST
 
 User-agent: Applebot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Disallow: /assets/aistudio/
 Disallow: /ZIP_MANIFEST
 
 User-agent: DuckDuckBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Disallow: /assets/aistudio/
 Disallow: /ZIP_MANIFEST
 
 User-agent: YandexBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Disallow: /assets/aistudio/
 Disallow: /ZIP_MANIFEST
 
 User-agent: Slurp
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Disallow: /assets/aistudio/
 Disallow: /ZIP_MANIFEST
 
 User-agent: Baiduspider
 Allow: /
+Disallow: /admin
+Disallow: /api/
 Disallow: /assets/aistudio/
 Disallow: /ZIP_MANIFEST
 
@@ -48,31 +72,59 @@ Disallow: /ZIP_MANIFEST
 # ------------------------------------------------------------------------------
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/aistudio/
+Disallow: /ZIP_MANIFEST
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/aistudio/
+Disallow: /ZIP_MANIFEST
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/aistudio/
+Disallow: /ZIP_MANIFEST
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/aistudio/
+Disallow: /ZIP_MANIFEST
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/aistudio/
+Disallow: /ZIP_MANIFEST
 
 User-agent: Claude-User
 Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/aistudio/
+Disallow: /ZIP_MANIFEST
 
 User-agent: Google-Gemini-Crawler
 Allow: /
-
-User-agent: Google-Extended
-Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /assets/aistudio/
+Disallow: /ZIP_MANIFEST
 
 # ------------------------------------------------------------------------------
-# Model-training scrapers (no referral traffic). Blocked to protect original
-# editorial content from bulk harvesting.
+# Model-training scrapers and AI-training controls (no referral traffic).
+# Blocked to protect original editorial content from bulk harvesting.
+# Google-Extended is not a crawler: it records whether Google-crawled content
+# may be used for Gemini training and grounding. Blocking it does not affect
+# Google Search indexing or ranking (source in the header).
 # ------------------------------------------------------------------------------
 User-agent: GPTBot
 Disallow: /
@@ -81,9 +133,6 @@ User-agent: Applebot-Extended
 Disallow: /
 
 User-agent: Meta-ExternalAgent
-Disallow: /
-
-User-agent: meta-externalagent
 Disallow: /
 
 User-agent: CCBot
@@ -117,6 +166,9 @@ User-agent: Cohere-ai
 Disallow: /
 
 User-agent: Omgilibot
+Disallow: /
+
+User-agent: Google-Extended
 Disallow: /
 
 # Default Rule for all other robots

@@ -18,7 +18,6 @@
   "verify": "npm run verify:install && npm run lint && npm test && npm run build",
   "smoke": "node scripts/smoke-test.mjs",
   "build:info": "node scripts/write-build-info.mjs",
-    "report:search": "node scripts/search-intelligence.mjs",
     "submit:indexnow": "node scripts/indexnow.mjs",
     "serve:dist": "node scripts/serve-dist.mjs",
     "preview": "vite preview",

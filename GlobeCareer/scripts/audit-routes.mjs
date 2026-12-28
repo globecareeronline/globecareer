@@ -305,8 +305,87 @@ for (const url of sitemapUrls) {
 // 7. robots.txt
 const robotsTxt = await readFile(path.join(ROOT, 'public', 'robots.txt'), 'utf8');
 if (!robotsTxt.includes(`Sitemap: ${BASE}/sitemap.xml`)) problems.push('robots.txt is missing the Sitemap directive');
-for (const agent of ['OAI-SearchBot', 'PerplexityBot', 'Claude-SearchBot', 'Google-Extended']) {
-  if (!robotsTxt.includes(agent)) problems.push(`robots.txt no longer mentions ${agent}`);
+
+// The crawler policy is asserted per group, so a policy change cannot drift:
+// search and retrieval crawlers are allowed (with private paths disallowed),
+// training crawlers are blocked from the whole site.
+const robotsBlock = (agent) => {
+  const escaped = agent.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const matcher = new RegExp(`^\\s*User-agent:\\s*${escaped}\\s*$`, 'i');
+  return (
+    robotsTxt
+      .split(/\r?\n\s*\r?\n/)
+      .find((block) => block.split(/\r?\n/).some((line) => matcher.test(line))) || ''
+  );
+};
+const ROBOTS_PRIVATE_PATHS = ['/admin', '/api/', '/assets/aistudio/', '/ZIP_MANIFEST'];
+const hasLine = (block, key, value) =>
+  block.split(/\r?\n/).some((line) => new RegExp(`^\\s*${key}:\\s*${value}\\s*$`, 'i').test(line));
+const ALLOWED_CRAWLERS = [
+  'Googlebot',
+  'Bingbot',
+  'Applebot',
+  'DuckDuckBot',
+  'YandexBot',
+  'Slurp',
+  'Baiduspider',
+  'OAI-SearchBot',
+  'ChatGPT-User',
+  'PerplexityBot',
+  'Perplexity-User',
+  'Claude-SearchBot',
+  'Claude-User',
+  'Google-Gemini-Crawler',
+];
+const BLOCKED_CRAWLERS = [
+  'GPTBot',
+  'Applebot-Extended',
+  'Meta-ExternalAgent',
+  'CCBot',
+  'anthropic-ai',
+  'Claude-Web',
+  'ClaudeBot',
+  'Bytespider',
+  'Diffbot',
+  'Scrapy',
+  'Amazonbot',
+  'FacebookBot',
+  'Cohere-ai',
+  'Omgilibot',
+  'Google-Extended',
+];
+for (const agent of ALLOWED_CRAWLERS) {
+  const block = robotsBlock(agent);
+  if (!block) {
+    problems.push(`robots.txt has no group for allowed crawler ${agent}`);
+    continue;
+  }
+  if (!hasLine(block, 'Allow', '/')) problems.push(`robots.txt: ${agent} is missing Allow: /`);
+  if (hasLine(block, 'Disallow', '/')) problems.push(`robots.txt: ${agent} is blocked from the whole site`);
+  for (const privatePath of ROBOTS_PRIVATE_PATHS) {
+    if (!hasLine(block, 'Disallow', privatePath)) {
+      problems.push(`robots.txt: ${agent} group does not disallow ${privatePath}`);
+    }
+  }
+}
+for (const agent of BLOCKED_CRAWLERS) {
+  const block = robotsBlock(agent);
+  if (!block) {
+    problems.push(`robots.txt has no group for blocked crawler ${agent}`);
+    continue;
+  }
+  if (!hasLine(block, 'Disallow', '/')) problems.push(`robots.txt: ${agent} is not blocked from the whole site`);
+  if (hasLine(block, 'Allow', '/')) problems.push(`robots.txt: ${agent} is still allowed`);
+}
+const wildcardBlock = robotsBlock('*');
+if (!wildcardBlock) problems.push('robots.txt has no User-agent: * group');
+else {
+  if (hasLine(wildcardBlock, 'Disallow', '/')) problems.push('robots.txt: default group blocks the whole site');
+  for (const privatePath of ROBOTS_PRIVATE_PATHS) {
+    if (!hasLine(wildcardBlock, 'Disallow', privatePath)) {
+      problems.push(`robots.txt: default group does not disallow ${privatePath}`);
+    }
+  }
 }
 const builtRobots = await readFile(path.join(DIST, 'robots.txt'), 'utf8').catch(() => '');
 if (builtRobots !== robotsTxt) problems.push('dist/robots.txt differs from public/robots.txt');
