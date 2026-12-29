@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { FaqSection } from '../common/FaqSection';
 import {
   FileText,
   Copy,
@@ -450,6 +451,7 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
   };
 
   return (
+    <>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
       {/* Header & Tabs */}
       <div className="space-y-6">
@@ -1271,44 +1273,22 @@ export const SummaryObjectiveGenerator: React.FC<SummaryObjectiveGeneratorProps>
           </div>
         </div>
 
-        <div className="space-y-3 border-t border-neutral-200 dark:border-neutral-800 pt-6">
-          <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100">
-            Resume summary and objective generator: common questions
-          </h2>
-          <div className="divide-y divide-neutral-200 dark:divide-neutral-800 border-y border-neutral-200 dark:border-neutral-800">
-            {[
-              {
-                q: 'What is a resume summary generator?',
-                a: 'It is a free tool that turns your job title, years of experience and top skills into a short professional summary you can place at the top of a resume. This generator writes three ATS-ready versions at different lengths so you can pick one and edit it.'
-              },
-              {
-                q: 'Can I write a resume objective for free?',
-                a: 'Yes. Choose an entry-level or student profile and the generator writes a career objective instead of an experienced-hire summary. A career objective focuses on the role you want and the value you can add, usually in two or three sentences.'
-              },
-              {
-                q: 'Do I need an AI resume objective generator?',
-                a: 'No. This free resume objective generator builds each sentence from fixed, visible templates using the job title, experience level and skills you enter. Nothing is sent to a server, so no account, sign-up or AI key is needed.'
-              },
-              {
-                q: 'How do I add the generated summary to my resume?',
-                a: 'Copy the summary you like and paste it into the Summary field of the resume builder, or use the button that sends it to the builder directly. Then add one measurable result, like a percentage or scale, that is true for your work.'
-              }
-            ].map((item) => (
-              <details key={item.q} className="group py-3">
-                <summary className="cursor-pointer list-none flex items-start justify-between gap-3 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                  <span>{item.q}</span>
-                  <span className="text-neutral-400 group-open:rotate-45 transition-transform shrink-0">+</span>
-                </summary>
-                <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </div>
-        </div>
       </div>
       )}
 
     </div>
+    <FaqSection
+      title={"Resume summary and objective generator: common questions"}
+      intro={"Short answers about the free resume summary and objective generator. Click a question to open it."}
+      items={[
+        { q: "What is a resume summary generator?", a: "It is a free tool that turns your job title, years of experience and top skills into a short professional summary you can place at the top of a resume. This generator writes three ATS-ready versions at different lengths so you can pick one and edit it." },
+        { q: "Can I write a resume objective for free?", a: "Yes. Choose an entry-level or student profile and the generator writes a career objective instead of an experienced-hire summary. A career objective focuses on the role you want and the value you can add, usually in two or three sentences." },
+        { q: "Do I need an AI resume objective generator?", a: "No. This free resume objective generator builds each sentence from fixed, visible templates using the job title, experience level and skills you enter. Nothing is sent to a server, so no account, sign-up or AI key is needed." },
+        { q: "How do I add the generated summary to my resume?", a: "Copy the summary you like and paste it into the Summary field of the resume builder, or use the button that sends it to the builder directly. Then add one measurable result, like a percentage or scale, that is true for your work." },
+        { q: "Is this resume summary generator free?", a: "Yes. The resume summary generator is free, needs no account or sign-up, and runs in your browser. Nothing you type is sent to a server, and the summary text is yours to edit and use." },
+        { q: "How long should a resume summary be?", a: "Most resumes use two to four lines, about 20 to 50 words. A US resume usually opens with a short two or three line summary, while a UK CV often uses a shorter personal profile. Pick the length your country guide expects and keep one measurable result in it." }
+      ]}
+    />
+    </>
   );
 };

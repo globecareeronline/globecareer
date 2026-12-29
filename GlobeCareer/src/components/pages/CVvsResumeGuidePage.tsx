@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaqSection } from '../common/FaqSection';
 import { 
   FileText, Globe, CheckCircle2, XCircle, ArrowRight, 
   HelpCircle, Sparkles, BookOpen, Layers, Check, ChevronRight
@@ -55,6 +56,7 @@ export const CVvsResumeGuidePage: React.FC<CVvsResumeGuidePageProps> = ({
   ];
 
   return (
+    <>
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 pb-20">
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-gradient-to-b from-blue-950 via-slate-900 to-neutral-900 text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8">
@@ -230,60 +232,6 @@ export const CVvsResumeGuidePage: React.FC<CVvsResumeGuidePageProps> = ({
           </div>
         </section>
 
-        {/* FAQs */}
-        <section className="bg-white dark:bg-neutral-800 rounded-3xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-sm">
-          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-2">
-            <HelpCircle className="w-7 h-7 text-blue-600 dark:text-blue-400" />
-            Curriculum Vitae vs. Resume FAQs
-          </h2>
-
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                Can a resume be 2 pages long?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Yes. While entry-level candidates and professionals with under 7–10 years of experience should strictly maintain a 1-page resume, seasoned managers, executives, and senior technical architects with extensive track records are encouraged to use a 2-page resume in the US and Canada.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                What does "CV" stand for in English?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                "CV" stands for the Latin phrase <em>Curriculum Vitae</em>, which translates literally to "the course of one's life".
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                Why do European CVs use A4 paper while US resumes use Letter?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                The United States and Canada use the ANSI paper size standard (Letter: 8.5 × 11 in / 215.9 × 279.4 mm). Almost every other nation on Earth follows the International ISO 216 standard (A4: 210 × 297 mm). Submitting a US Letter document to a European recruiter often causes margin clipping when printed.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                What is the main difference between a CV and a resume?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Length and purpose. A US resume is a short, tailored summary of achievements for one job, usually one page. A CV (curriculum vitae) in the UK, Europe and most of the world is a broader chronological record of your career, usually two pages, and in academia it lists every publication and grant.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                Is a CV the same as a resume in the UK?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                In the UK, "CV" is the everyday word for a job application document, and "resume" is rarely used. A UK CV is usually two pages on A4 paper with a personal profile at the top and no photo. It is closer to a European CV than to a one-page US resume.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* Regional Standards & Format Pillars Grid */}
         <section className="bg-white dark:bg-neutral-800 rounded-3xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-sm space-y-6">
@@ -378,5 +326,18 @@ export const CVvsResumeGuidePage: React.FC<CVvsResumeGuidePageProps> = ({
 
       </div>
     </div>
+    <FaqSection
+      title={"CV vs. resume: common questions"}
+      intro={"Short answers about the difference between a CV and a resume by country."}
+      items={[
+        { q: "What is the main difference between a CV and a resume?", a: "Length and purpose. A US resume is a short, tailored summary of achievements for one job, usually one page. A CV (curriculum vitae) in the UK, Europe and most of the world is a broader chronological record of your career, usually two pages, and in academia it lists every publication and grant." },
+        { q: "Is a CV the same as a resume in the UK?", a: "In the UK, \"CV\" is the everyday word for a job application document, and \"resume\" is rarely used. A UK CV is usually two pages on A4 paper with a personal profile at the top and no photo. It is closer to a European CV than to a one-page US resume." },
+        { q: "Do employers in Europe prefer a CV over a resume?", a: "European employers expect a CV, and a US-style one-page resume can look thin to them. Use the two-page, A4, chronological CV format with CEFR language levels. The exception is a US company hiring in Europe: follow the advert and the local team's wording." },
+        { q: "Can a resume be 2 pages long?", a: "Yes. While entry-level candidates and professionals with under 7–10 years of experience should strictly maintain a 1-page resume, seasoned managers, executives, and senior technical architects with extensive track records are encouraged to use a 2-page resume in the US and Canada." },
+        { q: "What does \"CV\" stand for in English?", a: "\"CV\" stands for the Latin phrase Curriculum Vitae, which translates literally to \"the course of one's life\"." },
+        { q: "Why do European CVs use A4 paper while US resumes use Letter?", a: "The United States and Canada use the ANSI paper size standard (Letter: 8.5 × 11 in / 215.9 × 279.4 mm). Almost every other nation on Earth follows the International ISO 216 standard (A4: 210 × 297 mm). Submitting a US Letter document to a European recruiter often causes margin clipping when printed." }
+      ]}
+    />
+    </>
   );
 };

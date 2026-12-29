@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaqSection } from '../common/FaqSection';
 import {
   User,
   Copy,
@@ -281,6 +282,7 @@ export const ProfessionalBioGenerator: React.FC<{
   });
 
   return (
+    <>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Page Header */}
       <div className="space-y-4">
@@ -1241,57 +1243,24 @@ export const ProfessionalBioGenerator: React.FC<{
             </div>
           </div>
 
-          <div className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
-              Professional bio: common questions
-            </h2>
-            <div className="divide-y divide-neutral-200 dark:divide-neutral-800 border-y border-neutral-200 dark:border-neutral-800">
-              {[
-                {
-                  q: 'Is a professional bio the same as a resume summary?',
-                  a: 'No. A resume summary is written for one job and argues why you fit it. A bio is a standing description of who you are professionally and is reused across profiles, speaker pages and portfolios. Keep the two documents separate, even when they share facts.'
-                },
-                {
-                  q: 'Which length should I start with?',
-                  a: 'Start with the 120-word version, then cut it down to 50 for short profile fields. Writing short first tends to produce a list of adjectives; writing medium first and trimming keeps the concrete details.'
-                },
-                {
-                  q: 'Should my LinkedIn About be in first or third person?',
-                  a: 'First person is the norm on LinkedIn and reads more naturally in a feed. Third person is better for pages where an organiser, publisher or colleague is introducing you, such as a conference programme or a press kit.'
-                },
-                {
-                  q: 'Can I use the generated text word for word?',
-                  a: 'You can, but read it first. Generated phrasing is generic by design because it only knows the facts you entered; adding one specific project, number or named tool is what makes the bio yours. You are responsible for the accuracy of every claim in it.'
-                },
-                {
-                  q: 'Does the generator store my bio?',
-                  a: 'Your inputs stay in the browser. The generator runs locally in the page, so nothing you type is sent to a server, and the downloaded file is created on your device.'
-                },
-                {
-                  q: 'Can I use this as a resume bio generator?',
-                  a: 'Yes, for the profile line at the top of a resume or CV. A short 50-word bio in third person fits a resume header, but an employer-specific resume summary is usually better: it names the target role and one measurable result. Use this generator for a bio that stays the same across applications, and the resume summary generator for each new job.'
-                },
-                {
-                  q: 'Is this professional biography maker free?',
-                  a: 'Yes. The professional bio generator is free, needs no account or sign-up, and the generated text is yours to edit and publish. There is no watermark and no paid download.'
-                }
-              ].map((item) => (
-                <details key={item.q} className="group py-3">
-                  <summary className="cursor-pointer list-none flex items-start justify-between gap-3 text-xs sm:text-sm font-semibold text-neutral-900 dark:text-neutral-100">
-                    <span>{item.q}</span>
-                    <span className="text-neutral-400 group-open:rotate-45 transition-transform shrink-0">+</span>
-                  </summary>
-                  <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                    {item.a}
-                  </p>
-                </details>
-              ))}
-            </div>
-          </div>
         </div>
       </section>
       )}
 
     </div>
+    <FaqSection
+      title={"Professional bio: common questions"}
+      intro={"Short answers about the professional bio generator, its lengths and your privacy."}
+      items={[
+        { q: "Is a professional bio the same as a resume summary?", a: "No. A resume summary is written for one job and argues why you fit it. A bio is a standing description of who you are professionally and is reused across profiles, speaker pages and portfolios. Keep the two documents separate, even when they share facts." },
+        { q: "Which length should I start with?", a: "Start with the 120-word version, then cut it down to 50 for short profile fields. Writing short first tends to produce a list of adjectives; writing medium first and trimming keeps the concrete details." },
+        { q: "Should my LinkedIn About be in first or third person?", a: "First person is the norm on LinkedIn and reads more naturally in a feed. Third person is better for pages where an organiser, publisher or colleague is introducing you, such as a conference programme or a press kit." },
+        { q: "Can I use the generated text word for word?", a: "You can, but read it first. Generated phrasing is generic by design because it only knows the facts you entered; adding one specific project, number or named tool is what makes the bio yours. You are responsible for the accuracy of every claim in it." },
+        { q: "Does the generator store my bio?", a: "Your inputs stay in the browser. The generator runs locally in the page, so nothing you type is sent to a server, and the downloaded file is created on your device." },
+        { q: "Can I use this as a resume bio generator?", a: "Yes, for the profile line at the top of a resume or CV. A short 50-word bio in third person fits a resume header, but an employer-specific resume summary is usually better: it names the target role and one measurable result. Use this generator for a bio that stays the same across applications, and the resume summary generator for each new job." },
+        { q: "Is this professional biography maker free?", a: "Yes. The professional bio generator is free, needs no account or sign-up, and the generated text is yours to edit and publish. There is no watermark and no paid download." }
+      ]}
+    />
+    </>
   );
 };

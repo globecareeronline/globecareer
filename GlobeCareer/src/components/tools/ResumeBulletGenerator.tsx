@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { FaqSection } from '../common/FaqSection';
 import {
   Sparkles,
   Copy,
@@ -268,6 +269,7 @@ export const ResumeBulletGenerator: React.FC<ResumeBulletGeneratorProps> = ({
   };
 
   return (
+    <>
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto space-y-8">
         {/* Header Breadcrumbs & Title */}
@@ -615,59 +617,6 @@ export const ResumeBulletGenerator: React.FC<ResumeBulletGeneratorProps> = ({
           </div>
         </div>
 
-        {/* FAQ Section */}
-        <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 space-y-4">
-          <h3 className="text-xl font-bold text-neutral-950 dark:text-white">
-            Frequently Asked Questions: How to Write Resume Bullet Points
-          </h3>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h4 className="font-bold text-sm text-neutral-900 dark:text-white">
-                How many bullet points should I have per job?
-              </h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                For your most recent or relevant role, include <strong>4 to 6 high-impact bullets</strong>. For older roles (3–7 years ago), 3 to 4 bullets are sufficient. For roles over 7 years ago, condense into 2 bullets or a brief summary line.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h4 className="font-bold text-sm text-neutral-900 dark:text-white">
-                What if my job didn't have measurable numbers?
-              </h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                You can almost always estimate scale or frequency: team size ("mentored 4 junior engineers"), volume handled ("processed 60+ weekly invoices"), speed/time saved ("shaved 3 hours off the weekly review"), or adoption ("utilized by 40 internal stakeholders").
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h4 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Should resume bullets end with a period?
-              </h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Consistency is key. Modern resume formatting conventions recommend ending bullet points with a period if they form a full sentence or express a complete thought, which Google X-Y-Z bullets do.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h4 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Why should I avoid "Responsible for..."?
-              </h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                "Responsible for" merely states your job description—what you were supposed to do. Employers want to know what you actually achieved and improved. Strong action verbs like "spearheaded", "accelerated", or "engineered" immediately signal proactive ownership.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h4 className="font-bold text-sm text-neutral-900 dark:text-white">
-                What is the PAR formula for resume bullet points?
-              </h4>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                PAR stands for Problem, Action, Result. You name the problem or starting situation, describe the action you took, and end with the result. Use X-Y-Z for a single metric-driven sentence and PAR when the context behind the result matters, such as a turnaround, fix or launch.
-              </p>
-            </div>
-          </div>
-        </div>
 
         {/* Related Career Tools & Guides Hub (Topical Authority Cluster) */}
         <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 space-y-4">
@@ -742,5 +691,18 @@ export const ResumeBulletGenerator: React.FC<ResumeBulletGeneratorProps> = ({
 
       </div>
     </div>
+    <FaqSection
+      title={"Resume bullet points: common questions"}
+      intro={"Short answers about the Google X-Y-Z and PAR formulas and bullet-point rules."}
+      items={[
+        { q: "How many bullet points should I have per job?", a: "For your most recent or relevant role, include 4 to 6 high-impact bullets. For older roles (3–7 years ago), 3 to 4 bullets are sufficient. For roles over 7 years ago, condense into 2 bullets or a brief summary line." },
+        { q: "What if my job didn't have measurable numbers?", a: "You can almost always estimate scale or frequency: team size (\"mentored 4 junior engineers\"), volume handled (\"processed 60+ weekly invoices\"), speed/time saved (\"shaved 3 hours off the weekly review\"), or adoption (\"utilized by 40 internal stakeholders\")." },
+        { q: "Should resume bullets end with a period?", a: "Consistency is key. Modern resume formatting conventions recommend ending bullet points with a period if they form a full sentence or express a complete thought, which Google X-Y-Z bullets do." },
+        { q: "Why should I avoid \"Responsible for...\"?", a: "\"Responsible for\" merely states your job description—what you were supposed to do. Employers want to know what you actually achieved and improved. Strong action verbs like \"spearheaded\", \"accelerated\", or \"engineered\" immediately signal proactive ownership." },
+        { q: "What is the PAR formula for resume bullet points?", a: "PAR stands for Problem, Action, Result. You name the problem or starting situation, describe the action you took, and end with the result. Use X-Y-Z for a single metric-driven sentence and PAR when the context behind the result matters, such as a turnaround, fix or launch." },
+        { q: "Can I reuse the same bullet points for every job?", a: "Use the same bullet as a base, then adjust the words to match each job advert. A bullet that names a tool, metric or result the new role asks for will rank better in an ATS scan. Keep three or four strong bullets ready for each role in your history." }
+      ]}
+    />
+    </>
   );
 };

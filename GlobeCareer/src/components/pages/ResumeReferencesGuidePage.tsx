@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaqSection } from '../common/FaqSection';
 import {
   FileText,
   Users,
@@ -87,6 +88,7 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
   };
 
   return (
+    <>
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-5xl mx-auto space-y-10">
         
@@ -296,122 +298,6 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
           </p>
         </div>
 
-        {/* FAQ Section */}
-        <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 space-y-4">
-          <h2 className="text-2xl font-bold text-neutral-950 dark:text-white">
-            Frequently Asked Questions About Resume References
-          </h2>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                How many references should I have?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Many employers ask for <strong>2–3 references</strong>; senior or executive roles may request more. Follow the number requested in the advert, and prepare at least 2 direct managers, a peer or cross-functional partner, and where relevant a direct report who can comment on your management style.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Can I use a personal or character reference?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Only if you are an entry-level candidate with zero professional work history (e.g. a professor, coach, or volunteer supervisor). Corporate recruiters prioritize professional references who can attest to your technical output and reliability.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                What if I left my previous company on bad terms?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                You do not have to list your most recent direct manager if the relationship was strained. You can list a senior project lead, a department head, or a trusted former manager from another department who knows your work quality.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                When should I bring my reference sheet to an interview?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Bring 2 printed copies to final-round in-person interviews in a professional folder. For remote video interviews, keep the PDF ready to email immediately when the recruiter or hiring manager asks for it.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                What if the job advert explicitly asks for references?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Then follow the advert. A request for references is the one case where you supply them at application stage. Add a single line at the end of the resume saying a reference sheet is available, and attach the sheet as a separate page rather than listing referees' phone numbers inside the CV. In some public-sector and academic processes references are mandatory and names are expected in the form itself.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Should a student or recent graduate include references?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                No, not on the resume, and the same rule applies to a first job. A graduate with little paid experience can add a short <em>Referees</em> line naming a dissertation supervisor, placement manager or part-time employer, but the contact details still belong on a separate sheet. Listing three academic referees on a one-page graduate CV uses space that project work or a placement should occupy.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Should I put references on my resume?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                No. Most modern resumes do not include references. Listing "References available upon request" uses space that should highlight your skills and achievements. Employers who want references will ask for them separately, usually later in the process, though some ask earlier.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Do I need references on my resume?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                No. You do not need references on your resume. The standard practice is to omit them entirely and prepare a separate reference sheet that you provide only when an employer explicitly requests it. This keeps your resume focused on your qualifications and saves space for the experience and skills sections that actually influence hiring decisions.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Does a resume include references?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                No, a resume should not include references. The modern convention is to leave references off the resume entirely. If an employer wants references, they will request them during the interview process. Prepare a separate reference sheet with 3 professional contacts (name, title, company, phone, email, and relationship) and bring it to interviews or send it when asked.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Do references go on a resume or on a separate sheet?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                They go on a separate sheet. Keep the resume free of referee names and phone numbers, and prepare a one-page reference sheet with the same header as your resume. Send the sheet only when an employer asks for references, or bring it to a final interview.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Are references required on a resume?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                No. Most employers do not require references at the resume stage, and a resume without them is not rejected. Some public-sector, academic and regulated roles ask for referees inside the application form itself. In that case, follow the form.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
-              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
-                Should I write "References available upon request" on my resume?
-              </h3>
-              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                No. Recruiters already know they can ask for references, so the line is treated as filler that uses space for no gain. Leave it off and keep a reference sheet ready. The one exception is when a job advert or a country guide (such as the UK) explicitly asks for that wording.
-              </p>
-            </div>
-          </div>
-        </div>
 
         {/* Related Application Documents & Career Tools */}
         <div className="pt-8 border-t border-neutral-200 dark:border-neutral-800 space-y-4">
@@ -502,5 +388,24 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
 
       </div>
     </div>
+    <FaqSection
+      title={"Frequently asked questions about resume references"}
+      intro={"Short answers on whether references go on a resume and how to prepare a reference sheet."}
+      items={[
+        { q: "Should I put references on my resume?", a: "No. Most modern resumes do not include references. Listing \"References available upon request\" uses space that should highlight your skills and achievements. Employers who want references will ask for them separately, usually later in the process, though some ask earlier." },
+        { q: "Do I need references on my resume?", a: "No. You do not need references on your resume. The standard practice is to omit them entirely and prepare a separate reference sheet that you provide only when an employer explicitly requests it. This keeps your resume focused on your qualifications and saves space for the experience and skills sections that actually influence hiring decisions." },
+        { q: "Does a resume include references?", a: "No, a resume should not include references. The modern convention is to leave references off the resume entirely. If an employer wants references, they will request them during the interview process. Prepare a separate reference sheet with 3 professional contacts (name, title, company, phone, email, and relationship) and bring it to interviews or send it when asked." },
+        { q: "Do references go on a resume or on a separate sheet?", a: "They go on a separate sheet. Keep the resume free of referee names and phone numbers, and prepare a one-page reference sheet with the same header as your resume. Send the sheet only when an employer asks for references, or bring it to a final interview." },
+        { q: "Are references required on a resume?", a: "No. Most employers do not require references at the resume stage, and a resume without them is not rejected. Some public-sector, academic and regulated roles ask for referees inside the application form itself. In that case, follow the form." },
+        { q: "Should I write \"References available upon request\" on my resume?", a: "No. Recruiters already know they can ask for references, so the line is treated as filler that uses space for no gain. Leave it off and keep a reference sheet ready. The one exception is when a job advert or a country guide (such as the UK) explicitly asks for that wording." },
+        { q: "How many references should I have?", a: "Many employers ask for 2–3 references; senior or executive roles may request more. Follow the number requested in the advert, and prepare at least 2 direct managers, a peer or cross-functional partner, and where relevant a direct report who can comment on your management style." },
+        { q: "Can I use a personal or character reference?", a: "Only if you are an entry-level candidate with zero professional work history (e.g. a professor, coach, or volunteer supervisor). Corporate recruiters prioritize professional references who can attest to your technical output and reliability." },
+        { q: "What if I left my previous company on bad terms?", a: "You do not have to list your most recent direct manager if the relationship was strained. You can list a senior project lead, a department head, or a trusted former manager from another department who knows your work quality." },
+        { q: "When should I bring my reference sheet to an interview?", a: "Bring 2 printed copies to final-round in-person interviews in a professional folder. For remote video interviews, keep the PDF ready to email immediately when the recruiter or hiring manager asks for it." },
+        { q: "What if the job advert explicitly asks for references?", a: "Then follow the advert. A request for references is the one case where you supply them at application stage. Add a single line at the end of the resume saying a reference sheet is available, and attach the sheet as a separate page rather than listing referees' phone numbers inside the CV. In some public-sector and academic processes references are mandatory and names are expected in the form itself." },
+        { q: "Should a student or recent graduate include references?", a: "No, not on the resume, and the same rule applies to a first job. A graduate with little paid experience can add a short Referees line naming a dissertation supervisor, placement manager or part-time employer, but the contact details still belong on a separate sheet. Listing three academic referees on a one-page graduate CV uses space that project work or a placement should occupy." }
+      ]}
+    />
+    </>
   );
 };

@@ -698,6 +698,22 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
                 '@type': 'Answer',
                 text: 'Copy the summary you like and paste it into the Summary field of the resume builder, or use the button that sends it to the builder directly. Then add one measurable result, like a percentage or scale, that is true for your work.'
               }
+            },
+            {
+              '@type': 'Question',
+              name: 'Is this resume summary generator free?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. The resume summary generator is free, needs no account or sign-up, and runs in your browser. Nothing you type is sent to a server, and the summary text is yours to edit and use.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How long should a resume summary be?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Most resumes use two to four lines, about 20 to 50 words. A US resume usually opens with a short two or three line summary, while a UK CV often uses a shorter personal profile. Pick the length your country guide expects and keep one measurable result in it.'
+              }
             }
           ]
         }
@@ -1320,6 +1336,14 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               acceptedAnswer: {
                 '@type': 'Answer',
                 text: 'PAR stands for Problem, Action, Result. You name the problem or starting situation, describe the action you took, and end with the result. Use X-Y-Z for a single metric-driven sentence and PAR when the context behind the result matters, such as a turnaround, fix or launch.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Can I reuse the same bullet points for every job?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Use the same bullet as a base, then adjust the words to match each job advert. A bullet that names a tool, metric or result the new role asks for will rank better in an ATS scan. Keep three or four strong bullets ready for each role in your history.'
               }
             }
           ]
