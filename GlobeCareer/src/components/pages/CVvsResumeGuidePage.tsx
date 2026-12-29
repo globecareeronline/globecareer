@@ -264,6 +264,24 @@ export const CVvsResumeGuidePage: React.FC<CVvsResumeGuidePageProps> = ({
                 The United States and Canada use the ANSI paper size standard (Letter: 8.5 × 11 in / 215.9 × 279.4 mm). Almost every other nation on Earth follows the International ISO 216 standard (A4: 210 × 297 mm). Submitting a US Letter document to a European recruiter often causes margin clipping when printed.
               </p>
             </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
+                What is the main difference between a CV and a resume?
+              </h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                Length and purpose. A US resume is a short, tailored summary of achievements for one job, usually one page. A CV (curriculum vitae) in the UK, Europe and most of the world is a broader chronological record of your career, usually two pages, and in academia it lists every publication and grant.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
+                Is a CV the same as a resume in the UK?
+              </h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                In the UK, "CV" is the everyday word for a job application document, and "resume" is rarely used. A UK CV is usually two pages on A4 paper with a personal profile at the top and no photo. It is closer to a European CV than to a one-page US resume.
+              </p>
+            </div>
           </div>
         </section>
 

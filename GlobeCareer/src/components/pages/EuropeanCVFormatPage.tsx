@@ -333,6 +333,24 @@ export const EuropeanCVFormatPage: React.FC<EuropeanCVFormatPageProps> = ({
                 Yes. GlobeCareer produces 100% vector-based PDF files that parse accurately in European applicant tracking systems (such as Workday, Personio, Greenhouse, and Taleo) as well as editable Microsoft Word DOCX files.
               </p>
             </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
+                What is a European CV format?
+              </h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                A European CV format is a chronological CV on A4 paper with a personal profile, work history, education, and languages graded with CEFR levels (A1–C2). It usually runs to two pages. Photo rules and personal details such as date of birth depend on the country: Germany often expects a photo, while the UK and Ireland do not.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
+                Is a European CV the same as a Europass CV?
+              </h3>
+              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No. Europass is one official template from the European Union. Most employers accept any clear, A4, chronological CV that lists languages with CEFR levels. GlobeCareer is an independent builder and is not part of Europass. See our guide to the Europass format for the exact structure.
+              </p>
+            </div>
           </div>
         </section>
 

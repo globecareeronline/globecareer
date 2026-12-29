@@ -113,7 +113,7 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
   guides: () => ({
     title: 'CV Rules & Standards Across 47 Countries | GlobeCareer',
-    description: 'CV formats, photo rules, paper sizes and hiring conventions across 47 countries, from the US and UK to India, Brazil and Germany, with sources.',
+    description: 'CV standards and resume rules across 47 countries: photos, paper sizes, date of birth rules and hiring conventions, from the US and UK to India and Germany.',
     canonicalPath: '/country-guides',
     ogType: 'website',
     keywords: [
@@ -268,8 +268,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
 
     if (countryId === 'bd') {
       return {
-        title: 'Bangladesh CV & Resume Format Guide | GlobeCareer',
-        description: 'Official Bangladeshi CV conventions: 2-page structured format, passport photograph norms, SSC/HSC and university CGPA layout, and references.',
+        title: 'CV Format in Bangladesh: Standard BD CV Guide | GlobeCareer',
+        description: 'CV format in Bangladesh: 2-page structure, photo norms, SSC/HSC and CGPA layout, and references for BD jobs. Free Bangladesh CV guide and builder.',
         canonicalPath: '/country/bd',
         ogType: 'article',
         keywords: ['bangladesh cv format', 'cv format bangladesh', 'bd jobs cv format', 'standard cv format in bangladesh', 'resume format bd'],
@@ -496,8 +496,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   },
 
   'ats-guide': () => ({
-    title: 'ATS Resume Handbook & Checklist | GlobeCareer',
-    description: 'Understand how Applicant Tracking Systems parse resumes. Learn parsing mechanics, avoid formatting pitfalls, and follow our verified ATS checklist.',
+    title: 'ATS Resume Guide: How to Rank Higher in an ATS | GlobeCareer',
+    description: 'ATS resume optimization guide: how to rank a resume in ATS software, how parsers read PDF and DOCX files, 7 formatting traps, and a free checklist.',
     canonicalPath: '/ats-guide',
     ogType: 'article',
     keywords: [
@@ -788,8 +788,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'resignation-letter-templates': () => ({
-    title: 'Resignation Letter Templates (2 Weeks Notice) | GlobeCareer',
-    description: 'Download and copy 11+ professional resignation letter templates for two weeks notice, short notice, relocation, and career pivots. Free formal DOCX & text.',
+    title: 'Free Resignation Letter Templates (2 Weeks Notice) | GlobeCareer',
+    description: 'Free resignation letter templates: two weeks notice, short notice, relocation, and career change. Copy or download formal resignation letters in DOCX or text.',
     canonicalPath: '/resignation-letter-templates',
     ogType: 'website',
     keywords: [
@@ -1068,8 +1068,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'european-cv-format': () => ({
-    title: 'European CV Format: A4, CEFR & Templates | GlobeCareer',
-    description: 'Create a standardized European Union CV. Includes ISO A4 dimensions, CEFR language grids, country photo rules, and instant free vector PDF export.',
+    title: 'European CV Format – EU CV Template & CEFR Guide | GlobeCareer',
+    description: 'European CV format guide: European resume format on A4 paper, CEFR language levels (A1–C2), country photo rules, and a free EU curriculum vitae builder.',
     canonicalPath: '/european-cv-format',
     ogType: 'article',
     keywords: [
@@ -1164,8 +1164,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'cv-vs-resume': () => ({
-    title: 'CV vs Resume: Differences by Country | GlobeCareer',
-    description: 'Understand the difference between a CV and a resume. Complete breakdown of US 1-page standards, European 2-page formats, paper sizes, and photo rules.',
+    title: 'CV vs Resume: What Is the Difference? (US vs EU) | GlobeCareer',
+    description: 'What is the difference between a CV and a resume? Compare US 1-page resumes with 2-page UK/EU CVs, paper sizes, photo rules, and academic CVs.',
     canonicalPath: '/cv-vs-resume',
     ogType: 'article',
     keywords: [
@@ -1376,8 +1376,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'references-on-resume': () => ({
-    title: 'References on a Resume: Do You Need Them? | GlobeCareer',
-    description: 'Do you need references on a resume? No. Why listing them wastes space, when employers actually ask, how to build a reference sheet, and email templates.',
+    title: 'Do You Need References on a Resume? No – Full Guide | GlobeCareer',
+    description: 'Do references go on a resume? Usually no. Learn why they waste space, when employers ask, how to build a reference sheet, and email templates.',
     canonicalPath: '/references-on-resume',
     ogType: 'article',
     keywords: [

@@ -152,6 +152,42 @@ export const ATSGuidePage: React.FC<ATSGuidePageProps> = ({ onStartBuilder, onNa
         </div>
       </div>
 
+      {/* ATS Ranking FAQ */}
+      <div className="space-y-4">
+        <h2 className="text-xl font-bold text-neutral-900 dark:text-neutral-100">
+          ATS Resume Optimization: Common Questions
+        </h2>
+
+        <div className="space-y-4">
+          <div className="p-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+              How do I rank my resume higher in an ATS?
+            </h3>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Match the words in the job advert. Use the same job title and the same skills terms the employer lists, in the summary, skills and work history sections. Keep the layout single-column with standard headings, and save as a text-based PDF or DOCX. The ATS scores you against the specific role, so a new tailored version beats one generic resume.
+            </p>
+          </div>
+
+          <div className="p-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+              What is ATS resume optimization?
+            </h3>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              It is the work of making a resume easy for screening software to read and match: clean formatting, standard section names, exact keyword matches from the job description, and dates written in one consistent format. It helps your application pass the software filter. It does not replace real relevant experience.
+            </p>
+          </div>
+
+          <div className="p-5 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-2xl space-y-2">
+            <h3 className="text-sm font-bold text-neutral-900 dark:text-neutral-100">
+              Can a resume get a 100% ATS score?
+            </h3>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              No. Each employer sets up its own system, knockout questions and scoring rules. Any tool that promises a guaranteed 100% score is guessing. What you can do is follow the checklist above and check keyword coverage with our free ATS resume checker.
+            </p>
+          </div>
+        </div>
+      </div>
+
       {/* Related ATS Optimization Tools & Topic Cluster Hub */}
       <div className="space-y-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
         <div>

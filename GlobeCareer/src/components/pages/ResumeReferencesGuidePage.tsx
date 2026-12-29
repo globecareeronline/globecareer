@@ -383,6 +383,33 @@ export const ResumeReferencesGuidePage: React.FC<ResumeReferencesGuidePageProps>
                 No, a resume should not include references. The modern convention is to leave references off the resume entirely. If an employer wants references, they will request them during the interview process. Prepare a separate reference sheet with 3 professional contacts (name, title, company, phone, email, and relationship) and bring it to interviews or send it when asked.
               </p>
             </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                Do references go on a resume or on a separate sheet?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                They go on a separate sheet. Keep the resume free of referee names and phone numbers, and prepare a one-page reference sheet with the same header as your resume. Send the sheet only when an employer asks for references, or bring it to a final interview.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                Are references required on a resume?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No. Most employers do not require references at the resume stage, and a resume without them is not rejected. Some public-sector, academic and regulated roles ask for referees inside the application form itself. In that case, follow the form.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                Should I write "References available upon request" on my resume?
+              </h3>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                No. Recruiters already know they can ask for references, so the line is treated as filler that uses space for no gain. Leave it off and keep a reference sheet ready. The one exception is when a job advert or a country guide (such as the UK) explicitly asks for that wording.
+              </p>
+            </div>
           </div>
         </div>
 
