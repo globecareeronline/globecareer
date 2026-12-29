@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaqSection } from '../common/FaqSection';
 import {
   ShieldCheck,
   CheckCircle2,
@@ -252,6 +253,7 @@ export const ATSResumeMakerPage: React.FC<ATSResumeMakerPageProps> = ({
   };
 
   return (
+    <>
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
       <OutputLanguageSelector
         language={outputLanguage}
@@ -797,81 +799,6 @@ export const ATSResumeMakerPage: React.FC<ATSResumeMakerPageProps> = ({
         </div>
       </div>
 
-      {/* Frequently Asked Questions */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-3xl p-6 sm:p-8 space-y-6">
-        <div>
-          <span className="text-xs uppercase font-extrabold tracking-wider text-blue-600 dark:text-blue-400 block mb-1">
-            Expert Answers
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-            Frequently Asked Questions About ATS Resume Makers
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
-            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
-              Does an ATS automatically reject resumes without a human reading them?
-            </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              No ATS has an automatic "rejection button". What actually happens is that systems like Workday and Greenhouse parse your text, extract candidate entities (titles, companies, skills), and rank applicants. Resumes with parsing errors, scrambled tables, or missing keywords sit at the very bottom of the recruiter's search results and are never clicked.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
-            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
-              Is PDF or Microsoft Word (.docx) better for ATS submission?
-            </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Modern ATS platforms parse both vector PDFs and Microsoft Word (.docx) files without issue. Vector PDF is generally preferred because it locks visual styling across all operating systems. However, for older portals (e.g., legacy Taleo or federal USAJOBS), Microsoft Word is safest. GlobeCareer provides instant 1-click downloads for both formats.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
-            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
-              Can I use two-column templates or colored graphics on an ATS resume?
-            </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Multi-column designs should be strictly avoided for corporate applications. Parsers frequently read horizontally across columns, interweaving text from unrelated sections. Clean, single-column vertical flows maximize parsing fidelity without losing any of your experience.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
-            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
-              Should I include a photo on my ATS resume?
-            </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              In the United States, United Kingdom and Canada, careers guidance advises leaving candidate photos off a resume, and many corporate ATS parsers handle image-heavy documents poorly. This is convention rather than a specific legal prohibition: anti-discrimination law in those countries governs hiring decisions, not the presence of a photograph. In Continental Europe (Germany, Austria), photos remain a common convention, though they are not required. GlobeCareer automatically applies the local convention for your target country.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
-            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
-              How do I test my resume before submitting to a job?
-            </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Use GlobeCareer's built-in <strong>ATS Resume Checker</strong> tool. Paste the target job description and your resume text to receive an instant compatibility score, keyword density audit, missing hard skill warnings, and action verb analysis.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
-            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
-              Is GlobeCareer's ATS Resume Maker really 100% free?
-            </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Yes, completely free. Unlike other resume websites that let you build a resume only to demand $29.95 for a download or trap you with blurred PDFs, GlobeCareer provides unwatermarked vector PDF, DOCX, TXT, and JSON downloads at zero cost.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
-            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
-              Is an ATS CV maker the same as an ATS resume maker?
-            </h3>
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-              Yes. Both produce the same single-column document that an applicant tracking system can parse. The difference is the word your target market uses: US and Canadian employers usually ask for a resume, while UK, Irish, German and most European employers ask for a CV. The ATS CV maker applies the local term, paper size and photo convention for your chosen country.
-            </p>
-          </div>
-        </div>
 
         {/* Cross Navigation Hub */}
         <div className="pt-6 border-t border-neutral-100 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-4">
@@ -914,8 +841,20 @@ export const ATSResumeMakerPage: React.FC<ATSResumeMakerPageProps> = ({
           </div>
         </div>
 
-      </div>
-
     </div>
+    <FaqSection
+      title={"Frequently asked questions about ATS resume makers"}
+      intro={"Short answers about ATS parsing, file formats, photos and cost."}
+      items={[
+        { q: "Does an ATS automatically reject resumes without a human reading them?", a: "No ATS has an automatic \"rejection button\". What actually happens is that systems like Workday and Greenhouse parse your text, extract candidate entities (titles, companies, skills), and rank applicants. Resumes with parsing errors, scrambled tables, or missing keywords sit at the very bottom of the recruiter's search results and are never clicked." },
+        { q: "Is PDF or Microsoft Word (.docx) better for ATS submission?", a: "Modern ATS platforms parse both vector PDFs and Microsoft Word (.docx) files without issue. Vector PDF is generally preferred because it locks visual styling across all operating systems. However, for older portals (e.g. legacy Taleo or federal USAJOBS), Microsoft Word is safest. GlobeCareer provides instant 1-click downloads for both formats." },
+        { q: "Can I use two-column templates or colored graphics on an ATS resume?", a: "Multi-column designs should be strictly avoided for corporate applications. Parsers frequently read horizontally across columns, interweaving text from unrelated sections. Clean, single-column vertical flows maximize parsing fidelity without losing any of your experience." },
+        { q: "Should I include a photo on my ATS resume?", a: "In the United States, United Kingdom and Canada, careers guidance advises leaving candidate photos off a resume, and many corporate ATS parsers handle image-heavy documents poorly. This is convention rather than a specific legal prohibition: anti-discrimination law in those countries governs hiring decisions, not the presence of a photograph. In Continental Europe (Germany, Austria), photos remain a common convention, though they are not required. GlobeCareer automatically applies the local convention for your target country." },
+        { q: "How do I test my resume before submitting to a job?", a: "Use GlobeCareer's built-in ATS Resume Checker tool. Paste the target job description and your resume text to receive an instant compatibility score, keyword density audit, missing hard skill warnings, and action verb analysis." },
+        { q: "Is GlobeCareer's ATS Resume Maker really 100% free?", a: "Yes, completely free. Unlike other resume websites that let you build a resume only to demand $29.95 for a download or trap you with blurred PDFs, GlobeCareer provides unwatermarked vector PDF, DOCX, TXT, and JSON downloads at zero cost." },
+        { q: "Is an ATS CV maker the same as an ATS resume maker?", a: "Yes. Both produce the same single-column document that an applicant tracking system can parse. The difference is the word your target market uses: US and Canadian employers usually ask for a resume, while UK, Irish, German and most European employers ask for a CV. The ATS CV maker applies the local term, paper size and photo convention for your chosen country." }
+      ]}
+    />
+    </>
   );
 };

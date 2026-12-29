@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FaqSection } from '../common/FaqSection';
 import { 
   FileText, CheckCircle2, Globe, ArrowRight, ShieldCheck, 
   HelpCircle, Sparkles, AlertCircle, Copy, Check, Download,
@@ -41,6 +42,7 @@ export const EuropeanCVFormatPage: React.FC<EuropeanCVFormatPageProps> = ({
   ];
 
   return (
+    <>
     <div className="min-h-screen bg-neutral-50 dark:bg-neutral-900 text-neutral-800 dark:text-neutral-100 pb-20">
       {/* Hero Section */}
       <div className="relative overflow-hidden bg-gradient-to-b from-blue-900 via-indigo-900 to-neutral-900 text-white pt-16 pb-20 px-4 sm:px-6 lg:px-8">
@@ -290,51 +292,6 @@ export const EuropeanCVFormatPage: React.FC<EuropeanCVFormatPageProps> = ({
           </div>
         </section>
 
-        {/* Frequently Asked Questions */}
-        <section className="bg-white dark:bg-neutral-800 rounded-3xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-sm">
-          <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white mb-6 flex items-center gap-2">
-            <HelpCircle className="w-7 h-7 text-blue-600 dark:text-blue-400" />
-            European CV Frequently Asked Questions
-          </h2>
-
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                What is the difference between a European CV and an American resume?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                An American resume conventionally follows a 1-page rule (for professionals under 10 years experience), uses US Letter paper dimensions, and leaves photographs out by convention (US equal-employment law bars hiring discrimination but does not ban a CV photo). A European CV is standardly 2 pages on ISO A4 paper, frequently accommodates professional headshots in mainland Europe (Germany, France, Austria, Switzerland), and features standardized language ratings (CEFR).
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                Should I put a photo on my European CV?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                It depends on the specific country. In Germany, Austria, and <a href="/country/ch" onClick={(e) => { e.preventDefault(); onNavigate('country-detail', 'ch'); }} className="text-blue-600 dark:text-blue-400 font-bold underline hover:text-blue-700 dark:hover:text-blue-300">Switzerland</a>, a professional headshot (Bewerbungsfoto) is customary. In France and Spain, photos are widely accepted. However, in the United Kingdom and Ireland, photographs are conventionally left off; that is careers guidance, not a statutory ban.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                How should I format language skills on a European CV?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Use the Common European Framework of Reference for Languages (CEFR). List your Mother Tongue, followed by acquired languages graded from A1 (Beginner) to C2 (Mastery/Native-like). If you have certified test scores (IELTS, TOEFL, Goethe-Zertifikat, DELF/DALF), include them alongside the level.
-              </p>
-            </div>
-
-            <div>
-              <h3 className="text-lg font-bold text-neutral-900 dark:text-white mb-2">
-                Can I export my European CV to Word (DOCX) and PDF?
-              </h3>
-              <p className="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Yes. GlobeCareer produces 100% vector-based PDF files that parse accurately in European applicant tracking systems (such as Workday, Personio, Greenhouse, and Taleo) as well as editable Microsoft Word DOCX files.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* European Country Guides & Regional Standards Hub */}
         <section className="bg-white dark:bg-neutral-800 rounded-3xl p-8 border border-neutral-200 dark:border-neutral-700 shadow-sm space-y-6">
@@ -439,5 +396,18 @@ export const EuropeanCVFormatPage: React.FC<EuropeanCVFormatPageProps> = ({
 
       </div>
     </div>
+    <FaqSection
+      title={"European CV frequently asked questions"}
+      intro={"Short answers about the European CV format, photos, CEFR levels and export."}
+      items={[
+        { q: "What is the difference between a European CV and an American resume?", a: "An American resume conventionally follows a 1-page rule (for professionals under 10 years experience), uses US Letter paper dimensions, and leaves photographs out by convention (US equal-employment law bars hiring discrimination but does not ban a CV photo). A European CV is standardly 2 pages on ISO A4 paper, frequently accommodates professional headshots in mainland Europe (Germany, France, Austria, Switzerland), and features standardized language ratings (CEFR)." },
+        { q: "What is a European CV format?", a: "A European CV format is a chronological CV on A4 paper with a personal profile, work history, education, and languages graded with CEFR levels (A1–C2). It usually runs to two pages. Photo rules and personal details such as date of birth depend on the country: Germany often expects a photo, while the UK and Ireland do not." },
+        { q: "Should I put a photo on my European CV?", a: "It depends on the specific country. In Germany, Austria, and Switzerland, a professional headshot (Bewerbungsfoto) is customary. In France and Spain, photos are widely accepted. However, in the United Kingdom and Ireland, photographs are conventionally left off; that is careers guidance, not a statutory ban." },
+        { q: "How should I format language skills on a European CV?", a: "Use the Common European Framework of Reference for Languages (CEFR). List your Mother Tongue, followed by acquired languages graded from A1 (Beginner) to C2 (Mastery/Native-like). If you have certified test scores (IELTS, TOEFL, Goethe-Zertifikat, DELF/DALF), include them alongside the level." },
+        { q: "Can I export my European CV to Word (DOCX) and PDF?", a: "Yes. GlobeCareer produces 100% vector-based PDF files that parse accurately in European applicant tracking systems (such as Workday, Personio, Greenhouse, and Taleo) as well as editable Microsoft Word DOCX files." },
+        { q: "Is a European CV the same as a Europass CV?", a: "No. Europass is one official template from the European Union. Most employers accept any clear, A4, chronological CV that lists languages with CEFR levels. GlobeCareer is an independent builder and is not part of Europass. See our guide to the Europass format for the exact structure." }
+      ]}
+    />
+    </>
   );
 };
