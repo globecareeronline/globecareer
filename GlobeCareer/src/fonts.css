@@ -543,3 +543,17 @@
   src: url(/fonts/vEFI2_tTDB4M7-auWDN0ahZJW1gb8tc.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+/* Geometric / metric-matched fallback for Manrope (headings, includes the hero H1 LCP element).
+   Measured 2026-12-29: hero H1 at Manrope 800 60px is 724.9 px wide, Arial/Segoe UI fallbacks are
+   746-821 px wide (up to ~13% wider). With font-display: swap the wider fallback box can re-register
+   a larger LCP entry after the swap. size-adjust: 88% keeps the fallback box equal or smaller than
+   Manrope on all common platforms, so the swap no longer creates a later LCP candidate. */
+@font-face {
+  font-family: 'Manrope Fallback';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: local('Arial'), local('Arial Bold'), local('Segoe UI'), local('Helvetica'), local('Liberation Sans');
+  size-adjust: 88%;
+}

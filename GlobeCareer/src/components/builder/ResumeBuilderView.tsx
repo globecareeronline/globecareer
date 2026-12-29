@@ -81,11 +81,35 @@ export const ResumeBuilderView: React.FC<ResumeBuilderViewProps> = ({
   // Active section tab
   const [activeTab, setActiveTab] = useState<EditorTab>('personal');
 
-  // Preview zoom level
-  const [zoomLevel, setZoomLevel] = useState<number>(0.85);
+  // Preview zoom. zoomFactor 1 = "fit the pane": the scale is measured from the
+  // preview container, so on a phone the sheet fits the screen instead of being
+  // clipped (a fixed 85% scale left most of the page off-screen at 390 px).
+  const [zoomFactor, setZoomFactor] = useState<number>(1);
+  const [previewWidth, setPreviewWidth] = useState<number>(0);
 
   // Preview container ref for section-aware scrolling
   const previewScrollRef = useRef<HTMLDivElement>(null);
+
+  const paperWidthPx = resumeData.design.paperSize === 'letter' ? 816 : 794; // 8.5in / 210mm at 96 dpi
+  const previewPad = previewWidth < 640 ? 24 : 64; // p-3 (24px total) on mobile, sm:p-8 (64px) above
+  const fitScale = previewWidth > 0
+    ? Math.min(1, Math.max(0.3, (previewWidth - previewPad) / paperWidthPx))
+    : 0.85;
+  const effectiveZoom = Math.min(1.3, Math.max(0.3, fitScale * zoomFactor));
+
+  useEffect(() => {
+    const el = previewScrollRef.current;
+    if (!el) return;
+    const update = () => setPreviewWidth(el.clientWidth);
+    update();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', update);
+      return () => window.removeEventListener('resize', update);
+    }
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // Modals & indicators
   const [isATSModalOpen, setIsATSModalOpen] = useState(false);
@@ -754,18 +778,18 @@ export const ResumeBuilderView: React.FC<ResumeBuilderViewProps> = ({
             <div className="flex items-center gap-1.5 bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 px-2 py-1 rounded-xl shadow-xs">
               <button
                 type="button"
-                onClick={() => setZoomLevel(prev => Math.max(0.5, prev - 0.1))}
+                onClick={() => setZoomFactor(prev => Math.max(0.8, prev - 0.1))}
                 className="p-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"
                 title="Zoom Out"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
               <span className="text-xs font-mono font-medium text-neutral-700 dark:text-neutral-300 w-12 text-center">
-                {Math.round(zoomLevel * 100)}%
+                {Math.round(effectiveZoom * 100)}%
               </span>
               <button
                 type="button"
-                onClick={() => setZoomLevel(prev => Math.min(1.3, prev + 0.1))}
+                onClick={() => setZoomFactor(prev => Math.min(1.5, prev + 0.1))}
                 className="p-1 text-neutral-500 hover:text-neutral-800 dark:hover:text-neutral-200"
                 title="Zoom In"
               >
@@ -773,7 +797,7 @@ export const ResumeBuilderView: React.FC<ResumeBuilderViewProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => setZoomLevel(0.85)}
+                onClick={() => setZoomFactor(1)}
                 className="text-[10px] text-neutral-400 hover:text-neutral-600 pl-1 border-l"
               >
                 Reset
@@ -784,9 +808,9 @@ export const ResumeBuilderView: React.FC<ResumeBuilderViewProps> = ({
           {/* Scaled Render Container with Section Auto-Scroll Ref */}
           <div 
             ref={previewScrollRef}
-            className="flex-1 overflow-y-auto p-4 sm:p-8 flex justify-center items-start print:overflow-visible print:p-0 print:m-0 print:block print:w-full scroll-smooth"
+            className={`flex-1 overflow-auto p-3 sm:p-8 flex items-start print:overflow-visible print:p-0 print:m-0 print:block print:w-full scroll-smooth ${effectiveZoom * paperWidthPx > previewWidth - previewPad + 1 ? 'justify-start' : 'justify-center'}`}
           >
-            <ResumeRenderer data={resumeData} scale={zoomLevel} outputLanguage={outputLanguage} />
+            <ResumeRenderer data={resumeData} scale={effectiveZoom} outputLanguage={outputLanguage} />
           </div>
         </div>
       </div>

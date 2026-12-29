@@ -11,7 +11,7 @@
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-heading: 'Manrope', system-ui, sans-serif;
+    --font-heading: 'Manrope', 'Manrope Fallback', system-ui, sans-serif;
     --font-serif: 'Source Serif 4', Georgia, serif;
     --font-mono: 'JetBrains Mono', monospace;
     color-scheme: light;
@@ -82,6 +82,7 @@
 
   .resume-paper-wrapper {
     transform: none !important;
+    zoom: 1 !important;
     width: 100% !important;
     margin: 0 !important;
     padding: 0 !important;
