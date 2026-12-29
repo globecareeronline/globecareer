@@ -862,6 +862,15 @@ export const ATSResumeMakerPage: React.FC<ATSResumeMakerPageProps> = ({
               Yes, completely free. Unlike other resume websites that let you build a resume only to demand $29.95 for a download or trap you with blurred PDFs, GlobeCareer provides unwatermarked vector PDF, DOCX, TXT, and JSON downloads at zero cost.
             </p>
           </div>
+
+          <div className="p-5 rounded-2xl bg-neutral-50 dark:bg-neutral-950 border border-neutral-100 dark:border-neutral-800 space-y-2">
+            <h3 className="font-bold text-sm text-neutral-900 dark:text-neutral-100">
+              Is an ATS CV maker the same as an ATS resume maker?
+            </h3>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+              Yes. Both produce the same single-column document that an applicant tracking system can parse. The difference is the word your target market uses: US and Canadian employers usually ask for a resume, while UK, Irish, German and most European employers ask for a CV. The ATS CV maker applies the local term, paper size and photo convention for your chosen country.
+            </p>
+          </div>
         </div>
 
         {/* Cross Navigation Hub */}

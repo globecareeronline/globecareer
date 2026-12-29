@@ -1266,6 +1266,14 @@ export const ProfessionalBioGenerator: React.FC<{
                 {
                   q: 'Does the generator store my bio?',
                   a: 'Your inputs stay in the browser. The generator runs locally in the page, so nothing you type is sent to a server, and the downloaded file is created on your device.'
+                },
+                {
+                  q: 'Can I use this as a resume bio generator?',
+                  a: 'Yes, for the profile line at the top of a resume or CV. A short 50-word bio in third person fits a resume header, but an employer-specific resume summary is usually better: it names the target role and one measurable result. Use this generator for a bio that stays the same across applications, and the resume summary generator for each new job.'
+                },
+                {
+                  q: 'Is this professional biography maker free?',
+                  a: 'Yes. The professional bio generator is free, needs no account or sign-up, and the generated text is yours to edit and publish. There is no watermark and no paid download.'
                 }
               ].map((item) => (
                 <details key={item.q} className="group py-3">
