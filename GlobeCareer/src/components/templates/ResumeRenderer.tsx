@@ -72,10 +72,13 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({
     return sectionHeading(language, id as SectionId, meta?.title) || defaultTitle;
   };
 
+  // The sheet is scaled with CSS zoom (not transform) so its layout box is the scaled
+  // size. A transform-only scale kept the full A4/Letter layout width, which pushed the
+  // preview off-screen on phones. zoom keeps the sheet centred and inside the pane.
   return (
     <div 
       className={`resume-paper-wrapper flex justify-center ${className}`}
-      style={{ transform: `scale(${scale})`, transformOrigin: 'top center' }}
+      style={{ zoom: scale }}
     >
       <div 
         id="resume-document"
@@ -456,12 +459,12 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({
           </div>
         ) : (
           /* TEMPLATE VARIANT B: FULL-WIDTH HEADER / ATS-FRIENDLY SINGLE-COLUMN LAYOUT */
-          <div className="p-8 sm:p-10 space-y-5">
+          <div className="p-10 space-y-5">
             {/* Header: Photo (if executive), Name, Job Title, Contact Grid */}
             <div data-resume-section="personal" className="border-b-2 pb-5 transition-colors duration-300" style={{ borderColor: accentColor }}>
               <div className="flex items-start justify-between gap-6">
                 <div className="flex-1">
-                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 uppercase">
+                  <h2 className="text-3xl font-extrabold tracking-tight text-neutral-900 uppercase">
                     {data.personal.fullName || 'Your Name'}
                   </h2>
                   {data.personal.jobTitle && (
@@ -484,7 +487,7 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({
                     <img 
                       src={data.personal.photoUrl} 
                       alt={data.personal.fullName}
-                      className={`w-24 h-24 sm:w-28 sm:h-28 object-cover border-2 shadow-sm ${photoShapeClass}`}
+                      className={`w-28 h-28 object-cover border-2 shadow-sm ${photoShapeClass}`}
                       style={{ borderColor: accentColor }}
                     />
                   </div>
@@ -552,7 +555,7 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({
                   <h3 className={`font-bold uppercase tracking-wider text-neutral-900 border-b pb-1 mb-2 ${headingTextSize}`} style={{ borderBottomColor: accentColor }}>
                     {getSectionTitle('skills', 'Key Skills & Competencies')}
                   </h3>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-y-1.5 gap-x-4 text-xs">
+                  <div className="grid grid-cols-3 gap-y-1.5 gap-x-4 text-xs">
                     {data.skills.map((skill) => (
                       <div key={skill.id} className="flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: accentColor }}></span>
@@ -657,7 +660,7 @@ export const ResumeRenderer: React.FC<ResumeRendererProps> = ({
                   <h3 className={`font-bold uppercase tracking-wider text-neutral-900 border-b pb-1 mb-2 ${headingTextSize}`} style={{ borderBottomColor: accentColor }}>
                     {getSectionTitle('certifications', 'Certifications & Accreditations')}
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                  <div className="grid grid-cols-2 gap-2 text-xs">
                     {data.certifications.map((cert) => (
                       <div key={cert.id} className="flex items-start gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-neutral-500" />
