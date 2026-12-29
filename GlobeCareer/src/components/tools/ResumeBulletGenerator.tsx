@@ -657,6 +657,15 @@ export const ResumeBulletGenerator: React.FC<ResumeBulletGeneratorProps> = ({
                 "Responsible for" merely states your job description—what you were supposed to do. Employers want to know what you actually achieved and improved. Strong action verbs like "spearheaded", "accelerated", or "engineered" immediately signal proactive ownership.
               </p>
             </div>
+
+            <div className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 space-y-2">
+              <h4 className="font-bold text-sm text-neutral-900 dark:text-white">
+                What is the PAR formula for resume bullet points?
+              </h4>
+              <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                PAR stands for Problem, Action, Result. You name the problem or starting situation, describe the action you took, and end with the result. Use X-Y-Z for a single metric-driven sentence and PAR when the context behind the result matters, such as a turnaround, fix or launch.
+              </p>
+            </div>
           </div>
         </div>
 

@@ -965,6 +965,42 @@ export const ResumeBuilderView: React.FC<ResumeBuilderViewProps> = ({
           </div>
         </div>
       )}
+
+      {/* Static FAQ below the editor: answers the questions people search for
+          before choosing a free ATS resume builder, and gives the page indexable text. */}
+      <section className="no-print bg-white dark:bg-neutral-900 border-t border-neutral-200 dark:border-neutral-800 px-4 py-10 print:hidden">
+        <div className="max-w-3xl mx-auto space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
+            Free ATS resume builder: common questions
+          </h2>
+          <div className="divide-y divide-neutral-200 dark:divide-neutral-800 border-y border-neutral-200 dark:border-neutral-800">
+            {[
+              {
+                q: 'Is this ATS resume builder free?',
+                a: 'Yes. You can write your resume in the builder and download it as PDF or DOCX without paying. There is no watermark and no paywall before download.'
+              },
+              {
+                q: 'Does this free resume builder make an ATS-friendly CV?',
+                a: 'Yes. The templates use a single column, standard section headings and selectable text, so applicant tracking systems such as Workday, Taleo, Greenhouse and Lever can read your job titles, dates, skills and education in the right order. The builder also checks your keywords against the job description as you write.'
+              },
+              {
+                q: 'Which country formats does the CV maker support?',
+                a: 'Choose from 47 country standards. The builder sets the local document name (resume or CV), the paper size (US Letter or A4), the date order and the photo convention, so the same content is ready for each market.'
+              }
+            ].map((item) => (
+              <details key={item.q} className="group py-3">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-3 text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                  <span>{item.q}</span>
+                  <span className="text-neutral-400 group-open:rotate-45 transition-transform shrink-0">+</span>
+                </summary>
+                <p className="mt-2 text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

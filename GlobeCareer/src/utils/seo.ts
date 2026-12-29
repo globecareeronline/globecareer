@@ -84,8 +84,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   builder: () => ({
-    title: 'Free Resume Builder – ATS-Friendly CV | GlobeCareer',
-    description: 'Build and format your professional resume with real-time ATS keyword matching, section guidelines, and instant free vector PDF and DOCX downloads.',
+    title: 'Free ATS Resume Builder & CV Maker | GlobeCareer',
+    description: 'Free ATS resume maker and CV builder: create an ATS-friendly resume with live keyword matching, single-column templates and instant PDF or DOCX download.',
     canonicalPath: '/resume-builder',
     ogType: 'website',
     keywords: [
@@ -608,8 +608,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'bio-generator': () => ({
-    title: 'Professional Bio Generator – LinkedIn Bios | GlobeCareer',
-    description: 'Generate 50, 120 or 200-word professional bios for LinkedIn, portfolios, speaker pages and press kits. Five tones, first or third person, free.',
+    title: 'Professional Bio Generator – Free Short Bio Maker | GlobeCareer',
+    description: 'Free professional bio generator: create a 50, 120 or 200-word short bio for LinkedIn, a resume bio, portfolio or speaker page in five tones, first or third person.',
     canonicalPath: '/bio-generator',
     ogType: 'website',
     keywords: [
@@ -637,8 +637,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'summary-generator': () => ({
-    title: 'Resume Summary Generator – 3 ATS Profiles | GlobeCareer',
-    description: 'Write three ATS-ready resume summaries from your job title, experience level and skills, then copy one or insert it into the builder in a click.',
+    title: 'Free Resume Summary Generator – ATS Objective Tool | GlobeCareer',
+    description: 'Free resume summary generator: write three ATS-ready professional summaries or career objectives from your job title and skills, then copy one into your resume.',
     canonicalPath: '/summary-generator',
     ogType: 'website',
     keywords: [
@@ -651,16 +651,57 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
     ],
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'WebApplication',
-      name: 'GlobeCareer Resume Summary Generator',
-      url: `${BASE_DOMAIN}/summary-generator`,
-      applicationCategory: 'BusinessApplication',
-      operatingSystem: 'All',
-      offers: {
-        '@type': 'Offer',
-        price: '0',
-        priceCurrency: 'USD'
-      }
+      '@graph': [
+        {
+          '@type': 'WebApplication',
+          name: 'GlobeCareer Resume Summary Generator',
+          url: `${BASE_DOMAIN}/summary-generator`,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'All',
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD'
+          }
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
+            {
+              '@type': 'Question',
+              name: 'What is a resume summary generator?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'It is a free tool that turns your job title, years of experience and top skills into a short professional summary you can place at the top of a resume. This generator writes three ATS-ready versions at different lengths so you can pick one and edit it.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Can I write a resume objective for free?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Choose an entry-level or student profile and the generator writes a career objective instead of an experienced-hire summary. A career objective focuses on the role you want and the value you can add, usually in two or three sentences.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Do I need an AI resume objective generator?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. This free resume objective generator builds each sentence from fixed, visible templates using the job title, experience level and skills you enter. Nothing is sent to a server, so no account, sign-up or AI key is needed.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'How do I add the generated summary to my resume?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Copy the summary you like and paste it into the Summary field of the resume builder, or use the button that sends it to the builder directly. Then add one measurable result, like a percentage or scale, that is true for your work.'
+              }
+            }
+          ]
+        }
+      ]
     }
   }),
 
@@ -1272,6 +1313,14 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
                 '@type': 'Answer',
                 text: 'Include 4 to 6 bullet points for your most recent role, and 2 to 4 bullet points for earlier positions held 3 or more years ago.'
               }
+            },
+            {
+              '@type': 'Question',
+              name: 'What is the PAR formula for resume bullet points?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'PAR stands for Problem, Action, Result. You name the problem or starting situation, describe the action you took, and end with the result. Use X-Y-Z for a single metric-driven sentence and PAR when the context behind the result matters, such as a turnaround, fix or launch.'
+              }
             }
           ]
         }
@@ -1488,8 +1537,8 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
   }),
 
   'ats-maker': () => ({
-    title: 'Free ATS Resume Maker (ATS-Friendly CV Builder) | GlobeCareer',
-    description: 'Create a single-column resume built for clean parsing in Workday, Taleo, Greenhouse, and Lever. ATS-friendly templates with instant PDF & Word export.',
+    title: 'Free ATS Resume Maker – ATS CV Maker & Builder | GlobeCareer',
+    description: 'ATS CV maker: build a single-column resume that parses cleanly in Workday, Taleo, Greenhouse and Lever, with ATS-friendly templates and instant PDF or Word export.',
     canonicalPath: '/ats-resume-maker',
     ogType: 'website',
     keywords: [
@@ -1533,6 +1582,14 @@ export const PAGE_SEO_MAP: Record<string, (params?: Record<string, any>) => Page
               acceptedAnswer: {
                 '@type': 'Answer',
                 text: 'ATS platforms do not reject candidates on their own. They parse the text, index skills and tenure, and rank candidates based on keyword match to the job description. Parsing errors cause candidates to rank near the bottom where recruiters seldom look.'
+              }
+            },
+            {
+              '@type': 'Question',
+              name: 'Is an ATS CV maker the same as an ATS resume maker?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Yes. Both produce the same single-column document that an applicant tracking system can parse. The difference is the word your target market uses: US and Canadian employers usually ask for a resume, while UK, Irish, German and most European employers ask for a CV. The ATS CV maker applies the local term, paper size and photo convention for your chosen country.'
               }
             }
           ]
